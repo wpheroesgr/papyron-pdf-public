@@ -3,7 +3,7 @@ Contributors: johnpapast
 Tags: pdf, flipbook, document viewer, pdf viewer, library
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -121,6 +121,12 @@ Yes. Imported books keep their PDF URLs, and books created from WordPress Media 
 4. The single-page viewer at a 390-pixel mobile viewport.
 
 == Changelog ==
+
+= 1.0.1 =
+* Enforced access checks for password-protected books, PDFs, and library covers.
+* Applied WordPress publishing and category permissions to the editor PDF inserter.
+* Imported migrated books as drafts for access review before publication and preserved protected content during shortcode replacement.
+* Prepared printing from the loaded PDF and restricted PDF uploads to the expected file type.
 
 = Unreleased — 2026-11-16 development synchronization =
 * Reconciled the local STOA settings and private details presentation with approved character designs.

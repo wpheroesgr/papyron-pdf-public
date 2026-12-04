@@ -3,7 +3,7 @@
  * Plugin Name: Papyron PDF
  * Plugin URI: https://wpheroes.gr/plugins/papyron-pdf/
  * Description: Display PDFs as page-turning books and organize them in searchable libraries.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: WP Heroes
  * Author URI: https://wpheroes.gr/
  * Requires at least: 6.5
@@ -16,9 +16,9 @@
 
 defined('ABSPATH') || exit;
 
-define('PAPYRON_PDF_VERSION', '1.0.0');
-// Internal build/schema identifiers let test installs upgrade safely while the public release remains 1.0.0.
-define('PAPYRON_PDF_BUILD', '10015');
+define('PAPYRON_PDF_VERSION', '1.0.1');
+// The internal build identifies the bundled assets independently of the public version.
+define('PAPYRON_PDF_BUILD', '10016');
 define('PAPYRON_PDF_FILE', __FILE__);
 define('PAPYRON_PDF_URL', plugin_dir_url(__FILE__));
 define('PAPYRON_PDF_PATH', plugin_dir_path(__FILE__));
