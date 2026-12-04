@@ -3,7 +3,7 @@
  * Plugin Name: Papyron PDF
  * Plugin URI: https://wpheroes.gr/plugins/papyron-pdf/
  * Description: Display PDFs as page-turning books and organize them in searchable libraries.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: WP Heroes
  * Author URI: https://wpheroes.gr/
  * Requires at least: 6.5
@@ -16,9 +16,9 @@
 
 defined('ABSPATH') || exit;
 
-define('PAPYRON_PDF_VERSION', '1.0.1');
+define('PAPYRON_PDF_VERSION', '1.0.2');
 // The internal build identifies the bundled assets independently of the public version.
-define('PAPYRON_PDF_BUILD', '10016');
+define('PAPYRON_PDF_BUILD', '10017');
 define('PAPYRON_PDF_FILE', __FILE__);
 define('PAPYRON_PDF_URL', plugin_dir_url(__FILE__));
 define('PAPYRON_PDF_PATH', plugin_dir_path(__FILE__));
@@ -43,7 +43,6 @@ require_once PAPYRON_PDF_PATH . 'includes/class-papyron-inserter.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-blocks.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-settings-transfer.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-external-migration.php';
-require_once PAPYRON_PDF_PATH . 'includes/class-papyron-plugin-details.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-elementor.php';
 
 add_action('save_post', array('Papyron_Covers', 'clear_linked_article_cover_cache'), 10, 0);
@@ -95,9 +94,6 @@ add_action('admin_post_papyron_external_rollback', array('Papyron_External_Migra
 add_action('wp_ajax_papyron_import_batch', array('Papyron_Migration', 'ajax_import_batch'));
 add_action('wp_ajax_papyron_rewrite_shortcodes', array('Papyron_Migration', 'ajax_rewrite_shortcodes'));
 add_action('wp_ajax_papyron_rollback_shortcodes', array('Papyron_Migration', 'ajax_rollback_shortcodes'));
-add_action('admin_enqueue_scripts', array('Papyron_Plugin_Details', 'enqueue'));
-add_filter('plugin_row_meta', array('Papyron_Plugin_Details', 'row_meta'), 10, 2);
-add_filter('plugins_api', array('Papyron_Plugin_Details', 'api'), 10, 3);
 add_filter('plugin_action_links_' . plugin_basename(PAPYRON_PDF_FILE), static function($actions) {
     if (!current_user_can('manage_options')) return $actions;
     $link = '<a href="' . esc_url(admin_url('admin.php?page=papyron-settings')) . '">' . esc_html__('Settings', 'papyron-pdf') . '</a>';

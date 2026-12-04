@@ -3,7 +3,7 @@ Contributors: johnpapast
 Tags: pdf, flipbook, document viewer, pdf viewer, library
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -122,6 +122,9 @@ Yes. Imported books keep their PDF URLs, and books created from WordPress Media 
 
 == Changelog ==
 
+= 1.0.2 =
+* Use the official WordPress Plugin Directory for plugin information.
+
 = 1.0.1 =
 * Enforced access checks for password-protected books, PDFs, and library covers.
 * Applied WordPress publishing and category permissions to the editor PDF inserter.
@@ -213,4 +216,4 @@ Yes. Imported books keep their PDF URLs, and books created from WordPress Media 
 
 This plugin bundles Mozilla PDF.js distribution version 6.4.299 in `assets/pdf.min.js` and `assets/pdf.worker.min.js`. PDF.js is licensed under Apache License 2.0; the full license is included in `assets/PDFJS-LICENSE.txt`. The human-readable upstream source is public at https://github.com/mozilla/pdf.js and the exact distribution version is https://www.npmjs.com/package/pdfjs-dist/v/6.4.299 . The bundled files are copied from `pdfjs-dist/build/pdf.min.mjs` and `pdfjs-dist/build/pdf.worker.min.mjs` without modification.
 
-Papyron PDF's human-readable source code, build scripts, and dependency lockfiles are in the [Papyron PDF source repository](https://github.com/jpapastathis/papyron-pdf-public). See the [build instructions](https://github.com/jpapastathis/papyron-pdf-public/blob/main/docs/build.md) to reproduce the bundled assets and create the installation ZIP.
+Papyron PDF's human-readable source code, build scripts, and dependency lockfiles are in the [Papyron PDF source repository](https://github.com/wpheroesgr/papyron-pdf-public). See the [build instructions](https://github.com/wpheroesgr/papyron-pdf-public/blob/main/docs/build.md) to reproduce the bundled assets and create the installation ZIP.
