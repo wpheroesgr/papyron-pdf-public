@@ -1,0 +1,14 @@
+.papyron-single-page {
+    box-sizing: border-box;
+    width: min(100%, 1280px);
+    margin: 0 auto;
+    padding: clamp(24px, 4vw, 56px) 16px;
+}
+
+.papyron-single-header h1 {
+    margin: 0 0 24px;
+}
+
+.papyron-single-content > .papyron-viewer {
+    margin-bottom: 24px;
+}

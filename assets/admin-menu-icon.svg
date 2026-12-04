@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+  <defs>
+    <mask id="papyron-scroll-cutouts">
+      <rect width="20" height="20" fill="#fff"/>
+      <circle cx="15.15" cy="4" r=".9" fill="#000"/>
+      <circle cx="4.85" cy="16" r=".9" fill="#000"/>
+    </mask>
+  </defs>
+  <g fill="#f0f0f1" mask="url(#papyron-scroll-cutouts)">
+    <path d="M4.5 3.5h11v13h-11z"/>
+    <rect x="4.5" y="1.75" width="13" height="4.5" rx="2.25"/>
+    <rect x="2.5" y="13.75" width="13" height="4.5" rx="2.25"/>
+  </g>
+</svg>

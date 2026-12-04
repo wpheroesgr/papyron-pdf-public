@@ -1,0 +1,8 @@
+.papyron-local-details{color:#17233d}
+#plugin-information-title.with-banner h2{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.papyron-local-details h3{margin:22px 0 8px;color:#17233d}
+.papyron-local-details ul{margin-left:1.2em;list-style:disc}
+@media(max-width:600px){#plugin-information-title.with-banner{background-size:cover!important;background-position:center!important}.papyron-local-details h3{margin-top:18px}}
+
+/* The approved character banner is a complete 1544×500 composition. */
+#plugin-information-title.with-banner{background-size:cover;background-position:center}#plugin-information-title.with-banner h2{background:#152238;color:#fff}

@@ -1,0 +1,1716 @@
+# Copyright (C) 2026 WP Heroes
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Papyron PDF 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/papyron-pdf\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-31T18:24:14+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: papyron-pdf\n"
+
+#. Plugin Name of the plugin
+#: papyron-pdf.php
+#: includes/class-papyron-pdf.php:28
+msgid "Papyron PDF"
+msgstr ""
+
+#. Description of the plugin
+#: papyron-pdf.php
+msgid "Display PDFs as page-turning books and organize them in searchable libraries."
+msgstr ""
+
+#. Author of the plugin
+#: papyron-pdf.php
+msgid "WP Heroes"
+msgstr ""
+
+#. Author URI of the plugin
+#: papyron-pdf.php
+msgid "https://wpheroes.gr/"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:11
+msgid "Papyron PDF book"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:12
+msgid "Papyron PDF category"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:13
+#: includes/class-papyron-elementor.php:31
+msgid "Choose a book"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:14
+#: includes/class-papyron-elementor.php:42
+msgid "Choose a category"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:15
+#: includes/class-papyron-inserter.php:62
+msgid "Search books"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:16
+msgid "Search categories"
+msgstr ""
+
+#. translators: %d: the globally configured starting page.
+#: includes/class-papyron-blocks.php:17
+#: includes/class-papyron-global-settings.php:110
+#: includes/class-papyron-settings.php:73
+#: includes/elementor/class-papyron-elementor-book-widget.php:16
+msgid "Starting page"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:18
+#: includes/class-papyron-global-settings.php:125
+#: includes/class-papyron-inserter.php:73
+#: includes/elementor/class-papyron-elementor-library-widget.php:15
+msgid "PDFs per page"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:19
+#: includes/class-papyron-inserter.php:74
+#: includes/elementor/class-papyron-elementor-library-widget.php:16
+msgid "Presentation"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:20
+#: includes/class-papyron-categories.php:115
+#: includes/class-papyron-categories.php:126
+#: includes/class-papyron-global-settings.php:127
+#: includes/class-papyron-inserter.php:75
+#: includes/elementor/class-papyron-elementor-library-widget.php:17
+msgid "Shelf material"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:21
+#: includes/class-papyron-inserter.php:74
+#: includes/class-papyron-inserter.php:75
+#: includes/elementor/class-papyron-elementor-library-widget.php:16
+#: includes/elementor/class-papyron-elementor-library-widget.php:17
+msgid "Inherit category or global setting"
+msgstr ""
+
+#. translators: %s: global Grid or Shelf presentation.
+#: includes/class-papyron-blocks.php:22
+#: includes/class-papyron-categories.php:86
+#: includes/class-papyron-categories.php:88
+#: includes/class-papyron-global-settings.php:126
+#: includes/class-papyron-inserter.php:74
+#: includes/elementor/class-papyron-elementor-library-widget.php:16
+msgid "Grid"
+msgstr ""
+
+#. translators: %s: global Grid or Shelf presentation.
+#: includes/class-papyron-blocks.php:23
+#: includes/class-papyron-categories.php:86
+#: includes/class-papyron-categories.php:89
+#: includes/class-papyron-global-settings.php:126
+#: includes/class-papyron-inserter.php:74
+#: includes/elementor/class-papyron-elementor-library-widget.php:16
+msgid "Shelf"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:24
+#: includes/class-papyron-categories.php:91
+#: includes/class-papyron-global-settings.php:127
+#: includes/class-papyron-inserter.php:75
+#: includes/elementor/class-papyron-elementor-library-widget.php:17
+msgid "Wood"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:25
+#: includes/class-papyron-categories.php:91
+#: includes/class-papyron-global-settings.php:127
+#: includes/class-papyron-inserter.php:75
+#: includes/elementor/class-papyron-elementor-library-widget.php:17
+msgid "Glass"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:26
+#: includes/class-papyron-categories.php:91
+#: includes/class-papyron-global-settings.php:127
+#: includes/class-papyron-inserter.php:75
+#: includes/elementor/class-papyron-elementor-library-widget.php:17
+msgid "Metal"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:27
+msgid "Loading your library…"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:28
+msgid "Select an item to preview it."
+msgstr ""
+
+#: includes/class-papyron-blocks.php:29
+msgid "Use book default"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:30
+msgid "Use library default"
+msgstr ""
+
+#: includes/class-papyron-categories.php:12
+#: includes/class-papyron-categories.php:22
+#: includes/class-papyron-global-settings.php:157
+msgid "PDF Categories"
+msgstr ""
+
+#: includes/class-papyron-categories.php:13
+#: includes/class-papyron-inserter.php:66
+msgid "PDF Category"
+msgstr ""
+
+#: includes/class-papyron-categories.php:14
+msgid "Search PDF Categories"
+msgstr ""
+
+#: includes/class-papyron-categories.php:15
+msgid "All PDF Categories"
+msgstr ""
+
+#: includes/class-papyron-categories.php:16
+msgid "Parent PDF Category"
+msgstr ""
+
+#: includes/class-papyron-categories.php:17
+msgid "Parent PDF Category:"
+msgstr ""
+
+#: includes/class-papyron-categories.php:18
+msgid "Edit PDF Category"
+msgstr ""
+
+#: includes/class-papyron-categories.php:19
+msgid "Update PDF Category"
+msgstr ""
+
+#: includes/class-papyron-categories.php:20
+msgid "Add New PDF Category"
+msgstr ""
+
+#: includes/class-papyron-categories.php:21
+msgid "New PDF Category Name"
+msgstr ""
+
+#: includes/class-papyron-categories.php:63
+msgid "Shortcode"
+msgstr ""
+
+#. translators: %s: global Grid or Shelf presentation.
+#. translators: %s: global shelf material.
+#: includes/class-papyron-categories.php:86
+#: includes/class-papyron-categories.php:94
+#, php-format
+msgid "Inherit global (%s)"
+msgstr ""
+
+#: includes/class-papyron-categories.php:113
+#: includes/class-papyron-categories.php:124
+msgid "Library presentation"
+msgstr ""
+
+#: includes/class-papyron-categories.php:113
+#: includes/class-papyron-categories.php:124
+msgid "Use the global Grid or Shelf default, or override it for this category."
+msgstr ""
+
+#: includes/class-papyron-categories.php:115
+#: includes/class-papyron-categories.php:126
+msgid "Shown only when this category resolves to the Shelf presentation."
+msgstr ""
+
+#: includes/class-papyron-categories.php:191
+msgid "Papyron PDF: category not found."
+msgstr ""
+
+#. translators: %s: localized number of PDFs.
+#: includes/class-papyron-categories.php:231
+#, php-format
+msgid "%s PDF"
+msgid_plural "%s PDFs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-papyron-categories.php:243
+msgid "DIGITAL LIBRARY"
+msgstr ""
+
+#: includes/class-papyron-categories.php:246
+msgid "Explore and browse the PDFs in this collection."
+msgstr ""
+
+#: includes/class-papyron-categories.php:252
+msgid "PDF subcategories"
+msgstr ""
+
+#: includes/class-papyron-categories.php:256
+msgid "Collection PDFs"
+msgstr ""
+
+#: includes/class-papyron-categories.php:260
+msgid "Search PDFs"
+msgstr ""
+
+#: includes/class-papyron-categories.php:260
+#: includes/class-papyron-inserter.php:62
+msgid "Search titles…"
+msgstr ""
+
+#: includes/class-papyron-categories.php:262
+msgid "Sort by"
+msgstr ""
+
+#: includes/class-papyron-categories.php:263
+msgid "Title A–Z"
+msgstr ""
+
+#: includes/class-papyron-categories.php:263
+msgid "Newest first"
+msgstr ""
+
+#: includes/class-papyron-categories.php:263
+msgid "Oldest first"
+msgstr ""
+
+#: includes/class-papyron-categories.php:266
+#: includes/class-papyron-settings.php:79
+msgid "Show"
+msgstr ""
+
+#: includes/class-papyron-categories.php:269
+#: includes/class-papyron-inserter.php:29
+msgid "No PDFs found"
+msgstr ""
+
+#: includes/class-papyron-categories.php:269
+msgid "Try a different search."
+msgstr ""
+
+#: includes/class-papyron-categories.php:269
+msgid "No PDFs have been added to this collection yet."
+msgstr ""
+
+#: includes/class-papyron-categories.php:270
+msgid "View all"
+msgstr ""
+
+#: includes/class-papyron-categories.php:275
+msgid "Open PDF"
+msgstr ""
+
+#: includes/class-papyron-categories.php:279
+msgid "Previous"
+msgstr ""
+
+#: includes/class-papyron-categories.php:279
+msgid "Next"
+msgstr ""
+
+#: includes/class-papyron-categories.php:285
+msgid "PDF pages"
+msgstr ""
+
+#. translators: %d: PDF book post ID.
+#: includes/class-papyron-elementor.php:34
+#, php-format
+msgid "Book #%d"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:15
+msgid "Unknown migration source."
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:20
+#: includes/class-papyron-inserter.php:81
+#: includes/class-papyron-inserter.php:116
+#: includes/class-papyron-settings.php:33
+msgid "Not authorized."
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:44
+msgid "Imported PDF"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:170
+msgid "Import batch completed. Review the remaining books before replacing shortcodes."
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:170
+msgid "Mapped shortcodes were replaced. Unmapped references were kept."
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:170
+msgid "Shortcodes restored."
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:170
+msgid "Some posts changed after migration and were left unchanged."
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:171
+msgid "Import from other PDF plugins"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:171
+msgid "Review source shortcodes and affected posts, import books, then replace mapped references. Source content remains available for rollback."
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:172
+msgid "Migration sources"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:177
+msgid "Unique PDFs"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:178
+#: includes/class-papyron-migration.php:129
+msgid "Affected posts"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:179
+msgid "References"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:190
+#: includes/class-papyron-migration.php:150
+msgid "Shortcodes"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:180
+msgid "Needs manual review"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:181
+msgid "Preview of source books"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:182
+msgid "No compatible PDF references found."
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:184
+msgid "PDF"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:184
+#: includes/class-papyron-migration.php:150
+msgid "Status"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:185
+#: includes/class-papyron-settings-transfer.php:85
+msgid "Imported"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:185
+msgid "Pending"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:188
+msgid "References without a usable PDF URL, private source record, or supported access model need manual review and will not be changed."
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:276
+msgid "Viewer appearance, passwords, role restrictions, annotations, watermarks, and analytics are not transferred. Review access rules before replacing source references."
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:190
+msgid "Posts that contain source shortcodes"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:190
+#: includes/class-papyron-migration.php:150
+msgid "Post"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:194
+msgid "Import next 20 books"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:194
+#: includes/class-papyron-migration.php:139
+msgid "Replace mapped shortcodes"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:194
+msgid "Restore original shortcodes"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:89
+msgid "Papyron Settings"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:89
+msgid "Settings"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:101
+msgid "PAPYRON PDF / PREFERENCES"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:101
+msgid "Papyron settings"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:101
+msgid "Configure the book reader and the PDF category library in separate sections."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:105
+msgid "Settings sections"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:105
+#: includes/class-papyron-global-settings.php:106
+msgid "Book viewer defaults"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:105
+#: includes/class-papyron-global-settings.php:123
+msgid "PDF category pages"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:106
+msgid "Reading direction, toolbar appearance, and background color apply to every PDF. Other viewer defaults can be customized in a book."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:107
+#: includes/class-papyron-settings.php:71
+msgid "Viewer & layout"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:107
+msgid "Set the size and starting view for your books."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:108
+msgid "Viewer height"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:108
+msgid "The space reserved for the book, between 300 and 1200 pixels."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:109
+#: includes/class-papyron-settings.php:76
+msgid "Initial page fit"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:109
+msgid "Choose whether the whole page or its width fills the viewer."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:109
+#: includes/class-papyron-settings.php:76
+#: includes/class-papyron-settings.php:99
+msgid "Fit entire page"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:109
+#: includes/class-papyron-settings.php:76
+#: includes/class-papyron-settings.php:99
+msgid "Fit width"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:110
+msgid "The first PDF page shown when a book opens."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:111
+msgid "Background color"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:111
+msgid "Applies to every PDF; individual books cannot change this color."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:113
+msgid "Reading & appearance"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:113
+msgid "Choose the reading flow and toolbar style."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:114
+msgid "Reading direction"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:114
+msgid "Applies to every PDF; individual books cannot change this direction."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:114
+msgid "Right to left"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:115
+msgid "Toolbar appearance"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:115
+msgid "Applies to every PDF; individual books cannot change this style."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:115
+msgid "Dark toolbar"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:115
+msgid "Light toolbar"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:117
+msgid "Toolbar controls"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:117
+msgid "Show only the actions readers need. Books can still choose their own controls."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:118
+#: includes/class-papyron-pdf.php:128
+#: includes/class-papyron-settings.php:78
+msgid "Page thumbnails"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:118
+msgid "Zoom"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:118
+#: includes/class-papyron-pdf.php:110
+#: includes/class-papyron-pdf.php:133
+msgid "Fullscreen"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:118
+#: includes/class-papyron-pdf.php:111
+#: includes/class-papyron-pdf.php:129
+#: includes/class-papyron-pdf.php:134
+#: includes/class-papyron-settings.php:78
+msgid "Search in PDF"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:118
+#: includes/class-papyron-pdf.php:117
+#: includes/class-papyron-pdf.php:135
+#: includes/class-papyron-settings.php:78
+msgid "Copy link to this page"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:118
+msgid "Print"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:118
+msgid "Download PDF"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:123
+msgid "These settings control both category pages and category shortcodes."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:124
+msgid "Library & collections"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:124
+msgid "Control how many books appear at once in category archives and category shortcodes."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:125
+msgid "Applies to every PDF category. A shortcode can override it with per_page=\"12\" (1-100)."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:131
+msgid "Book-opening animation"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:131
+msgid "Open library books with the 3D cover turn and zoom-in transition. Visitors who prefer reduced motion always skip it."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:131
+msgid "Animate opening books"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:126
+msgid "Default presentation"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:126
+msgid "Existing and new categories use this layout unless the category, block, or shortcode chooses another one."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:127
+msgid "Decorative material used when the shelf presentation is active."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:129
+msgid "Category page"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:129
+msgid "Choose the title, search, sorting and colors for both category views."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:130
+#: includes/class-papyron-pdf.php:129
+msgid "Search"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:130
+msgid "Allow visitors to search within the current PDF category."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:130
+msgid "Show search field"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:131
+msgid "Sorting"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:131
+msgid "Allow visitors to change the order of books."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:131
+msgid "Show sort menu"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:132
+msgid "Page title design"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:132
+msgid "Select the category heading style or hide the visible heading."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:132
+msgid "Featured banner"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:132
+msgid "Simple heading"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:132
+msgid "Hide visible heading"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:133
+msgid "Title background"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:133
+msgid "Color of the featured banner and the simple page title."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:134
+msgid "Accent color"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:134
+msgid "Used for buttons, links, category highlights and pagination."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:136
+msgid "PDF grid columns"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:136
+msgid "Choose how many PDF covers appear in each row on different screen sizes."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:138
+msgid "Desktop columns"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:138
+msgid "Screens 1024px and wider."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:139
+msgid "Tablet columns"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:139
+msgid "Screens from 701px to 1023px."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:140
+msgid "Mobile columns"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:140
+msgid "Screens up to 700px wide."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:153
+msgid "Book settings override viewer defaults. Category settings apply to pages and shortcodes."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:154
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:157
+msgid "ORGANIZE YOUR LIBRARY"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:157
+msgid "Group books and display a paginated category in a post or page. Set a different page size with the shortcode when needed."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:157
+msgid "Manage PDF Categories"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:25
+msgid "Create and insert"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:26
+#: includes/class-papyron-inserter.php:77
+msgid "Insert shortcode"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:27
+msgid "Searching…"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:28
+msgid "Search failed."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:30
+msgid "Could not load the PDF list."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:31
+msgid "No active editor was found for the shortcode."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:32
+msgid "The Media Library is unavailable."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:33
+msgid "Choose PDF"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:34
+msgid "Use PDF"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:35
+#: includes/class-papyron-inserter.php:122
+#: includes/class-papyron-settings.php:24
+#: includes/class-papyron-settings.php:38
+msgid "Select a PDF file."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:36
+msgid "Could not create the PDF book."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:37
+msgid "Choose a PDF category."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:38
+msgid "Enter 1 to 100 PDFs per page."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:39
+msgid "The starting page must be a positive number."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:40
+msgid "Drop a PDF or choose one from the Media Library."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:41
+msgid "Enter a book title."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:42
+msgid "Uploading PDF and creating book…"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:43
+msgid "Creating book…"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:44
+msgid "Choose a Papyron PDF."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:45
+msgid "Choose a PDF or category and insert its shortcode into the content."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:46
+#: includes/class-papyron-inserter.php:61
+msgid "Add PDF"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:61
+msgid "Choose what to show in this post or page."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:61
+msgid "Close"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:62
+msgid "Your books"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:62
+msgid "Choose an existing PDF."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:62
+msgid "Available PDFs"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:62
+#: includes/class-papyron-inserter.php:65
+msgid "Starting page (optional)"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:62
+#: includes/class-papyron-inserter.php:65
+msgid "Book setting"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:62
+msgid "Applies only to this insertion."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:63
+msgid "New book"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:63
+msgid "Upload a PDF or choose one from the Media Library."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:63
+msgid "Drop a PDF here or choose a file"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:63
+msgid "Drop your PDF here"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:63
+msgid "or click to choose a file"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:63
+#: includes/class-papyron-settings.php:68
+msgid "Choose from Media Library"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:63
+msgid "Book title"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:63
+msgid "PDF title"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:63
+msgid "Category (optional)"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:63
+msgid "No category"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:65
+msgid "The book is created when you click Create and insert."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:66
+msgid "Insert an entire PDF category"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:66
+msgid "Choose a category…"
+msgstr ""
+
+#. translators: %d: default number of PDF books displayed per category page.
+#: includes/class-papyron-inserter.php:72
+#, php-format
+msgid "Global default: %d"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:73
+msgid "Leave empty to use the global setting."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:77
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-papyron-inserter.php:97
+msgid "Select a PDF file from the Media Library."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:100
+msgid "The PDF file has no usable URL."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:130
+msgid "The file is not a PDF."
+msgstr ""
+
+#: includes/class-papyron-migration.php:6
+msgid "Migration"
+msgstr ""
+
+#: includes/class-papyron-migration.php:97
+msgid "Request failed."
+msgstr ""
+
+#: includes/class-papyron-migration.php:98
+msgid "Starting book import…"
+msgstr ""
+
+#. translators: %s: comma-separated source book IDs that could not be imported.
+#: includes/class-papyron-migration.php:100
+#, php-format
+msgid "Could not import IDs: %s"
+msgstr ""
+
+#. translators: 1: processed books, 2: total books, 3: created books, 4: skipped books.
+#: includes/class-papyron-migration.php:102
+#, php-format
+msgid "Processed %1$d / %2$d; created %3$d; skipped %4$d."
+msgstr ""
+
+#. translators: 1: created books, 2: skipped books.
+#: includes/class-papyron-migration.php:104
+#, php-format
+msgid "Import finished. Created %1$d books; skipped %2$d. Refresh this page to review the shortcode mapping."
+msgstr ""
+
+#: includes/class-papyron-migration.php:105
+msgid "Replace mapped Real3D shortcodes in site content? Originals will be stored for rollback."
+msgstr ""
+
+#: includes/class-papyron-migration.php:106
+msgid "Replacing mapped shortcodes…"
+msgstr ""
+
+#. translators: %d: number of posts updated.
+#: includes/class-papyron-migration.php:108
+#, php-format
+msgid "Updated %d posts. Refresh this page to verify."
+msgstr ""
+
+#: includes/class-papyron-migration.php:109
+msgid "Restore content changed by Papyron migration? Later edits will be preserved."
+msgstr ""
+
+#: includes/class-papyron-migration.php:110
+msgid "Restoring eligible posts…"
+msgstr ""
+
+#. translators: 1: restored posts, 2: posts with later edits.
+#: includes/class-papyron-migration.php:112
+#, php-format
+msgid "Restored %1$d posts; %2$d had later edits and were left unchanged. Refresh this page to verify."
+msgstr ""
+
+#: includes/class-papyron-migration.php:113
+msgid "Checking missing covers…"
+msgstr ""
+
+#. translators: 1: checked books, 2: total books, 3: generated covers, 4: skipped covers, 5: failed covers.
+#: includes/class-papyron-migration.php:115
+#, php-format
+msgid "Checked %1$d / %2$d; generated %3$d; skipped %4$d; failed %5$d."
+msgstr ""
+
+#. translators: %s: comma-separated Papyron book IDs whose covers could not be generated.
+#: includes/class-papyron-migration.php:117
+#, php-format
+msgid "Could not generate covers for Papyron IDs: %s."
+msgstr ""
+
+#: includes/class-papyron-migration.php:118
+msgid "Refresh this page to view the new count."
+msgstr ""
+
+#. translators: 1: generated covers, 2: skipped covers, 3: optional follow-up message.
+#: includes/class-papyron-migration.php:120
+#, php-format
+msgid "Cover check finished. Generated %1$d; skipped %2$d. %3$s"
+msgstr ""
+
+#: includes/class-papyron-migration.php:123
+msgid "PAPYRON PDF / MIGRATION"
+msgstr ""
+
+#: includes/class-papyron-migration.php:123
+msgid "Bring your books over"
+msgstr ""
+
+#: includes/class-papyron-migration.php:123
+msgid "Move Real3D books into Papyron, update their shortcodes, and prepare missing covers. The original Real3D records are preserved."
+msgstr ""
+
+#: includes/class-papyron-migration.php:125
+msgid "Source books"
+msgstr ""
+
+#: includes/class-papyron-migration.php:125
+msgid "Real3D records found"
+msgstr ""
+
+#: includes/class-papyron-migration.php:126
+msgid "Imported books"
+msgstr ""
+
+#: includes/class-papyron-migration.php:126
+msgid "Already in Papyron"
+msgstr ""
+
+#. translators: %d: number of legacy shortcodes found in posts and pages.
+#: includes/class-papyron-migration.php:128
+#, php-format
+msgid "%d legacy shortcodes"
+msgstr ""
+
+#: includes/class-papyron-migration.php:130
+msgid "Unmapped shortcodes"
+msgstr ""
+
+#: includes/class-papyron-migration.php:130
+msgid "Import books before replacing"
+msgstr ""
+
+#: includes/class-papyron-migration.php:130
+msgid "Ready for review"
+msgstr ""
+
+#: includes/class-papyron-migration.php:132
+msgid "Run this on staging first and back up your site before changing post content. Review the affected posts below after importing."
+msgstr ""
+
+#. translators: 1: imported books, 2: total source books.
+#: includes/class-papyron-migration.php:135
+#, php-format
+msgid "%1$d of %2$d imported"
+msgstr ""
+
+#: includes/class-papyron-migration.php:136
+msgid "Import PDF books"
+msgstr ""
+
+#: includes/class-papyron-migration.php:136
+msgid "Start with the source records."
+msgstr ""
+
+#: includes/class-papyron-migration.php:136
+msgid "Create Papyron books from valid Real3D records. Running this again skips books already imported and can fill missing covers."
+msgstr ""
+
+#: includes/class-papyron-migration.php:136
+msgid "Import Real3D books"
+msgstr ""
+
+#. translators: 1: legacy shortcodes found, 2: shortcodes without a matching imported book.
+#: includes/class-papyron-migration.php:138
+#, php-format
+msgid "%1$d found · %2$d unmapped"
+msgstr ""
+
+#: includes/class-papyron-migration.php:139
+msgid "Replace shortcodes"
+msgstr ""
+
+#: includes/class-papyron-migration.php:139
+msgid "Connect existing posts to Papyron."
+msgstr ""
+
+#: includes/class-papyron-migration.php:139
+msgid "Replace mapped [real3dflipbook] references in posts and pages. Original content is saved for rollback."
+msgstr ""
+
+#. translators: %d: number of PDF books without a cover image.
+#: includes/class-papyron-migration.php:141
+#, php-format
+msgid "%d books need covers"
+msgstr ""
+
+#: includes/class-papyron-migration.php:142
+msgid "Generate missing covers"
+msgstr ""
+
+#: includes/class-papyron-migration.php:142
+msgid "Finish the visual library."
+msgstr ""
+
+#: includes/class-papyron-migration.php:142
+msgid "Create first-page thumbnails for PDFs without a featured image. Existing covers are never replaced."
+msgstr ""
+
+#: includes/class-papyron-migration.php:144
+msgid "Migration activity"
+msgstr ""
+
+#: includes/class-papyron-migration.php:145
+msgid "RECOVERY"
+msgstr ""
+
+#: includes/class-papyron-migration.php:145
+msgid "Need to undo shortcode changes?"
+msgstr ""
+
+#: includes/class-papyron-migration.php:145
+msgid "Restore posts that have not been edited since replacement. Later edits stay in place and are reported as conflicts."
+msgstr ""
+
+#: includes/class-papyron-migration.php:145
+msgid "Rollback shortcode replacements"
+msgstr ""
+
+#: includes/class-papyron-migration.php:146
+msgid "Posts using the old shortcode"
+msgstr ""
+
+#: includes/class-papyron-migration.php:146
+msgid "Review these posts before replacing references."
+msgstr ""
+
+#: includes/class-papyron-migration.php:146
+msgid "Refresh results"
+msgstr ""
+
+#: includes/class-papyron-migration.php:148
+msgid "No posts or pages currently contain the Real3D shortcode."
+msgstr ""
+
+#: includes/class-papyron-migration.php:150
+msgid "Type"
+msgstr ""
+
+#: includes/class-papyron-migration.php:166
+msgid "Not authorized"
+msgstr ""
+
+#: includes/class-papyron-migration.php:228
+msgid "Unmapped shortcodes remain. Import first."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:28
+msgid "Papyron PDFs"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:77
+msgid "Papyron PDF: document not found."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:81
+msgid "Papyron PDF: PDF URL missing."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:98
+#: includes/class-papyron-pdf.php:128
+msgid "Loading PDF…"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:99
+msgid "Loading page…"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:100
+msgid "The PDF file was not found. Check its URL or replace the file in the book settings."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:101
+msgid "Access to this PDF was denied. Check the file permissions."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:102
+msgid "This file is not a valid PDF or is damaged."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:103
+msgid "This PDF requires a password and cannot be opened here."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:104
+msgid "The PDF could not be reached. Check your connection and try again."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:105
+msgid "Could not load this PDF. Try again or open the PDF file directly."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:106
+msgid "Could not display this PDF page. Please try again."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:107
+#: includes/class-papyron-pdf.php:128
+msgid "Retry"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:108
+msgid "Page"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:109
+msgid "Exit fullscreen"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:112
+#: includes/class-papyron-pdf.php:129
+msgid "Search text…"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:113
+msgid "Searching PDF pages…"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:114
+msgid "No matches found."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:115
+msgid "matching pages"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:116
+msgid "Search is unavailable for this PDF."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:118
+msgid "Page link copied"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:119
+msgid "Could not copy the link."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:128
+#: includes/class-papyron-pdf.php:130
+msgid "Previous page"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:128
+#: includes/class-papyron-pdf.php:130
+msgid "Next page"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:131
+msgid "Show page thumbnails"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:132
+msgid "Zoom out"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:132
+msgid "Zoom in"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:136
+msgid "Print PDF"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:137
+msgid "Open PDF file"
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:17
+msgid "View Papyron PDF details"
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:17
+msgid "View details"
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:38
+msgid "Papyron PDF brings PDF publications into WordPress with a page-turning viewer and organized document libraries."
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:39
+msgid "The name nods to papyrus: a writing support made in ancient Egypt and later used for Greek texts. Papyron carries that tradition of readable, portable documents into WordPress."
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:40
+msgid "Present PDFs as books"
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:41
+msgid "Publish individual books or searchable, sortable PDF collections."
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:42
+msgid "Let readers turn pages, zoom, search PDF text, and copy links to individual pages."
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:43
+msgid "Add books and collections with native blocks, shortcodes, the Classic Editor picker, or Elementor widgets when Elementor is active."
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:44
+msgid "Set global presentation defaults and enable selected per-book overrides."
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:45
+msgid "Optional migration tools"
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:46
+msgid "Review and import compatible PDF references from supported plugins, then replace mapped shortcodes. Back up the database and test the workflow on staging first."
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:49
+msgid "Upload and activate the Papyron PDF ZIP."
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:50
+msgid "Create a book under Papyron PDFs and choose an existing Media Library PDF or upload a new one."
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:51
+msgid "Add the book or a PDF category to content with a block, picker, or shortcode."
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:52
+msgid "Choose viewer and library defaults under Papyron PDFs → Settings."
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:63
+msgid "Display PDFs as page-turning books, add document search and page links, and organize your publications in a WordPress PDF library."
+msgstr ""
+
+#: includes/class-papyron-plugin-details.php:67
+msgid "Added Elementor book and library widgets, Grid and Shelf presentations, and refined page-turn interaction."
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:8
+msgid "You are not allowed to manage these settings."
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:66
+msgid "The settings file is invalid or incomplete."
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:66
+msgid "The import preview expired. Upload the file again."
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:66
+msgid "Papyron settings imported."
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:67
+msgid "Move settings between sites"
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:67
+msgid "Export a JSON file and preview its values before importing on another site. Books and uploaded files are not included."
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:69
+msgid "Export"
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:71
+msgid "Download settings JSON"
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:72
+msgid "Import"
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:74
+msgid "Choose a Papyron settings JSON file"
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:75
+msgid "Preview import"
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:81
+msgid "Import preview"
+msgstr ""
+
+#. translators: %d: number of settings that will change.
+#: includes/class-papyron-settings-transfer.php:83
+#, php-format
+msgid "%d settings will change."
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:85
+msgid "Setting"
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:85
+msgid "Current"
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:94
+msgid "Apply imported settings"
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:101
+#: includes/class-papyron-settings-transfer.php:102
+msgid "On"
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:101
+#: includes/class-papyron-settings-transfer.php:102
+msgid "Off"
+msgstr ""
+
+#: includes/class-papyron-settings.php:17
+#: includes/class-papyron-settings.php:96
+#: includes/class-papyron-settings.php:119
+msgid "Custom"
+msgstr ""
+
+#: includes/class-papyron-settings.php:18
+#: includes/class-papyron-settings.php:96
+#: includes/class-papyron-settings.php:119
+msgid "Global"
+msgstr ""
+
+#: includes/class-papyron-settings.php:19
+msgid "PDF selected. Save the book to apply this change."
+msgstr ""
+
+#: includes/class-papyron-settings.php:20
+msgid "PDF removed from this book. Save to apply this change."
+msgstr ""
+
+#: includes/class-papyron-settings.php:21
+msgid "Media Library is unavailable."
+msgstr ""
+
+#: includes/class-papyron-settings.php:22
+msgid "Select PDF"
+msgstr ""
+
+#: includes/class-papyron-settings.php:23
+msgid "Use this PDF"
+msgstr ""
+
+#: includes/class-papyron-settings.php:25
+msgid "Drop a PDF file."
+msgstr ""
+
+#. translators: %s: name of the PDF file being uploaded.
+#: includes/class-papyron-settings.php:27
+#, php-format
+msgid "Uploading %s..."
+msgstr ""
+
+#: includes/class-papyron-settings.php:28
+msgid "Upload failed."
+msgstr ""
+
+#: includes/class-papyron-settings.php:35
+msgid "Invalid document."
+msgstr ""
+
+#: includes/class-papyron-settings.php:36
+msgid "No file was selected."
+msgstr ""
+
+#: includes/class-papyron-settings.php:46
+msgid "The uploaded file is not a PDF."
+msgstr ""
+
+#: includes/class-papyron-settings.php:52
+msgid "Papyron PDF settings"
+msgstr ""
+
+#: includes/class-papyron-settings.php:64
+msgid "Source PDF"
+msgstr ""
+
+#: includes/class-papyron-settings.php:64
+msgid "Choose the file readers will see in this book."
+msgstr ""
+
+#: includes/class-papyron-settings.php:67
+msgid "PDF:"
+msgstr ""
+
+#: includes/class-papyron-settings.php:67
+msgid "Replace PDF"
+msgstr ""
+
+#: includes/class-papyron-settings.php:67
+msgid "Remove PDF"
+msgstr ""
+
+#: includes/class-papyron-settings.php:68
+msgid "Drag and drop a PDF here, or"
+msgstr ""
+
+#: includes/class-papyron-settings.php:68
+msgid "choose a file"
+msgstr ""
+
+#: includes/class-papyron-settings.php:69
+msgid "Removing the PDF disconnects it from this book. The Media Library file remains available."
+msgstr ""
+
+#: includes/class-papyron-settings.php:70
+msgid "BOOK PREFERENCES"
+msgstr ""
+
+#: includes/class-papyron-settings.php:70
+msgid "Make this PDF your own"
+msgstr ""
+
+#: includes/class-papyron-settings.php:70
+msgid "Turn on a switch to replace the global value for this PDF. Turn it off to inherit the global setting again."
+msgstr ""
+
+#: includes/class-papyron-settings.php:70
+msgid "View global settings"
+msgstr ""
+
+#: includes/class-papyron-settings.php:71
+msgid "Control how this PDF first appears."
+msgstr ""
+
+#. translators: %d: the globally configured starting page.
+#: includes/class-papyron-settings.php:73
+#, php-format
+msgid "Page %d"
+msgstr ""
+
+#. translators: %d: the globally configured viewer height in pixels.
+#: includes/class-papyron-settings.php:75
+msgid "Viewer height (px)"
+msgstr ""
+
+#. translators: %d: the globally configured viewer height in pixels.
+#: includes/class-papyron-settings.php:75
+#, php-format
+msgid "%d px"
+msgstr ""
+
+#: includes/class-papyron-settings.php:77
+msgid "Navigation and controls"
+msgstr ""
+
+#: includes/class-papyron-settings.php:77
+msgid "Navigation & controls"
+msgstr ""
+
+#: includes/class-papyron-settings.php:77
+msgid "Choose which actions appear in this book toolbar."
+msgstr ""
+
+#: includes/class-papyron-settings.php:78
+msgid "Zoom buttons"
+msgstr ""
+
+#: includes/class-papyron-settings.php:78
+msgid "Fullscreen button"
+msgstr ""
+
+#: includes/class-papyron-settings.php:78
+msgid "Print button"
+msgstr ""
+
+#: includes/class-papyron-settings.php:78
+msgid "Download PDF link"
+msgstr ""
+
+#: includes/class-papyron-settings.php:79
+msgid "Hide"
+msgstr ""
+
+#: includes/class-papyron-settings.php:81
+msgid "Embed this PDF"
+msgstr ""
+
+#: includes/class-papyron-settings.php:81
+msgid "Use this shortcode in a post or page."
+msgstr ""
+
+#. translators: %s: the name of a book setting, such as Starting page.
+#. translators: %s: the name of a toolbar setting, such as Download PDF link.
+#: includes/class-papyron-settings.php:91
+#: includes/class-papyron-settings.php:114
+#, php-format
+msgid "Use a custom %s for this PDF"
+msgstr ""
+
+#. translators: %s: the current global default for this book setting.
+#. translators: %s: the current global default choice for this book setting.
+#: includes/class-papyron-settings.php:93
+#: includes/class-papyron-settings.php:116
+#, php-format
+msgid "Global default: %s"
+msgstr ""
+
+#. translators: %s: a selectable value, such as Show or Hide.
+#: includes/class-papyron-settings.php:123
+#, php-format
+msgid "%s for this PDF"
+msgstr ""
+
+#: includes/elementor/class-papyron-elementor-book-widget.php:6
+msgid "Papyron PDF Book"
+msgstr ""
+
+#: includes/elementor/class-papyron-elementor-book-widget.php:14
+msgid "Book"
+msgstr ""
+
+#: includes/elementor/class-papyron-elementor-book-widget.php:15
+msgid "PDF book"
+msgstr ""
+
+#: includes/elementor/class-papyron-elementor-book-widget.php:16
+msgid "Use 0 to keep the book default."
+msgstr ""
+
+#: includes/elementor/class-papyron-elementor-library-widget.php:6
+msgid "Papyron PDF Library"
+msgstr ""
+
+#: includes/elementor/class-papyron-elementor-library-widget.php:13
+msgid "Library"
+msgstr ""
+
+#: includes/elementor/class-papyron-elementor-library-widget.php:14
+msgid "PDF category"
+msgstr ""
+
+#: includes/elementor/class-papyron-elementor-library-widget.php:15
+msgid "Use 0 to inherit the library default."
+msgstr ""
+
+msgid "Tools"
+msgstr ""

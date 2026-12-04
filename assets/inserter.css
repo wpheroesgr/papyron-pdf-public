@@ -1,0 +1,49 @@
+.papyron-insert-trigger{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:32px;padding:0 10px 0 6px!important;margin-left:7px!important;color:#33469a!important;border-color:#b8c4e7!important;font-weight:600}
+.papyron-insert-trigger .papyron-insert-icon{display:block;flex:none;width:22px;height:22px;color:#3655c9}
+.papyron-insert-trigger > span{display:block;line-height:1}
+.papyron-insert-dialog{box-sizing:border-box;width:min(94vw,680px);max-height:min(90dvh,850px);padding:0;border:0;border-radius:18px;background:#fff;color:#202b40;box-shadow:0 25px 80px #101d3540;font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
+.papyron-insert-dialog::backdrop{background:#10182999}
+.papyron-insert-shell{display:flex;flex-direction:column;max-height:min(90dvh,850px);min-height:0}
+.papyron-insert-header{display:flex;flex:none;align-items:flex-start;justify-content:space-between;gap:16px;padding:25px 28px;background:linear-gradient(120deg,#1b2c54,#344ca1);color:#fff}
+.papyron-insert-header span{color:#c9d4ff;font-size:10px;font-weight:800;letter-spacing:.16em}
+.papyron-insert-header h2{margin:6px 0 5px;color:#fff;font-size:24px;line-height:1.2}
+.papyron-insert-header p{margin:0;color:#e7ebff;font-size:13px}
+.papyron-insert-close{flex:none;width:32px;height:32px;margin:0;border:1px solid #ffffff7a;border-radius:8px;background:#ffffff1a;color:#fff;font:24px/1 system-ui,sans-serif;cursor:pointer}
+.papyron-insert-close:hover{background:#ffffff32}
+.papyron-insert-body{flex:1 1 auto;min-height:0;padding:24px 28px 20px;overflow-y:auto;background:#f5f7fc}
+.papyron-insert-body label{display:block;margin:0 0 7px;color:#283757;font-size:12px;font-weight:750}
+.papyron-insert-body input:not([type=file]),.papyron-insert-body select{box-sizing:border-box;width:100%;max-width:none;min-height:42px;margin:0 0 15px;border:1px solid #cbd3e3;border-radius:9px;background:#fff;color:#202b40;font:inherit;box-shadow:none}
+.papyron-insert-body input{padding:0 11px}
+.papyron-insert-body select{padding:0 9px}
+.papyron-insert-body select[size]{height:170px;padding:4px;overflow:auto}
+.papyron-insert-body select[size] option{padding:8px 10px;border-radius:6px}
+.papyron-insert-body section{padding:20px;margin-bottom:14px;border:1px solid #dfe5f0;border-radius:14px;background:#fff;transition:border-color .16s,box-shadow .16s}
+.papyron-insert-body section.is-active,.papyron-insert-category.is-active{border-color:#6179df;box-shadow:0 0 0 3px #425de719}
+.papyron-insert-section-head{display:flex;align-items:center;gap:12px;margin-bottom:17px}
+.papyron-insert-step{display:grid;flex:none;place-items:center;width:34px;height:34px;border-radius:10px;background:#e9edff;color:#3752bb;font-size:12px;font-weight:800}
+.papyron-insert-section-head h3{margin:0;color:#1f2d4c;font-size:16px;line-height:1.3}
+.papyron-insert-section-head p{margin:3px 0 0;color:#68758f;font-size:12px}
+.papyron-insert-existing .papyron-insert-start{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px;padding:2px 0 0}
+.papyron-insert-existing .papyron-insert-start label{flex-basis:100%}
+.papyron-insert-existing .papyron-insert-start input{flex:0 0 160px;margin-bottom:0}
+.papyron-insert-dropzone{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:132px;padding:18px;border:2px dashed #b9c6e5;border-radius:12px;background:#f8faff;color:#465b91;text-align:center;cursor:pointer;transition:background .16s,border-color .16s}
+.papyron-insert-dropzone:hover,.papyron-insert-dropzone:focus-visible,.papyron-insert-dropzone.is-dragging{border-color:#3655d7;background:#edf1ff;outline:none}
+.papyron-insert-drop-icon{display:grid;place-items:center;width:32px;height:32px;margin-bottom:5px;border-radius:9px;background:#dfe6ff;color:#3451bd;font-size:23px;line-height:1}
+.papyron-insert-dropzone strong{color:#23365e;font-size:14px}
+.papyron-insert-dropzone>span:last-child{color:#71809d;font-size:12px}
+.papyron-insert-new-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:16px;padding-top:16px;border-top:1px solid #e8ecf5}
+.papyron-insert-field-wide,.papyron-insert-new-fields>.description{grid-column:1/-1}
+.papyron-insert-body [hidden]{display:none!important}
+.papyron-insert-body .description{margin:0;color:#65728a;font-size:12px;line-height:1.45}
+.papyron-insert-body .papyron-insert-choose{display:block;margin:11px auto 0;border-radius:7px}
+.papyron-insert-file{margin:12px 0 0;padding:9px 12px;border-radius:8px;background:#e9f5ef;color:#27634b;font-size:12px;font-weight:750;overflow-wrap:anywhere}
+.papyron-insert-start input,#papyron-insert-per-page,#papyron-insert-new-start-page{max-width:170px}
+.papyron-insert-category{margin-bottom:2px;border:1px solid #dfe5f0;border-radius:12px;background:#fff}
+.papyron-insert-category summary{padding:15px 18px;color:#3752a6;font-weight:750;cursor:pointer}
+.papyron-insert-category-fields{padding:0 18px 17px}
+.papyron-insert-category-fields>[data-papyron-insert-material]{display:block}
+.papyron-insert-status{min-height:20px;margin:16px 2px 0;color:#b43737;font-size:13px;font-weight:650}
+.papyron-insert-status:empty{visibility:hidden}
+.papyron-insert-footer{display:flex;flex:none;justify-content:flex-end;gap:9px;padding:16px 28px;border-top:1px solid #e6eaf3;background:#f8f9fc}
+.papyron-insert-footer .button{min-height:38px;padding:0 16px;border-radius:7px}
+@media(max-width:560px){.papyron-insert-dialog{width:calc(100vw - 20px);max-height:92dvh}.papyron-insert-header,.papyron-insert-body,.papyron-insert-footer{padding-left:18px;padding-right:18px}.papyron-insert-header h2{font-size:21px}.papyron-insert-new-fields{display:block}}

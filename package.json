@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "bundle-pdfjs": "cp node_modules/pdfjs-dist/build/pdf.min.mjs assets/pdf.min.js && cp node_modules/pdfjs-dist/build/pdf.worker.min.mjs assets/pdf.worker.min.js"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "6.4.299"
+  }
+}

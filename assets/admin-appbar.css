@@ -1,0 +1,162 @@
+.papyron-appbar {
+	--papyron-ink: #1d2327;
+	--papyron-line: #dcdcde;
+	--papyron-accent: #3266e3;
+	--papyron-accent-wash: #eef3ff;
+	display: flex;
+	align-items: stretch;
+	gap: 8px;
+	box-sizing: border-box;
+	clear: both;
+	min-height: 50px;
+	margin-block-start: 12px;
+	padding: 0 8px 0 18px;
+	border: 1px solid var(--papyron-line);
+	border-radius: 8px;
+	background: #fff;
+	font-size: 14px;
+}
+
+.papyron-appbar__brand {
+	display: flex;
+	align-items: center;
+	padding-right: 18px;
+	margin-right: 4px;
+	border-right: 1px solid #f0f0f1;
+	font-weight: 600;
+	color: var(--papyron-ink);
+	white-space: nowrap;
+}
+
+.papyron-appbar :where(ul) { margin: 0; padding: 0; list-style: none; }
+.papyron-appbar li { margin: 0; }
+
+.papyron-appbar__primary { display: flex; align-items: stretch; gap: 2px; min-width: 0; }
+.papyron-appbar__primary > li { display: flex; }
+
+.papyron-appbar__link {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 12px 0;
+	border-bottom: 3px solid transparent;
+	color: var(--papyron-ink);
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.papyron-appbar a.papyron-appbar__link:hover,
+.papyron-appbar summary.papyron-appbar__link:hover { color: var(--papyron-accent); }
+
+.papyron-appbar__link[aria-current="page"],
+.papyron-appbar__menu.is-current > summary {
+	border-bottom-color: var(--papyron-accent);
+	font-weight: 600;
+}
+
+.papyron-appbar a:focus-visible,
+.papyron-appbar summary:focus-visible {
+	outline: 2px solid var(--papyron-accent);
+	outline-offset: -4px;
+	box-shadow: none;
+}
+
+.papyron-appbar__secondary { display: flex; align-items: stretch; gap: 2px; margin-inline-start: auto; }
+
+.papyron-appbar__menu { position: relative; display: flex; }
+.papyron-appbar__menu > summary { list-style: none; }
+.papyron-appbar__menu > summary::-webkit-details-marker { display: none; }
+.papyron-appbar__menu > summary::after {
+	content: "";
+	width: 0;
+	height: 0;
+	margin-left: 2px;
+	border-top: 5px solid currentColor;
+	border-right: 4px solid transparent;
+	border-left: 4px solid transparent;
+}
+.papyron-appbar__menu[open] > summary::after { transform: rotate(180deg); }
+
+.papyron-appbar__dropdown {
+	position: absolute;
+	top: calc(100% + 6px);
+	inset-inline-end: 0;
+	z-index: 1000;
+	min-width: 170px;
+	padding: 6px;
+	border: 1px solid var(--papyron-line);
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: 0 12px 28px rgba(29, 35, 39, 0.14);
+}
+
+.papyron-appbar .papyron-appbar__dropdown a {
+	display: block;
+	padding: 8px 12px;
+	border-radius: 4px;
+	color: var(--papyron-ink);
+	text-decoration: none;
+}
+
+.papyron-appbar .papyron-appbar__dropdown a:hover { background: #f6f7f7; }
+
+.papyron-appbar .papyron-appbar__dropdown a[aria-current="page"] {
+	background: var(--papyron-accent-wash);
+	color: #263e83;
+	font-weight: 600;
+}
+
+.papyron-appbar__settings .dashicons { width: 18px; height: 18px; font-size: 18px; }
+
+@media (max-width: 782px) {
+	.papyron-appbar {
+		flex-wrap: wrap;
+		gap: 0;
+		margin-block-start: 10px;
+		padding: 0 6px;
+	}
+	.papyron-appbar__brand { display: none; }
+	.papyron-appbar__primary {
+		flex: 1 0 100%;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.papyron-appbar__link { min-height: 46px; }
+	.papyron-appbar__secondary {
+		flex: 1 0 100%;
+		justify-content: space-between;
+		margin-left: 0;
+		border-top: 1px solid #f0f0f1;
+	}
+	.papyron-appbar__dropdown { inset-inline-end: auto; inset-inline-start: 0; }
+}
+
+@media (max-width: 600px) {
+    .papyron-responsive-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .papyron-responsive-table tbody,
+    .papyron-responsive-table tr,
+    .papyron-responsive-table td {
+        display: block;
+    }
+
+    .papyron-responsive-table td {
+        overflow-wrap: anywhere;
+    }
+
+    .papyron-responsive-table td[data-label]::before {
+        display: block;
+        margin-block-end: 3px;
+        font-weight: 600;
+        content: attr(data-label) / "";
+    }
+}

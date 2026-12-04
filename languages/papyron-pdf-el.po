@@ -1,0 +1,2228 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Papyron PDF 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/papyron-pdf\n"
+"POT-Creation-Date: 2026-10-31T18:24:14+00:00\n"
+"PO-Revision-Date: 2026-10-31 18:24+0000\n"
+"Last-Translator: Papyron PDF contributors\n"
+"Language-Team: Greek\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: papyron-pdf.php includes/class-papyron-pdf.php:28
+msgid "Papyron PDF"
+msgstr "Papyron PDF"
+
+#. Description of the plugin
+#: papyron-pdf.php
+#, fuzzy
+msgid ""
+"Display PDFs as page-turning books and organize them in searchable libraries."
+msgstr ""
+"Προβάλετε PDF ως βιβλία με αλλαγή σελίδων, προσθέστε αναζήτηση και "
+"συνδέσμους σελίδων και οργανώστε τις εκδόσεις σας σε βιβλιοθήκη PDF του "
+"WordPress."
+
+#. Author of the plugin
+#: papyron-pdf.php
+msgid "WP Heroes"
+msgstr ""
+
+#. Author URI of the plugin
+#: papyron-pdf.php
+msgid "https://wpheroes.gr/"
+msgstr ""
+
+#: includes/class-papyron-blocks.php:11
+msgid "Papyron PDF book"
+msgstr "Βιβλίο Papyron PDF"
+
+#: includes/class-papyron-blocks.php:12
+msgid "Papyron PDF category"
+msgstr "Κατηγορία Papyron PDF"
+
+#: includes/class-papyron-blocks.php:13 includes/class-papyron-elementor.php:31
+msgid "Choose a book"
+msgstr "Επιλέξτε βιβλίο"
+
+#: includes/class-papyron-blocks.php:14 includes/class-papyron-elementor.php:42
+msgid "Choose a category"
+msgstr "Επιλέξτε κατηγορία"
+
+#: includes/class-papyron-blocks.php:15 includes/class-papyron-inserter.php:62
+msgid "Search books"
+msgstr "Αναζήτηση βιβλίου"
+
+#: includes/class-papyron-blocks.php:16
+msgid "Search categories"
+msgstr "Αναζήτηση κατηγοριών PDF"
+
+#. translators: %d: the globally configured starting page.
+#: includes/class-papyron-blocks.php:17
+#: includes/class-papyron-global-settings.php:110
+#: includes/class-papyron-settings.php:73
+#: includes/elementor/class-papyron-elementor-book-widget.php:16
+msgid "Starting page"
+msgstr "Αρχική σελίδα"
+
+#: includes/class-papyron-blocks.php:18
+#: includes/class-papyron-global-settings.php:125
+#: includes/class-papyron-inserter.php:73
+#: includes/elementor/class-papyron-elementor-library-widget.php:15
+msgid "PDFs per page"
+msgstr "PDF ανά σελίδα"
+
+#: includes/class-papyron-blocks.php:19 includes/class-papyron-inserter.php:74
+#: includes/elementor/class-papyron-elementor-library-widget.php:16
+msgid "Presentation"
+msgstr "Παρουσίαση"
+
+#: includes/class-papyron-blocks.php:20
+#: includes/class-papyron-categories.php:115
+#: includes/class-papyron-categories.php:126
+#: includes/class-papyron-global-settings.php:127
+#: includes/class-papyron-inserter.php:75
+#: includes/elementor/class-papyron-elementor-library-widget.php:17
+msgid "Shelf material"
+msgstr "Υλικό ραφιού"
+
+#: includes/class-papyron-blocks.php:21 includes/class-papyron-inserter.php:74
+#: includes/class-papyron-inserter.php:75
+#: includes/elementor/class-papyron-elementor-library-widget.php:16
+#: includes/elementor/class-papyron-elementor-library-widget.php:17
+msgid "Inherit category or global setting"
+msgstr "Κληρονόμηση ρύθμισης κατηγορίας ή γενικής ρύθμισης"
+
+#. translators: %s: global Grid or Shelf presentation.
+#: includes/class-papyron-blocks.php:22
+#: includes/class-papyron-categories.php:86
+#: includes/class-papyron-categories.php:88
+#: includes/class-papyron-global-settings.php:126
+#: includes/class-papyron-inserter.php:74
+#: includes/elementor/class-papyron-elementor-library-widget.php:16
+msgid "Grid"
+msgstr "Πλέγμα"
+
+#. translators: %s: global Grid or Shelf presentation.
+#: includes/class-papyron-blocks.php:23
+#: includes/class-papyron-categories.php:86
+#: includes/class-papyron-categories.php:89
+#: includes/class-papyron-global-settings.php:126
+#: includes/class-papyron-inserter.php:74
+#: includes/elementor/class-papyron-elementor-library-widget.php:16
+msgid "Shelf"
+msgstr "Ράφι"
+
+#: includes/class-papyron-blocks.php:24
+#: includes/class-papyron-categories.php:91
+#: includes/class-papyron-global-settings.php:127
+#: includes/class-papyron-inserter.php:75
+#: includes/elementor/class-papyron-elementor-library-widget.php:17
+msgid "Wood"
+msgstr "Ξύλο"
+
+#: includes/class-papyron-blocks.php:25
+#: includes/class-papyron-categories.php:91
+#: includes/class-papyron-global-settings.php:127
+#: includes/class-papyron-inserter.php:75
+#: includes/elementor/class-papyron-elementor-library-widget.php:17
+msgid "Glass"
+msgstr "Γυαλί"
+
+#: includes/class-papyron-blocks.php:26
+#: includes/class-papyron-categories.php:91
+#: includes/class-papyron-global-settings.php:127
+#: includes/class-papyron-inserter.php:75
+#: includes/elementor/class-papyron-elementor-library-widget.php:17
+msgid "Metal"
+msgstr "Μέταλλο"
+
+#: includes/class-papyron-blocks.php:27
+msgid "Loading your library…"
+msgstr "Φόρτωση βιβλιοθήκης…"
+
+#: includes/class-papyron-blocks.php:28
+msgid "Select an item to preview it."
+msgstr "Επιλέξτε ένα στοιχείο για προεπισκόπηση."
+
+#: includes/class-papyron-blocks.php:29
+msgid "Use book default"
+msgstr "Χρήση προεπιλογής βιβλίου"
+
+#: includes/class-papyron-blocks.php:30
+msgid "Use library default"
+msgstr "Χρήση προεπιλογής βιβλιοθήκης"
+
+#: includes/class-papyron-categories.php:12
+#: includes/class-papyron-categories.php:22
+#: includes/class-papyron-global-settings.php:157
+msgid "PDF Categories"
+msgstr "Κατηγορίες PDF"
+
+#: includes/class-papyron-categories.php:13
+#: includes/class-papyron-inserter.php:66
+msgid "PDF Category"
+msgstr "Κατηγορία PDF"
+
+#: includes/class-papyron-categories.php:14
+msgid "Search PDF Categories"
+msgstr "Αναζήτηση κατηγοριών PDF"
+
+#: includes/class-papyron-categories.php:15
+msgid "All PDF Categories"
+msgstr "Όλες οι κατηγορίες PDF"
+
+#: includes/class-papyron-categories.php:16
+msgid "Parent PDF Category"
+msgstr "Γονική κατηγορία PDF"
+
+#: includes/class-papyron-categories.php:17
+msgid "Parent PDF Category:"
+msgstr "Γονική κατηγορία PDF:"
+
+#: includes/class-papyron-categories.php:18
+msgid "Edit PDF Category"
+msgstr "Επεξεργασία κατηγορίας PDF"
+
+#: includes/class-papyron-categories.php:19
+msgid "Update PDF Category"
+msgstr "Ενημέρωση κατηγορίας PDF"
+
+#: includes/class-papyron-categories.php:20
+msgid "Add New PDF Category"
+msgstr "Προσθήκη νέας κατηγορίας PDF"
+
+#: includes/class-papyron-categories.php:21
+msgid "New PDF Category Name"
+msgstr "Όνομα νέας κατηγορίας PDF"
+
+#: includes/class-papyron-categories.php:63
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#. translators: %s: global Grid or Shelf presentation.
+#. translators: %s: global shelf material.
+#: includes/class-papyron-categories.php:86
+#: includes/class-papyron-categories.php:94
+#, php-format
+msgid "Inherit global (%s)"
+msgstr "Κληρονόμηση γενικής ρύθμισης (%s)"
+
+#: includes/class-papyron-categories.php:113
+#: includes/class-papyron-categories.php:124
+msgid "Library presentation"
+msgstr "Παρουσίαση βιβλιοθήκης"
+
+#: includes/class-papyron-categories.php:113
+#: includes/class-papyron-categories.php:124
+msgid "Use the global Grid or Shelf default, or override it for this category."
+msgstr ""
+"Χρησιμοποιήστε τη γενική προεπιλογή Πλέγμα ή Ράφι ή παρακάμψτε την για αυτή "
+"την κατηγορία."
+
+#: includes/class-papyron-categories.php:115
+#: includes/class-papyron-categories.php:126
+msgid "Shown only when this category resolves to the Shelf presentation."
+msgstr "Εμφανίζεται μόνο όταν αυτή η κατηγορία χρησιμοποιεί παρουσίαση Ραφιού."
+
+#: includes/class-papyron-categories.php:191
+msgid "Papyron PDF: category not found."
+msgstr "Papyron PDF: η κατηγορία δεν βρέθηκε."
+
+#. translators: %s: localized number of PDFs.
+#: includes/class-papyron-categories.php:231
+#, php-format
+msgid "%s PDF"
+msgid_plural "%s PDFs"
+msgstr[0] "%s PDF"
+msgstr[1] "%s PDF"
+
+#: includes/class-papyron-categories.php:243
+msgid "DIGITAL LIBRARY"
+msgstr "ΨΗΦΙΑΚΗ ΒΙΒΛΙΟΘΗΚΗ"
+
+#: includes/class-papyron-categories.php:246
+msgid "Explore and browse the PDFs in this collection."
+msgstr "Ανακαλύψτε και ξεφυλλίστε τα PDF της συλλογής."
+
+#: includes/class-papyron-categories.php:252
+msgid "PDF subcategories"
+msgstr "Υποκατηγορίες PDF"
+
+#: includes/class-papyron-categories.php:256
+msgid "Collection PDFs"
+msgstr "PDF της συλλογής"
+
+#: includes/class-papyron-categories.php:260
+msgid "Search PDFs"
+msgstr "Αναζήτηση PDF"
+
+#: includes/class-papyron-categories.php:260
+#: includes/class-papyron-inserter.php:62
+msgid "Search titles…"
+msgstr "Αναζήτηση τίτλου…"
+
+#: includes/class-papyron-categories.php:262
+msgid "Sort by"
+msgstr "Ταξινόμηση"
+
+#: includes/class-papyron-categories.php:263
+msgid "Title A–Z"
+msgstr "Τίτλος Α–Ω"
+
+#: includes/class-papyron-categories.php:263
+msgid "Newest first"
+msgstr "Νεότερα πρώτα"
+
+#: includes/class-papyron-categories.php:263
+msgid "Oldest first"
+msgstr "Παλαιότερα πρώτα"
+
+#: includes/class-papyron-categories.php:266
+#: includes/class-papyron-settings.php:79
+msgid "Show"
+msgstr "Εμφάνιση"
+
+#: includes/class-papyron-categories.php:269
+#: includes/class-papyron-inserter.php:29
+msgid "No PDFs found"
+msgstr "Δεν βρέθηκαν PDF"
+
+#: includes/class-papyron-categories.php:269
+msgid "Try a different search."
+msgstr "Δοκιμάστε διαφορετική αναζήτηση."
+
+#: includes/class-papyron-categories.php:269
+msgid "No PDFs have been added to this collection yet."
+msgstr "Δεν έχουν προστεθεί ακόμη PDF σε αυτή τη συλλογή."
+
+#: includes/class-papyron-categories.php:270
+msgid "View all"
+msgstr "Προβολή όλων"
+
+#: includes/class-papyron-categories.php:275
+msgid "Open PDF"
+msgstr "Άνοιγμα PDF"
+
+#: includes/class-papyron-categories.php:279
+msgid "Previous"
+msgstr "Προηγούμενη"
+
+#: includes/class-papyron-categories.php:279
+msgid "Next"
+msgstr "Επόμενη"
+
+#: includes/class-papyron-categories.php:285
+msgid "PDF pages"
+msgstr "Σελίδες βιβλιοθήκης"
+
+#. translators: %d: PDF book post ID.
+#: includes/class-papyron-elementor.php:34
+#, php-format
+msgid "Book #%d"
+msgstr "Βιβλίο #%d"
+
+#: includes/class-papyron-external-migration.php:15
+msgid "Unknown migration source."
+msgstr "Άγνωστη πηγή μεταφοράς."
+
+#: includes/class-papyron-external-migration.php:20
+#: includes/class-papyron-inserter.php:81
+#: includes/class-papyron-inserter.php:116
+#: includes/class-papyron-settings.php:33
+msgid "Not authorized."
+msgstr "Δεν έχετε δικαίωμα για αυτή την ενέργεια."
+
+#: includes/class-papyron-external-migration.php:44
+msgid "Imported PDF"
+msgstr "PDF που εισήχθη"
+
+#: includes/class-papyron-external-migration.php:170
+msgid ""
+"Import batch completed. Review the remaining books before replacing "
+"shortcodes."
+msgstr ""
+"Η ομάδα εισαγωγής ολοκληρώθηκε. Ελέγξτε τα υπόλοιπα βιβλία πριν "
+"αντικαταστήσετε τα shortcodes."
+
+#: includes/class-papyron-external-migration.php:170
+msgid "Mapped shortcodes were replaced. Unmapped references were kept."
+msgstr ""
+"Τα αντιστοιχισμένα shortcodes αντικαταστάθηκαν. Οι μη αντιστοιχισμένες "
+"αναφορές διατηρήθηκαν."
+
+#: includes/class-papyron-external-migration.php:170
+msgid "Shortcodes restored."
+msgstr "Τα αρχικά shortcodes επαναφέρθηκαν."
+
+#: includes/class-papyron-external-migration.php:170
+msgid "Some posts changed after migration and were left unchanged."
+msgstr "Ορισμένα άρθρα άλλαξαν μετά τη μεταφορά και έμειναν ως είχαν."
+
+#: includes/class-papyron-external-migration.php:171
+msgid "Import from other PDF plugins"
+msgstr "Εισαγωγή από άλλα πρόσθετα PDF"
+
+#: includes/class-papyron-external-migration.php:171
+msgid ""
+"Review source shortcodes and affected posts, import books, then replace "
+"mapped references. Source content remains available for rollback."
+msgstr ""
+"Ελέγξτε τα shortcodes και τα επηρεαζόμενα άρθρα, εισαγάγετε τα βιβλία και "
+"κατόπιν αντικαταστήστε τις αντιστοιχισμένες αναφορές. Το αρχικό περιεχόμενο "
+"φυλάσσεται για επαναφορά."
+
+#: includes/class-papyron-external-migration.php:172
+msgid "Migration sources"
+msgstr "Πηγές μεταφοράς"
+
+#: includes/class-papyron-external-migration.php:177
+msgid "Unique PDFs"
+msgstr "Μοναδικά PDF"
+
+#: includes/class-papyron-external-migration.php:178
+#: includes/class-papyron-migration.php:129
+msgid "Affected posts"
+msgstr "Επηρεαζόμενα άρθρα και σελίδες"
+
+#: includes/class-papyron-external-migration.php:179
+msgid "References"
+msgstr "Αναφορές"
+
+#: includes/class-papyron-external-migration.php:190
+#: includes/class-papyron-migration.php:150
+msgid "Shortcodes"
+msgstr "Shortcode"
+
+#: includes/class-papyron-external-migration.php:180
+msgid "Needs manual review"
+msgstr "Χρειάζεται χειροκίνητο έλεγχο"
+
+#: includes/class-papyron-external-migration.php:181
+msgid "Preview of source books"
+msgstr "Προεπισκόπηση βιβλίων πηγής"
+
+#: includes/class-papyron-external-migration.php:182
+msgid "No compatible PDF references found."
+msgstr "Δεν βρέθηκαν συμβατές αναφορές PDF."
+
+#: includes/class-papyron-external-migration.php:184
+msgid "PDF"
+msgstr "PDF"
+
+#: includes/class-papyron-external-migration.php:184
+#: includes/class-papyron-migration.php:150
+msgid "Status"
+msgstr "Κατάσταση"
+
+#: includes/class-papyron-external-migration.php:185
+#: includes/class-papyron-settings-transfer.php:85
+msgid "Imported"
+msgstr "Εισήχθη"
+
+#: includes/class-papyron-external-migration.php:185
+msgid "Pending"
+msgstr "Σε εκκρεμότητα"
+
+#: includes/class-papyron-external-migration.php:188
+msgid ""
+"References without a usable PDF URL, private source record, or supported "
+"access model need manual review and will not be changed."
+msgstr ""
+"Οι αναφορές χωρίς έγκυρο URL PDF, με ιδιωτική εγγραφή πηγής ή χωρίς "
+"υποστηριζόμενο μοντέλο πρόσβασης χρειάζονται χειροκίνητο έλεγχο και δεν θα "
+"αλλάξουν."
+
+#: includes/class-papyron-external-migration.php:276
+msgid ""
+"Viewer appearance, passwords, role restrictions, annotations, watermarks, "
+"and analytics are not transferred. Review access rules before replacing "
+"source references."
+msgstr ""
+"Η εμφάνιση του viewer, οι κωδικοί, οι περιορισμοί ρόλων, οι σημειώσεις, τα "
+"υδατογραφήματα και τα analytics δεν μεταφέρονται. Ελέγξτε τους κανόνες "
+"πρόσβασης πριν αντικαταστήσετε τις αναφορές πηγής."
+
+#: includes/class-papyron-external-migration.php:190
+msgid "Posts that contain source shortcodes"
+msgstr "Άρθρα που περιέχουν shortcodes της πηγής"
+
+#: includes/class-papyron-external-migration.php:190
+#: includes/class-papyron-migration.php:150
+msgid "Post"
+msgstr "Άρθρο ή σελίδα"
+
+#: includes/class-papyron-external-migration.php:194
+msgid "Import next 20 books"
+msgstr "Εισαγωγή επόμενων 20 βιβλίων"
+
+#: includes/class-papyron-external-migration.php:194
+#: includes/class-papyron-migration.php:139
+msgid "Replace mapped shortcodes"
+msgstr "Αντικατάσταση αντιστοιχισμένων shortcode"
+
+#: includes/class-papyron-external-migration.php:194
+msgid "Restore original shortcodes"
+msgstr "Επαναφορά αρχικών shortcodes"
+
+#: includes/class-papyron-global-settings.php:89
+msgid "Papyron Settings"
+msgstr "Ρυθμίσεις Papyron"
+
+#: includes/class-papyron-global-settings.php:89
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#: includes/class-papyron-global-settings.php:101
+msgid "PAPYRON PDF / PREFERENCES"
+msgstr "PAPYRON PDF / ΠΡΟΤΙΜΗΣΕΙΣ"
+
+#: includes/class-papyron-global-settings.php:101
+msgid "Papyron settings"
+msgstr "Ρυθμίσεις Papyron"
+
+#: includes/class-papyron-global-settings.php:101
+msgid ""
+"Configure the book reader and the PDF category library in separate sections."
+msgstr ""
+"Ρυθμίστε ξεχωριστά την προβολή των βιβλίων και τη βιβλιοθήκη κατηγοριών PDF."
+
+#: includes/class-papyron-global-settings.php:105
+msgid "Settings sections"
+msgstr "Ενότητες ρυθμίσεων"
+
+#: includes/class-papyron-global-settings.php:105
+#: includes/class-papyron-global-settings.php:106
+msgid "Book viewer defaults"
+msgstr "Προεπιλογές προβολής βιβλίων"
+
+#: includes/class-papyron-global-settings.php:105
+#: includes/class-papyron-global-settings.php:123
+msgid "PDF category pages"
+msgstr "Σελίδες κατηγοριών PDF"
+
+#: includes/class-papyron-global-settings.php:106
+msgid ""
+"Reading direction, toolbar appearance, and background color apply to every "
+"PDF. Other viewer defaults can be customized in a book."
+msgstr ""
+"Η φορά ανάγνωσης, η εμφάνιση της γραμμής εργαλείων και το χρώμα φόντου "
+"ισχύουν για όλα τα PDF. Οι υπόλοιπες προεπιλογές προβολής μπορούν να "
+"αλλάξουν ανά βιβλίο."
+
+#: includes/class-papyron-global-settings.php:107
+#: includes/class-papyron-settings.php:71
+msgid "Viewer & layout"
+msgstr "Προβολή και διάταξη"
+
+#: includes/class-papyron-global-settings.php:107
+msgid "Set the size and starting view for your books."
+msgstr "Ορίστε το μέγεθος και την αρχική προβολή των βιβλίων."
+
+#: includes/class-papyron-global-settings.php:108
+msgid "Viewer height"
+msgstr "Ύψος προβολής"
+
+#: includes/class-papyron-global-settings.php:108
+msgid "The space reserved for the book, between 300 and 1200 pixels."
+msgstr "Ο χώρος που διατίθεται για το βιβλίο, από 300 έως 1200 εικονοστοιχεία."
+
+#: includes/class-papyron-global-settings.php:109
+#: includes/class-papyron-settings.php:76
+msgid "Initial page fit"
+msgstr "Αρχική προσαρμογή σελίδας"
+
+#: includes/class-papyron-global-settings.php:109
+msgid "Choose whether the whole page or its width fills the viewer."
+msgstr "Επιλέξτε αν θα χωρά ολόκληρη η σελίδα ή αν θα γεμίζει το πλάτος."
+
+#: includes/class-papyron-global-settings.php:109
+#: includes/class-papyron-settings.php:76
+#: includes/class-papyron-settings.php:99
+msgid "Fit entire page"
+msgstr "Προσαρμογή ολόκληρης σελίδας"
+
+#: includes/class-papyron-global-settings.php:109
+#: includes/class-papyron-settings.php:76
+#: includes/class-papyron-settings.php:99
+msgid "Fit width"
+msgstr "Προσαρμογή στο πλάτος"
+
+#: includes/class-papyron-global-settings.php:110
+msgid "The first PDF page shown when a book opens."
+msgstr "Η πρώτη σελίδα PDF που εμφανίζεται όταν ανοίγει το βιβλίο."
+
+#: includes/class-papyron-global-settings.php:111
+msgid "Background color"
+msgstr "Χρώμα φόντου"
+
+#: includes/class-papyron-global-settings.php:111
+msgid "Applies to every PDF; individual books cannot change this color."
+msgstr "Ισχύει για όλα τα PDF· δεν αλλάζει από τις ρυθμίσεις κάθε βιβλίου."
+
+#: includes/class-papyron-global-settings.php:113
+msgid "Reading & appearance"
+msgstr "Ανάγνωση και εμφάνιση"
+
+#: includes/class-papyron-global-settings.php:113
+msgid "Choose the reading flow and toolbar style."
+msgstr "Επιλέξτε τη φορά ανάγνωσης και την εμφάνιση της γραμμής εργαλείων."
+
+#: includes/class-papyron-global-settings.php:114
+msgid "Reading direction"
+msgstr "Φορά ανάγνωσης"
+
+#: includes/class-papyron-global-settings.php:114
+msgid "Applies to every PDF; individual books cannot change this direction."
+msgstr "Ισχύει για όλα τα PDF· δεν αλλάζει από τις ρυθμίσεις κάθε βιβλίου."
+
+#: includes/class-papyron-global-settings.php:114
+msgid "Right to left"
+msgstr "Από δεξιά προς τα αριστερά"
+
+#: includes/class-papyron-global-settings.php:115
+msgid "Toolbar appearance"
+msgstr "Εμφάνιση γραμμής εργαλείων"
+
+#: includes/class-papyron-global-settings.php:115
+msgid "Applies to every PDF; individual books cannot change this style."
+msgstr "Ισχύει για όλα τα PDF· δεν αλλάζει από τις ρυθμίσεις κάθε βιβλίου."
+
+#: includes/class-papyron-global-settings.php:115
+msgid "Dark toolbar"
+msgstr "Σκούρα γραμμή εργαλείων"
+
+#: includes/class-papyron-global-settings.php:115
+msgid "Light toolbar"
+msgstr "Ανοιχτόχρωμη γραμμή εργαλείων"
+
+#: includes/class-papyron-global-settings.php:117
+msgid "Toolbar controls"
+msgstr "Κουμπιά γραμμής εργαλείων"
+
+#: includes/class-papyron-global-settings.php:117
+msgid ""
+"Show only the actions readers need. Books can still choose their own "
+"controls."
+msgstr ""
+"Εμφανίστε μόνο τις ενέργειες που χρειάζονται οι αναγνώστες. Κάθε βιβλίο "
+"μπορεί να έχει δικές του επιλογές."
+
+#: includes/class-papyron-global-settings.php:118
+#: includes/class-papyron-pdf.php:128 includes/class-papyron-settings.php:78
+msgid "Page thumbnails"
+msgstr "Μικρογραφίες σελίδων"
+
+#: includes/class-papyron-global-settings.php:118
+msgid "Zoom"
+msgstr "Μεγέθυνση"
+
+#: includes/class-papyron-global-settings.php:118
+#: includes/class-papyron-pdf.php:110 includes/class-papyron-pdf.php:133
+msgid "Fullscreen"
+msgstr "Πλήρης οθόνη"
+
+#: includes/class-papyron-global-settings.php:118
+#: includes/class-papyron-pdf.php:111 includes/class-papyron-pdf.php:129
+#: includes/class-papyron-pdf.php:134 includes/class-papyron-settings.php:78
+msgid "Search in PDF"
+msgstr "Αναζήτηση μέσα στο PDF"
+
+#: includes/class-papyron-global-settings.php:118
+#: includes/class-papyron-pdf.php:117 includes/class-papyron-pdf.php:135
+#: includes/class-papyron-settings.php:78
+msgid "Copy link to this page"
+msgstr "Αντιγραφή συνδέσμου για αυτήν τη σελίδα"
+
+#: includes/class-papyron-global-settings.php:118
+msgid "Print"
+msgstr "Εκτύπωση"
+
+#: includes/class-papyron-global-settings.php:118
+msgid "Download PDF"
+msgstr "Λήψη PDF"
+
+#: includes/class-papyron-global-settings.php:123
+msgid "These settings control both category pages and category shortcodes."
+msgstr ""
+"Αυτές οι ρυθμίσεις ισχύουν στις σελίδες κατηγοριών και στα shortcode "
+"κατηγοριών."
+
+#: includes/class-papyron-global-settings.php:124
+msgid "Library & collections"
+msgstr "Βιβλιοθήκη και συλλογές"
+
+#: includes/class-papyron-global-settings.php:124
+msgid ""
+"Control how many books appear at once in category archives and category "
+"shortcodes."
+msgstr ""
+"Ορίστε πόσα βιβλία εμφανίζονται ανά σελίδα στις κατηγορίες και στα shortcode "
+"κατηγοριών."
+
+#: includes/class-papyron-global-settings.php:125
+msgid ""
+"Applies to every PDF category. A shortcode can override it with "
+"per_page=\"12\" (1-100)."
+msgstr ""
+"Ισχύει για κάθε κατηγορία PDF. Μπορείτε να το παρακάμψετε στο shortcode με "
+"per_page=\"12\" (1–100)."
+
+#: includes/class-papyron-global-settings.php:131
+msgid "Book-opening animation"
+msgstr "Κίνηση ανοίγματος βιβλίου"
+
+#: includes/class-papyron-global-settings.php:131
+msgid "Open library books with the 3D cover turn and zoom-in transition. Visitors who prefer reduced motion always skip it."
+msgstr ""
+"Ανοίγει τα βιβλία της βιβλιοθήκης με τρισδιάστατη περιστροφή εξωφύλλου και "
+"μεγέθυνση. Η κίνηση παραλείπεται πάντα για επισκέπτες που προτιμούν μειωμένη "
+"κίνηση."
+
+#: includes/class-papyron-global-settings.php:131
+msgid "Animate opening books"
+msgstr "Κίνηση κατά το άνοιγμα βιβλίων"
+
+#: includes/class-papyron-global-settings.php:126
+msgid "Default presentation"
+msgstr "Προεπιλεγμένη παρουσίαση"
+
+#: includes/class-papyron-global-settings.php:126
+msgid ""
+"Existing and new categories use this layout unless the category, block, or "
+"shortcode chooses another one."
+msgstr ""
+"Οι υπάρχουσες και οι νέες κατηγορίες χρησιμοποιούν αυτή τη διάταξη, εκτός αν "
+"η κατηγορία, το block ή το shortcode επιλέξει διαφορετική."
+
+#: includes/class-papyron-global-settings.php:127
+msgid "Decorative material used when the shelf presentation is active."
+msgstr ""
+"Διακοσμητικό υλικό που χρησιμοποιείται όταν είναι ενεργή η παρουσίαση Ραφιού."
+
+#: includes/class-papyron-global-settings.php:129
+msgid "Category page"
+msgstr "Σελίδα κατηγορίας"
+
+#: includes/class-papyron-global-settings.php:129
+msgid "Choose the title, search, sorting and colors for both category views."
+msgstr ""
+"Ορίστε τον τίτλο, την αναζήτηση, την ταξινόμηση και τα χρώματα και για τις "
+"δύο προβολές κατηγορίας."
+
+#: includes/class-papyron-global-settings.php:130
+#: includes/class-papyron-pdf.php:129
+msgid "Search"
+msgstr "Αναζήτηση"
+
+#: includes/class-papyron-global-settings.php:130
+msgid "Allow visitors to search within the current PDF category."
+msgstr "Επιτρέψτε αναζήτηση μέσα στην τρέχουσα κατηγορία PDF."
+
+#: includes/class-papyron-global-settings.php:130
+msgid "Show search field"
+msgstr "Εμφάνιση πεδίου αναζήτησης"
+
+#: includes/class-papyron-global-settings.php:131
+msgid "Sorting"
+msgstr "Ταξινόμηση"
+
+#: includes/class-papyron-global-settings.php:131
+msgid "Allow visitors to change the order of books."
+msgstr "Επιτρέψτε στους επισκέπτες να αλλάζουν τη σειρά των βιβλίων."
+
+#: includes/class-papyron-global-settings.php:131
+msgid "Show sort menu"
+msgstr "Εμφάνιση μενού ταξινόμησης"
+
+#: includes/class-papyron-global-settings.php:132
+msgid "Page title design"
+msgstr "Εμφάνιση τίτλου σελίδας"
+
+#: includes/class-papyron-global-settings.php:132
+msgid "Select the category heading style or hide the visible heading."
+msgstr "Επιλέξτε την εμφάνιση της επικεφαλίδας ή αποκρύψτε τον ορατό τίτλο."
+
+#: includes/class-papyron-global-settings.php:132
+msgid "Featured banner"
+msgstr "Προβεβλημένο banner"
+
+#: includes/class-papyron-global-settings.php:132
+msgid "Simple heading"
+msgstr "Απλή επικεφαλίδα"
+
+#: includes/class-papyron-global-settings.php:132
+msgid "Hide visible heading"
+msgstr "Απόκρυψη ορατής επικεφαλίδας"
+
+#: includes/class-papyron-global-settings.php:133
+msgid "Title background"
+msgstr "Φόντο τίτλου"
+
+#: includes/class-papyron-global-settings.php:133
+msgid "Color of the featured banner and the simple page title."
+msgstr "Το χρώμα του προβεβλημένου banner και του απλού τίτλου σελίδας."
+
+#: includes/class-papyron-global-settings.php:134
+msgid "Accent color"
+msgstr "Χρώμα έμφασης"
+
+#: includes/class-papyron-global-settings.php:134
+msgid "Used for buttons, links, category highlights and pagination."
+msgstr ""
+"Χρησιμοποιείται σε κουμπιά, συνδέσμους, στοιχεία κατηγοριών και σελιδοποίηση."
+
+#: includes/class-papyron-global-settings.php:136
+msgid "PDF grid columns"
+msgstr "Στήλες PDF"
+
+#: includes/class-papyron-global-settings.php:136
+msgid ""
+"Choose how many PDF covers appear in each row on different screen sizes."
+msgstr ""
+"Επιλέξτε πόσα εξώφυλλα PDF εμφανίζονται σε κάθε σειρά, ανάλογα με το μέγεθος "
+"της οθόνης."
+
+#: includes/class-papyron-global-settings.php:138
+msgid "Desktop columns"
+msgstr "Στήλες σε υπολογιστή"
+
+#: includes/class-papyron-global-settings.php:138
+msgid "Screens 1024px and wider."
+msgstr "Οθόνες πλάτους από 1024px και πάνω."
+
+#: includes/class-papyron-global-settings.php:139
+msgid "Tablet columns"
+msgstr "Στήλες σε tablet"
+
+#: includes/class-papyron-global-settings.php:139
+msgid "Screens from 701px to 1023px."
+msgstr "Οθόνες πλάτους από 701px έως 1023px."
+
+#: includes/class-papyron-global-settings.php:140
+msgid "Mobile columns"
+msgstr "Στήλες σε κινητό"
+
+#: includes/class-papyron-global-settings.php:140
+msgid "Screens up to 700px wide."
+msgstr "Οθόνες πλάτους έως 700px."
+
+#: includes/class-papyron-global-settings.php:153
+msgid ""
+"Book settings override viewer defaults. Category settings apply to pages and "
+"shortcodes."
+msgstr ""
+"Οι ρυθμίσεις κάθε βιβλίου υπερισχύουν των προεπιλογών. Οι ρυθμίσεις "
+"κατηγορίας ισχύουν στις σελίδες και στα shortcode."
+
+#: includes/class-papyron-global-settings.php:154
+msgid "Save settings"
+msgstr "Αποθήκευση ρυθμίσεων"
+
+#: includes/class-papyron-global-settings.php:157
+msgid "ORGANIZE YOUR LIBRARY"
+msgstr "ΟΡΓΑΝΩΣΤΕ ΤΗ ΒΙΒΛΙΟΘΗΚΗ ΣΑΣ"
+
+#: includes/class-papyron-global-settings.php:157
+msgid ""
+"Group books and display a paginated category in a post or page. Set a "
+"different page size with the shortcode when needed."
+msgstr ""
+"Ομαδοποιήστε βιβλία και εμφανίστε μια κατηγορία με σελιδοποίηση σε άρθρο ή "
+"σελίδα. Αν χρειάζεται, ορίστε άλλο πλήθος ανά σελίδα στο shortcode."
+
+#: includes/class-papyron-global-settings.php:157
+msgid "Manage PDF Categories"
+msgstr "Διαχείριση κατηγοριών PDF"
+
+#: includes/class-papyron-inserter.php:25
+msgid "Create and insert"
+msgstr "Δημιουργία και εισαγωγή"
+
+#: includes/class-papyron-inserter.php:26
+#: includes/class-papyron-inserter.php:77
+msgid "Insert shortcode"
+msgstr "Εισαγωγή shortcode"
+
+#: includes/class-papyron-inserter.php:27
+msgid "Searching…"
+msgstr "Αναζήτηση…"
+
+#: includes/class-papyron-inserter.php:28
+msgid "Search failed."
+msgstr "Η αναζήτηση απέτυχε."
+
+#: includes/class-papyron-inserter.php:30
+msgid "Could not load the PDF list."
+msgstr "Δεν ήταν δυνατή η φόρτωση των PDF."
+
+#: includes/class-papyron-inserter.php:31
+msgid "No active editor was found for the shortcode."
+msgstr "Δεν βρέθηκε ενεργός επεξεργαστής για το shortcode."
+
+#: includes/class-papyron-inserter.php:32
+msgid "The Media Library is unavailable."
+msgstr "Η Βιβλιοθήκη Πολυμέσων δεν είναι διαθέσιμη."
+
+#: includes/class-papyron-inserter.php:33
+msgid "Choose PDF"
+msgstr "Επιλογή PDF"
+
+#: includes/class-papyron-inserter.php:34
+msgid "Use PDF"
+msgstr "Χρήση PDF"
+
+#: includes/class-papyron-inserter.php:35
+#: includes/class-papyron-inserter.php:122
+#: includes/class-papyron-settings.php:24
+#: includes/class-papyron-settings.php:38
+msgid "Select a PDF file."
+msgstr "Επιλέξτε αρχείο PDF."
+
+#: includes/class-papyron-inserter.php:36
+msgid "Could not create the PDF book."
+msgstr "Δεν δημιουργήθηκε το βιβλίο PDF."
+
+#: includes/class-papyron-inserter.php:37
+msgid "Choose a PDF category."
+msgstr "Επιλέξτε κατηγορία PDF."
+
+#: includes/class-papyron-inserter.php:38
+msgid "Enter 1 to 100 PDFs per page."
+msgstr "Ορίστε 1 έως 100 PDF ανά σελίδα."
+
+#: includes/class-papyron-inserter.php:39
+msgid "The starting page must be a positive number."
+msgstr "Η αρχική σελίδα πρέπει να είναι θετικός αριθμός."
+
+#: includes/class-papyron-inserter.php:40
+msgid "Drop a PDF or choose one from the Media Library."
+msgstr "Σύρετε PDF ή επιλέξτε το από τη Βιβλιοθήκη Πολυμέσων."
+
+#: includes/class-papyron-inserter.php:41
+msgid "Enter a book title."
+msgstr "Συμπληρώστε τίτλο βιβλίου."
+
+#: includes/class-papyron-inserter.php:42
+msgid "Uploading PDF and creating book…"
+msgstr "Ανέβασμα PDF και δημιουργία βιβλίου…"
+
+#: includes/class-papyron-inserter.php:43
+msgid "Creating book…"
+msgstr "Δημιουργία βιβλίου…"
+
+#: includes/class-papyron-inserter.php:44
+msgid "Choose a Papyron PDF."
+msgstr "Επιλέξτε Papyron PDF."
+
+#: includes/class-papyron-inserter.php:45
+msgid "Choose a PDF or category and insert its shortcode into the content."
+msgstr "Επιλέξτε PDF ή κατηγορία και προσθέστε το shortcode στο περιεχόμενο."
+
+#: includes/class-papyron-inserter.php:46
+#: includes/class-papyron-inserter.php:61
+msgid "Add PDF"
+msgstr "Προσθήκη PDF"
+
+#: includes/class-papyron-inserter.php:61
+msgid "Choose what to show in this post or page."
+msgstr "Επιλέξτε τι θέλετε να εμφανιστεί στο άρθρο ή στη σελίδα."
+
+#: includes/class-papyron-inserter.php:61
+msgid "Close"
+msgstr "Κλείσιμο"
+
+#: includes/class-papyron-inserter.php:62
+msgid "Your books"
+msgstr "Τα βιβλία σας"
+
+#: includes/class-papyron-inserter.php:62
+msgid "Choose an existing PDF."
+msgstr "Επιλέξτε ένα PDF που υπάρχει ήδη."
+
+#: includes/class-papyron-inserter.php:62
+msgid "Available PDFs"
+msgstr "Διαθέσιμα PDF"
+
+#: includes/class-papyron-inserter.php:62
+#: includes/class-papyron-inserter.php:65
+msgid "Starting page (optional)"
+msgstr "Αρχική σελίδα (προαιρετικά)"
+
+#: includes/class-papyron-inserter.php:62
+#: includes/class-papyron-inserter.php:65
+msgid "Book setting"
+msgstr "Ρύθμιση βιβλίου"
+
+#: includes/class-papyron-inserter.php:62
+msgid "Applies only to this insertion."
+msgstr "Ισχύει μόνο για αυτή την εισαγωγή."
+
+#: includes/class-papyron-inserter.php:63
+msgid "New book"
+msgstr "Νέο βιβλίο"
+
+#: includes/class-papyron-inserter.php:63
+msgid "Upload a PDF or choose one from the Media Library."
+msgstr "Ανεβάστε PDF ή επιλέξτε αρχείο από τη Βιβλιοθήκη Πολυμέσων."
+
+#: includes/class-papyron-inserter.php:63
+msgid "Drop a PDF here or choose a file"
+msgstr "Σύρετε PDF εδώ ή επιλέξτε αρχείο"
+
+#: includes/class-papyron-inserter.php:63
+msgid "Drop your PDF here"
+msgstr "Σύρετε το PDF σας εδώ"
+
+#: includes/class-papyron-inserter.php:63
+msgid "or click to choose a file"
+msgstr "ή πατήστε για επιλογή αρχείου"
+
+#: includes/class-papyron-inserter.php:63
+#: includes/class-papyron-settings.php:68
+msgid "Choose from Media Library"
+msgstr "Επιλογή από τη Βιβλιοθήκη Πολυμέσων"
+
+#: includes/class-papyron-inserter.php:63
+msgid "Book title"
+msgstr "Τίτλος βιβλίου"
+
+#: includes/class-papyron-inserter.php:63
+msgid "PDF title"
+msgstr "Τίτλος PDF"
+
+#: includes/class-papyron-inserter.php:63
+msgid "Category (optional)"
+msgstr "Κατηγορία (προαιρετικά)"
+
+#: includes/class-papyron-inserter.php:63
+msgid "No category"
+msgstr "Χωρίς κατηγορία"
+
+#: includes/class-papyron-inserter.php:65
+msgid "The book is created when you click Create and insert."
+msgstr "Το βιβλίο θα δημιουργηθεί όταν πατήσετε «Δημιουργία και εισαγωγή»."
+
+#: includes/class-papyron-inserter.php:66
+msgid "Insert an entire PDF category"
+msgstr "Εισαγωγή ολόκληρης κατηγορίας PDF"
+
+#: includes/class-papyron-inserter.php:66
+msgid "Choose a category…"
+msgstr "Επιλογή κατηγορίας…"
+
+#. translators: %d: default number of PDF books displayed per category page.
+#: includes/class-papyron-inserter.php:72
+#, php-format
+msgid "Global default: %d"
+msgstr "Γενική ρύθμιση: %d"
+
+#: includes/class-papyron-inserter.php:73
+msgid "Leave empty to use the global setting."
+msgstr "Αφήστε το κενό για τη γενική ρύθμιση."
+
+#: includes/class-papyron-inserter.php:77
+msgid "Cancel"
+msgstr "Άκυρο"
+
+#: includes/class-papyron-inserter.php:97
+msgid "Select a PDF file from the Media Library."
+msgstr "Επιλέξτε αρχείο PDF από τη Βιβλιοθήκη Πολυμέσων."
+
+#: includes/class-papyron-inserter.php:100
+msgid "The PDF file has no usable URL."
+msgstr "Το αρχείο PDF δεν έχει διαθέσιμο σύνδεσμο."
+
+#: includes/class-papyron-inserter.php:130
+msgid "The file is not a PDF."
+msgstr "Το αρχείο δεν είναι PDF."
+
+#: includes/class-papyron-migration.php:6
+msgid "Migration"
+msgstr "Μεταφορά"
+
+#: includes/class-papyron-migration.php:97
+msgid "Request failed."
+msgstr "Το αίτημα απέτυχε."
+
+#: includes/class-papyron-migration.php:98
+msgid "Starting book import…"
+msgstr "Έναρξη εισαγωγής βιβλίων…"
+
+#. translators: %s: comma-separated source book IDs that could not be imported.
+#: includes/class-papyron-migration.php:100
+#, php-format
+msgid "Could not import IDs: %s"
+msgstr "Δεν ήταν δυνατή η εισαγωγή των ID: %s"
+
+#. translators: 1: processed books, 2: total books, 3: created books, 4: skipped books.
+#: includes/class-papyron-migration.php:102
+#, php-format
+msgid "Processed %1$d / %2$d; created %3$d; skipped %4$d."
+msgstr "Επεξεργάστηκαν %1$d / %2$d· δημιουργήθηκαν %3$d· παραλείφθηκαν %4$d."
+
+#. translators: 1: created books, 2: skipped books.
+#: includes/class-papyron-migration.php:104
+#, php-format
+msgid ""
+"Import finished. Created %1$d books; skipped %2$d. Refresh this page to "
+"review the shortcode mapping."
+msgstr ""
+"Η εισαγωγή ολοκληρώθηκε. Δημιουργήθηκαν %1$d βιβλία και παραλείφθηκαν %2$d. "
+"Ανανεώστε τη σελίδα για να ελέγξετε την αντιστοίχιση των shortcode."
+
+#: includes/class-papyron-migration.php:105
+msgid ""
+"Replace mapped Real3D shortcodes in site content? Originals will be stored "
+"for rollback."
+msgstr ""
+"Να αντικατασταθούν τα αντιστοιχισμένα shortcode του Real3D στο περιεχόμενο; "
+"Το αρχικό περιεχόμενο θα αποθηκευτεί για επαναφορά."
+
+#: includes/class-papyron-migration.php:106
+msgid "Replacing mapped shortcodes…"
+msgstr "Αντικατάσταση αντιστοιχισμένων shortcode…"
+
+#. translators: %d: number of posts updated.
+#: includes/class-papyron-migration.php:108
+#, php-format
+msgid "Updated %d posts. Refresh this page to verify."
+msgstr "Ενημερώθηκαν %d άρθρα ή σελίδες. Ανανεώστε τη σελίδα για έλεγχο."
+
+#: includes/class-papyron-migration.php:109
+msgid ""
+"Restore content changed by Papyron migration? Later edits will be preserved."
+msgstr ""
+"Να επαναφερθεί το περιεχόμενο που άλλαξε η μεταφορά; Οι μεταγενέστερες "
+"επεξεργασίες θα διατηρηθούν."
+
+#: includes/class-papyron-migration.php:110
+msgid "Restoring eligible posts…"
+msgstr "Επαναφορά άρθρων και σελίδων…"
+
+#. translators: 1: restored posts, 2: posts with later edits.
+#: includes/class-papyron-migration.php:112
+#, php-format
+msgid ""
+"Restored %1$d posts; %2$d had later edits and were left unchanged. Refresh "
+"this page to verify."
+msgstr ""
+"Επαναφέρθηκαν %1$d άρθρα ή σελίδες· %2$d είχαν μεταγενέστερες αλλαγές και "
+"διατηρήθηκαν. Ανανεώστε τη σελίδα για έλεγχο."
+
+#: includes/class-papyron-migration.php:113
+msgid "Checking missing covers…"
+msgstr "Έλεγχος εξωφύλλων που λείπουν…"
+
+#. translators: 1: checked books, 2: total books, 3: generated covers, 4: skipped covers, 5: failed covers.
+#: includes/class-papyron-migration.php:115
+#, php-format
+msgid "Checked %1$d / %2$d; generated %3$d; skipped %4$d; failed %5$d."
+msgstr ""
+"Ελέγχθηκαν %1$d / %2$d· δημιουργήθηκαν %3$d· παραλείφθηκαν %4$d· απέτυχαν "
+"%5$d."
+
+#. translators: %s: comma-separated Papyron book IDs whose covers could not be generated.
+#: includes/class-papyron-migration.php:117
+#, php-format
+msgid "Could not generate covers for Papyron IDs: %s."
+msgstr "Δεν δημιουργήθηκαν εξώφυλλα για τα ID Papyron: %s."
+
+#: includes/class-papyron-migration.php:118
+msgid "Refresh this page to view the new count."
+msgstr "Ανανεώστε τη σελίδα για να δείτε τον νέο αριθμό."
+
+#. translators: 1: generated covers, 2: skipped covers, 3: optional follow-up message.
+#: includes/class-papyron-migration.php:120
+#, php-format
+msgid "Cover check finished. Generated %1$d; skipped %2$d. %3$s"
+msgstr ""
+"Ο έλεγχος εξωφύλλων ολοκληρώθηκε. Δημιουργήθηκαν %1$d· παραλείφθηκαν %2$d. "
+"%3$s"
+
+#: includes/class-papyron-migration.php:123
+msgid "PAPYRON PDF / MIGRATION"
+msgstr "PAPYRON PDF / ΜΕΤΑΦΟΡΑ"
+
+#: includes/class-papyron-migration.php:123
+msgid "Bring your books over"
+msgstr "Μεταφέρετε τα βιβλία σας"
+
+#: includes/class-papyron-migration.php:123
+msgid ""
+"Move Real3D books into Papyron, update their shortcodes, and prepare missing "
+"covers. The original Real3D records are preserved."
+msgstr ""
+"Μεταφέρετε βιβλία Real3D στο Papyron, ενημερώστε τα shortcode και "
+"δημιουργήστε τα εξώφυλλα που λείπουν. Τα αρχικά δεδομένα Real3D διατηρούνται."
+
+#: includes/class-papyron-migration.php:125
+msgid "Source books"
+msgstr "Βιβλία πηγής"
+
+#: includes/class-papyron-migration.php:125
+msgid "Real3D records found"
+msgstr "Βρέθηκαν εγγραφές Real3D"
+
+#: includes/class-papyron-migration.php:126
+msgid "Imported books"
+msgstr "Εισηγμένα βιβλία"
+
+#: includes/class-papyron-migration.php:126
+msgid "Already in Papyron"
+msgstr "Υπάρχουν ήδη στο Papyron"
+
+#. translators: %d: number of legacy shortcodes found in posts and pages.
+#: includes/class-papyron-migration.php:128
+#, php-format
+msgid "%d legacy shortcodes"
+msgstr "%d παλιά shortcode"
+
+#: includes/class-papyron-migration.php:130
+msgid "Unmapped shortcodes"
+msgstr "Μη αντιστοιχισμένα shortcode"
+
+#: includes/class-papyron-migration.php:130
+msgid "Import books before replacing"
+msgstr "Εισαγάγετε πρώτα τα βιβλία"
+
+#: includes/class-papyron-migration.php:130
+msgid "Ready for review"
+msgstr "Έτοιμο για έλεγχο"
+
+#: includes/class-papyron-migration.php:132
+msgid ""
+"Run this on staging first and back up your site before changing post "
+"content. Review the affected posts below after importing."
+msgstr ""
+"Δοκιμάστε πρώτα σε staging και κρατήστε αντίγραφο ασφαλείας πριν αλλάξετε το "
+"περιεχόμενο. Ελέγξτε τα επηρεαζόμενα άρθρα μετά την εισαγωγή."
+
+#. translators: 1: imported books, 2: total source books.
+#: includes/class-papyron-migration.php:135
+#, php-format
+msgid "%1$d of %2$d imported"
+msgstr "Εισήχθησαν %1$d από %2$d"
+
+#: includes/class-papyron-migration.php:136
+msgid "Import PDF books"
+msgstr "Εισαγωγή βιβλίων PDF"
+
+#: includes/class-papyron-migration.php:136
+msgid "Start with the source records."
+msgstr "Ξεκινήστε από τις εγγραφές πηγής."
+
+#: includes/class-papyron-migration.php:136
+msgid ""
+"Create Papyron books from valid Real3D records. Running this again skips "
+"books already imported and can fill missing covers."
+msgstr ""
+"Δημιουργήστε βιβλία Papyron από έγκυρες εγγραφές Real3D. Αν το εκτελέσετε "
+"ξανά, τα υπάρχοντα βιβλία παραλείπονται και μπορούν να συμπληρωθούν εξώφυλλα "
+"που λείπουν."
+
+#: includes/class-papyron-migration.php:136
+msgid "Import Real3D books"
+msgstr "Εισαγωγή βιβλίων Real3D"
+
+#. translators: 1: legacy shortcodes found, 2: shortcodes without a matching imported book.
+#: includes/class-papyron-migration.php:138
+#, php-format
+msgid "%1$d found · %2$d unmapped"
+msgstr "Βρέθηκαν %1$d · %2$d χωρίς αντιστοίχιση"
+
+#: includes/class-papyron-migration.php:139
+msgid "Replace shortcodes"
+msgstr "Αντικατάσταση shortcode"
+
+#: includes/class-papyron-migration.php:139
+msgid "Connect existing posts to Papyron."
+msgstr "Συνδέστε το υπάρχον περιεχόμενο με το Papyron."
+
+#: includes/class-papyron-migration.php:139
+msgid ""
+"Replace mapped [real3dflipbook] references in posts and pages. Original "
+"content is saved for rollback."
+msgstr ""
+"Αντικαταστήστε τις αντιστοιχισμένες αναφορές [real3dflipbook] σε άρθρα και "
+"σελίδες. Το αρχικό περιεχόμενο αποθηκεύεται για επαναφορά."
+
+#. translators: %d: number of PDF books without a cover image.
+#: includes/class-papyron-migration.php:141
+#, php-format
+msgid "%d books need covers"
+msgstr "%d βιβλία χρειάζονται εξώφυλλο"
+
+#: includes/class-papyron-migration.php:142
+msgid "Generate missing covers"
+msgstr "Δημιουργία εξωφύλλων που λείπουν"
+
+#: includes/class-papyron-migration.php:142
+msgid "Finish the visual library."
+msgstr "Ολοκληρώστε την εμφάνιση της βιβλιοθήκης."
+
+#: includes/class-papyron-migration.php:142
+msgid ""
+"Create first-page thumbnails for PDFs without a featured image. Existing "
+"covers are never replaced."
+msgstr ""
+"Δημιουργήστε μικρογραφίες της πρώτης σελίδας για PDF χωρίς χαρακτηριστική "
+"εικόνα. Τα υπάρχοντα εξώφυλλα δεν αντικαθίστανται."
+
+#: includes/class-papyron-migration.php:144
+msgid "Migration activity"
+msgstr "Πρόοδος μεταφοράς"
+
+#: includes/class-papyron-migration.php:145
+msgid "RECOVERY"
+msgstr "ΕΠΑΝΑΦΟΡΑ"
+
+#: includes/class-papyron-migration.php:145
+msgid "Need to undo shortcode changes?"
+msgstr "Θέλετε να αναιρέσετε τις αλλαγές στα shortcode;"
+
+#: includes/class-papyron-migration.php:145
+msgid ""
+"Restore posts that have not been edited since replacement. Later edits stay "
+"in place and are reported as conflicts."
+msgstr ""
+"Επαναφέρετε άρθρα και σελίδες που δεν έχουν τροποποιηθεί μετά την "
+"αντικατάσταση. Οι μεταγενέστερες αλλαγές διατηρούνται και εμφανίζονται ως "
+"διενέξεις."
+
+#: includes/class-papyron-migration.php:145
+msgid "Rollback shortcode replacements"
+msgstr "Επαναφορά αντικαταστάσεων shortcode"
+
+#: includes/class-papyron-migration.php:146
+msgid "Posts using the old shortcode"
+msgstr "Άρθρα και σελίδες με το παλιό shortcode"
+
+#: includes/class-papyron-migration.php:146
+msgid "Review these posts before replacing references."
+msgstr "Ελέγξτε τα πριν αντικαταστήσετε τις αναφορές."
+
+#: includes/class-papyron-migration.php:146
+msgid "Refresh results"
+msgstr "Ανανέωση αποτελεσμάτων"
+
+#: includes/class-papyron-migration.php:148
+msgid "No posts or pages currently contain the Real3D shortcode."
+msgstr ""
+"Κανένα άρθρο ή σελίδα δεν περιέχει αυτή τη στιγμή το shortcode του Real3D."
+
+#: includes/class-papyron-migration.php:150
+msgid "Type"
+msgstr "Τύπος"
+
+#: includes/class-papyron-migration.php:166
+msgid "Not authorized"
+msgstr "Δεν έχετε δικαίωμα πρόσβασης"
+
+#: includes/class-papyron-migration.php:228
+msgid "Unmapped shortcodes remain. Import first."
+msgstr "Υπάρχουν shortcode χωρίς αντιστοίχιση. Εισαγάγετε πρώτα τα βιβλία."
+
+#: includes/class-papyron-pdf.php:28
+msgid "Papyron PDFs"
+msgstr "Papyron PDFs"
+
+#: includes/class-papyron-pdf.php:77
+msgid "Papyron PDF: document not found."
+msgstr "Papyron PDF: το βιβλίο δεν βρέθηκε."
+
+#: includes/class-papyron-pdf.php:81
+msgid "Papyron PDF: PDF URL missing."
+msgstr "Papyron PDF: λείπει ο σύνδεσμος του PDF."
+
+#: includes/class-papyron-pdf.php:98 includes/class-papyron-pdf.php:128
+msgid "Loading PDF…"
+msgstr "Φόρτωση PDF…"
+
+#: includes/class-papyron-pdf.php:99
+msgid "Loading page…"
+msgstr "Φόρτωση σελίδας…"
+
+#: includes/class-papyron-pdf.php:100
+msgid ""
+"The PDF file was not found. Check its URL or replace the file in the book "
+"settings."
+msgstr ""
+"Το αρχείο PDF δεν βρέθηκε. Ελέγξτε τον σύνδεσμο ή αντικαταστήστε το αρχείο "
+"στις ρυθμίσεις του βιβλίου."
+
+#: includes/class-papyron-pdf.php:101
+msgid "Access to this PDF was denied. Check the file permissions."
+msgstr "Η πρόσβαση στο PDF απορρίφθηκε. Ελέγξτε τα δικαιώματα του αρχείου."
+
+#: includes/class-papyron-pdf.php:102
+msgid "This file is not a valid PDF or is damaged."
+msgstr "Το αρχείο δεν είναι έγκυρο PDF ή έχει καταστραφεί."
+
+#: includes/class-papyron-pdf.php:103
+msgid "This PDF requires a password and cannot be opened here."
+msgstr "Αυτό το PDF απαιτεί κωδικό και δεν μπορεί να ανοίξει εδώ."
+
+#: includes/class-papyron-pdf.php:104
+msgid "The PDF could not be reached. Check your connection and try again."
+msgstr ""
+"Δεν ήταν δυνατή η σύνδεση με το PDF. Ελέγξτε τη σύνδεσή σας και δοκιμάστε "
+"ξανά."
+
+#: includes/class-papyron-pdf.php:105
+msgid "Could not load this PDF. Try again or open the PDF file directly."
+msgstr ""
+"Δεν ήταν δυνατή η φόρτωση του PDF. Δοκιμάστε ξανά ή ανοίξτε απευθείας το "
+"αρχείο."
+
+#: includes/class-papyron-pdf.php:106
+msgid "Could not display this PDF page. Please try again."
+msgstr "Δεν ήταν δυνατή η εμφάνιση αυτής της σελίδας PDF. Δοκιμάστε ξανά."
+
+#: includes/class-papyron-pdf.php:107 includes/class-papyron-pdf.php:128
+msgid "Retry"
+msgstr "Νέα προσπάθεια"
+
+#: includes/class-papyron-pdf.php:108
+msgid "Page"
+msgstr "Σελίδα"
+
+#: includes/class-papyron-pdf.php:109
+msgid "Exit fullscreen"
+msgstr "Έξοδος από πλήρη οθόνη"
+
+#: includes/class-papyron-pdf.php:112 includes/class-papyron-pdf.php:129
+msgid "Search text…"
+msgstr "Αναζήτηση κειμένου…"
+
+#: includes/class-papyron-pdf.php:113
+msgid "Searching PDF pages…"
+msgstr "Αναζήτηση στις σελίδες του PDF…"
+
+#: includes/class-papyron-pdf.php:114
+msgid "No matches found."
+msgstr "Δεν βρέθηκαν αποτελέσματα."
+
+#: includes/class-papyron-pdf.php:115
+msgid "matching pages"
+msgstr "σελίδες με αποτελέσματα"
+
+#: includes/class-papyron-pdf.php:116
+msgid "Search is unavailable for this PDF."
+msgstr "Η αναζήτηση δεν είναι διαθέσιμη για αυτό το PDF."
+
+#: includes/class-papyron-pdf.php:118
+msgid "Page link copied"
+msgstr "Ο σύνδεσμος της σελίδας αντιγράφηκε"
+
+#: includes/class-papyron-pdf.php:119
+msgid "Could not copy the link."
+msgstr "Δεν ήταν δυνατή η αντιγραφή του συνδέσμου."
+
+#: includes/class-papyron-pdf.php:128 includes/class-papyron-pdf.php:130
+msgid "Previous page"
+msgstr "Προηγούμενη σελίδα"
+
+#: includes/class-papyron-pdf.php:128 includes/class-papyron-pdf.php:130
+msgid "Next page"
+msgstr "Επόμενη σελίδα"
+
+#: includes/class-papyron-pdf.php:131
+msgid "Show page thumbnails"
+msgstr "Εμφάνιση μικρογραφιών σελίδων"
+
+#: includes/class-papyron-pdf.php:132
+msgid "Zoom out"
+msgstr "Σμίκρυνση"
+
+#: includes/class-papyron-pdf.php:132
+msgid "Zoom in"
+msgstr "Μεγέθυνση"
+
+#: includes/class-papyron-pdf.php:136
+msgid "Print PDF"
+msgstr "Εκτύπωση PDF"
+
+#: includes/class-papyron-pdf.php:137
+msgid "Open PDF file"
+msgstr "Άνοιγμα αρχείου PDF"
+
+#: includes/class-papyron-plugin-details.php:17
+msgid "View Papyron PDF details"
+msgstr "Προβολή λεπτομερειών του Papyron PDF"
+
+#: includes/class-papyron-plugin-details.php:17
+msgid "View details"
+msgstr "Προβολή λεπτομερειών"
+
+#: includes/class-papyron-plugin-details.php:38
+msgid ""
+"Papyron PDF brings PDF publications into WordPress with a page-turning "
+"viewer and organized document libraries."
+msgstr ""
+"Το Papyron PDF φέρνει τις εκδόσεις PDF στο WordPress με προβολή αλλαγής "
+"σελίδων και οργανωμένες βιβλιοθήκες εγγράφων."
+
+#: includes/class-papyron-plugin-details.php:39
+msgid ""
+"The name nods to papyrus: a writing support made in ancient Egypt and later "
+"used for Greek texts. Papyron carries that tradition of readable, portable "
+"documents into WordPress."
+msgstr ""
+"Το όνομα παραπέμπει στον πάπυρο: ένα υλικό γραφής που κατασκευαζόταν στην "
+"αρχαία Αίγυπτο και αργότερα χρησιμοποιήθηκε για ελληνικά κείμενα. Το Papyron "
+"μεταφέρει αυτή την παράδοση ευανάγνωστων, φορητών εγγράφων στο WordPress."
+
+#: includes/class-papyron-plugin-details.php:40
+msgid "Present PDFs as books"
+msgstr "Παρουσιάστε τα PDF ως βιβλία"
+
+#: includes/class-papyron-plugin-details.php:41
+msgid "Publish individual books or searchable, sortable PDF collections."
+msgstr ""
+"Δημοσιεύστε μεμονωμένα βιβλία ή συλλογές PDF με αναζήτηση και ταξινόμηση."
+
+#: includes/class-papyron-plugin-details.php:42
+msgid ""
+"Let readers turn pages, zoom, search PDF text, and copy links to individual "
+"pages."
+msgstr ""
+"Επιτρέψτε στους αναγνώστες να αλλάζουν σελίδες, να μεγεθύνουν, να αναζητούν "
+"κείμενο PDF και να αντιγράφουν συνδέσμους για συγκεκριμένες σελίδες."
+
+#: includes/class-papyron-plugin-details.php:43
+msgid ""
+"Add books and collections with native blocks, shortcodes, the Classic Editor "
+"picker, or Elementor widgets when Elementor is active."
+msgstr ""
+"Προσθέστε βιβλία και συλλογές με εγγενή blocks, shortcodes, τον επιλογέα του "
+"Κλασικού Διορθωτή ή widgets του Elementor όταν το Elementor είναι ενεργό."
+
+#: includes/class-papyron-plugin-details.php:44
+msgid ""
+"Set global presentation defaults and enable selected per-book overrides."
+msgstr ""
+"Ορίστε γενικές προεπιλογές παρουσίασης και ενεργοποιήστε επιλεγμένες "
+"παρακάμψεις ανά βιβλίο."
+
+#: includes/class-papyron-plugin-details.php:45
+msgid "Optional migration tools"
+msgstr "Προαιρετικά εργαλεία μεταφοράς"
+
+#: includes/class-papyron-plugin-details.php:46
+msgid ""
+"Review and import compatible PDF references from supported plugins, then "
+"replace mapped shortcodes. Back up the database and test the workflow on "
+"staging first."
+msgstr ""
+"Ελέγξτε και εισαγάγετε συμβατές αναφορές PDF από υποστηριζόμενα πρόσθετα και "
+"κατόπιν αντικαταστήστε τα αντιστοιχισμένα shortcodes. Δημιουργήστε αντίγραφο "
+"ασφαλείας της βάσης και δοκιμάστε πρώτα τη διαδικασία σε staging."
+
+#: includes/class-papyron-plugin-details.php:49
+msgid "Upload and activate the Papyron PDF ZIP."
+msgstr "Ανεβάστε και ενεργοποιήστε το ZIP του Papyron PDF."
+
+#: includes/class-papyron-plugin-details.php:50
+msgid ""
+"Create a book under Papyron PDFs and choose an existing Media Library PDF or "
+"upload a new one."
+msgstr ""
+"Δημιουργήστε ένα βιβλίο στο Papyron PDFs και επιλέξτε ένα υπάρχον PDF από τη "
+"Βιβλιοθήκη Πολυμέσων ή ανεβάστε ένα νέο."
+
+#: includes/class-papyron-plugin-details.php:51
+msgid ""
+"Add the book or a PDF category to content with a block, picker, or shortcode."
+msgstr ""
+"Προσθέστε το βιβλίο ή μια κατηγορία PDF στο περιεχόμενο με block, επιλογέα ή "
+"shortcode."
+
+#: includes/class-papyron-plugin-details.php:52
+msgid "Choose viewer and library defaults under Papyron PDFs → Settings."
+msgstr ""
+"Επιλέξτε τις προεπιλογές προβολής και βιβλιοθήκης στο Papyron PDFs → "
+"Ρυθμίσεις."
+
+#: includes/class-papyron-plugin-details.php:63
+msgid ""
+"Display PDFs as page-turning books, add document search and page links, and "
+"organize your publications in a WordPress PDF library."
+msgstr ""
+"Προβάλετε PDF ως βιβλία με αλλαγή σελίδων, προσθέστε αναζήτηση και "
+"συνδέσμους σελίδων και οργανώστε τις εκδόσεις σας σε βιβλιοθήκη PDF του "
+"WordPress."
+
+#: includes/class-papyron-plugin-details.php:67
+msgid ""
+"Added Elementor book and library widgets, Grid and Shelf presentations, and "
+"refined page-turn interaction."
+msgstr ""
+"Προστέθηκαν widgets βιβλίου και βιβλιοθήκης για το Elementor, παρουσιάσεις "
+"Grid και Shelf και βελτιωμένη αλληλεπίδραση αλλαγής σελίδας."
+
+#: includes/class-papyron-settings-transfer.php:8
+msgid "You are not allowed to manage these settings."
+msgstr "Δεν έχετε δικαίωμα διαχείρισης αυτών των ρυθμίσεων."
+
+#: includes/class-papyron-settings-transfer.php:66
+msgid "The settings file is invalid or incomplete."
+msgstr "Το αρχείο ρυθμίσεων δεν είναι έγκυρο ή είναι ελλιπές."
+
+#: includes/class-papyron-settings-transfer.php:66
+msgid "The import preview expired. Upload the file again."
+msgstr "Η προεπισκόπηση εισαγωγής έληξε. Ανεβάστε ξανά το αρχείο."
+
+#: includes/class-papyron-settings-transfer.php:66
+msgid "Papyron settings imported."
+msgstr "Οι ρυθμίσεις Papyron εισήχθησαν."
+
+#: includes/class-papyron-settings-transfer.php:67
+msgid "Move settings between sites"
+msgstr "Μεταφορά ρυθμίσεων μεταξύ ιστότοπων"
+
+#: includes/class-papyron-settings-transfer.php:67
+msgid ""
+"Export a JSON file and preview its values before importing on another site. "
+"Books and uploaded files are not included."
+msgstr ""
+"Εξαγάγετε ένα αρχείο JSON και δείτε τις τιμές του πριν το εισαγάγετε σε "
+"άλλον ιστότοπο. Τα βιβλία και τα ανεβασμένα αρχεία δεν περιλαμβάνονται."
+
+#: includes/class-papyron-settings-transfer.php:69
+msgid "Export"
+msgstr "Εξαγωγή"
+
+#: includes/class-papyron-settings-transfer.php:71
+msgid "Download settings JSON"
+msgstr "Λήψη ρυθμίσεων JSON"
+
+#: includes/class-papyron-settings-transfer.php:72
+msgid "Import"
+msgstr "Εισαγωγή"
+
+#: includes/class-papyron-settings-transfer.php:74
+msgid "Choose a Papyron settings JSON file"
+msgstr "Επιλέξτε αρχείο JSON ρυθμίσεων Papyron"
+
+#: includes/class-papyron-settings-transfer.php:75
+msgid "Preview import"
+msgstr "Προεπισκόπηση εισαγωγής"
+
+#: includes/class-papyron-settings-transfer.php:81
+msgid "Import preview"
+msgstr "Προεπισκόπηση εισαγωγής"
+
+#. translators: %d: number of settings that will change.
+#: includes/class-papyron-settings-transfer.php:83
+#, php-format
+msgid "%d settings will change."
+msgstr "Θα αλλάξουν %d ρυθμίσεις."
+
+#: includes/class-papyron-settings-transfer.php:85
+msgid "Setting"
+msgstr "Ρύθμιση"
+
+#: includes/class-papyron-settings-transfer.php:85
+msgid "Current"
+msgstr "Τρέχουσα"
+
+#: includes/class-papyron-settings-transfer.php:94
+msgid "Apply imported settings"
+msgstr "Εφαρμογή εισαγόμενων ρυθμίσεων"
+
+#: includes/class-papyron-settings-transfer.php:101
+#: includes/class-papyron-settings-transfer.php:102
+msgid "On"
+msgstr "Ενεργό"
+
+#: includes/class-papyron-settings-transfer.php:101
+#: includes/class-papyron-settings-transfer.php:102
+msgid "Off"
+msgstr "Ανενεργό"
+
+#: includes/class-papyron-settings.php:17
+#: includes/class-papyron-settings.php:96
+#: includes/class-papyron-settings.php:119
+msgid "Custom"
+msgstr "Προσαρμοσμένη"
+
+#: includes/class-papyron-settings.php:18
+#: includes/class-papyron-settings.php:96
+#: includes/class-papyron-settings.php:119
+msgid "Global"
+msgstr "Γενική"
+
+#: includes/class-papyron-settings.php:19
+msgid "PDF selected. Save the book to apply this change."
+msgstr "Επιλέχθηκε PDF. Αποθηκεύστε το βιβλίο για να εφαρμοστεί η αλλαγή."
+
+#: includes/class-papyron-settings.php:20
+msgid "PDF removed from this book. Save to apply this change."
+msgstr ""
+"Το PDF αφαιρέθηκε από το βιβλίο. Αποθηκεύστε για να εφαρμοστεί η αλλαγή."
+
+#: includes/class-papyron-settings.php:21
+msgid "Media Library is unavailable."
+msgstr "Η Βιβλιοθήκη Πολυμέσων δεν είναι διαθέσιμη."
+
+#: includes/class-papyron-settings.php:22
+msgid "Select PDF"
+msgstr "Επιλογή PDF"
+
+#: includes/class-papyron-settings.php:23
+msgid "Use this PDF"
+msgstr "Χρήση αυτού του PDF"
+
+#: includes/class-papyron-settings.php:25
+msgid "Drop a PDF file."
+msgstr "Σύρετε εδώ ένα αρχείο PDF."
+
+#. translators: %s: name of the PDF file being uploaded.
+#: includes/class-papyron-settings.php:27
+#, php-format
+msgid "Uploading %s..."
+msgstr "Μεταφόρτωση %s..."
+
+#: includes/class-papyron-settings.php:28
+msgid "Upload failed."
+msgstr "Η μεταφόρτωση απέτυχε."
+
+#: includes/class-papyron-settings.php:35
+msgid "Invalid document."
+msgstr "Μη έγκυρο έγγραφο."
+
+#: includes/class-papyron-settings.php:36
+msgid "No file was selected."
+msgstr "Δεν επιλέχθηκε αρχείο."
+
+#: includes/class-papyron-settings.php:46
+msgid "The uploaded file is not a PDF."
+msgstr "Το αρχείο που ανεβάσατε δεν είναι PDF."
+
+#: includes/class-papyron-settings.php:52
+msgid "Papyron PDF settings"
+msgstr "Ρυθμίσεις Papyron PDF"
+
+#: includes/class-papyron-settings.php:64
+msgid "Source PDF"
+msgstr "Αρχείο PDF"
+
+#: includes/class-papyron-settings.php:64
+msgid "Choose the file readers will see in this book."
+msgstr "Επιλέξτε το αρχείο που θα βλέπουν οι αναγνώστες σε αυτό το βιβλίο."
+
+#: includes/class-papyron-settings.php:67
+msgid "PDF:"
+msgstr "PDF:"
+
+#: includes/class-papyron-settings.php:67
+msgid "Replace PDF"
+msgstr "Αντικατάσταση PDF"
+
+#: includes/class-papyron-settings.php:67
+msgid "Remove PDF"
+msgstr "Αφαίρεση PDF"
+
+#: includes/class-papyron-settings.php:68
+msgid "Drag and drop a PDF here, or"
+msgstr "Σύρετε εδώ ένα PDF ή"
+
+#: includes/class-papyron-settings.php:68
+msgid "choose a file"
+msgstr "επιλέξτε αρχείο"
+
+#: includes/class-papyron-settings.php:69
+msgid ""
+"Removing the PDF disconnects it from this book. The Media Library file "
+"remains available."
+msgstr ""
+"Η αφαίρεση αποσυνδέει το PDF από το βιβλίο. Το αρχείο παραμένει στη "
+"Βιβλιοθήκη Πολυμέσων."
+
+#: includes/class-papyron-settings.php:70
+msgid "BOOK PREFERENCES"
+msgstr "ΡΥΘΜΙΣΕΙΣ ΒΙΒΛΙΟΥ"
+
+#: includes/class-papyron-settings.php:70
+msgid "Make this PDF your own"
+msgstr "Προσαρμόστε αυτό το PDF"
+
+#: includes/class-papyron-settings.php:70
+msgid ""
+"Turn on a switch to replace the global value for this PDF. Turn it off to "
+"inherit the global setting again."
+msgstr ""
+"Ενεργοποιήστε έναν διακόπτη για να αντικαταστήσετε τη γενική τιμή σε αυτό το "
+"PDF. Απενεργοποιήστε τον για να χρησιμοποιηθεί ξανά η γενική ρύθμιση."
+
+#: includes/class-papyron-settings.php:70
+msgid "View global settings"
+msgstr "Προβολή γενικών ρυθμίσεων"
+
+#: includes/class-papyron-settings.php:71
+msgid "Control how this PDF first appears."
+msgstr "Ρυθμίστε πώς θα εμφανίζεται αρχικά αυτό το PDF."
+
+#. translators: %d: the globally configured starting page.
+#: includes/class-papyron-settings.php:73
+#, php-format
+msgid "Page %d"
+msgstr "Σελίδα %d"
+
+#. translators: %d: the globally configured viewer height in pixels.
+#: includes/class-papyron-settings.php:75
+msgid "Viewer height (px)"
+msgstr "Ύψος προβολής (px)"
+
+#. translators: %d: the globally configured viewer height in pixels.
+#: includes/class-papyron-settings.php:75
+#, php-format
+msgid "%d px"
+msgstr "%d px"
+
+#: includes/class-papyron-settings.php:77
+msgid "Navigation and controls"
+msgstr "Πλοήγηση και κουμπιά"
+
+#: includes/class-papyron-settings.php:77
+msgid "Navigation & controls"
+msgstr "Πλοήγηση και κουμπιά"
+
+#: includes/class-papyron-settings.php:77
+msgid "Choose which actions appear in this book toolbar."
+msgstr ""
+"Επιλέξτε ποιες ενέργειες θα εμφανίζονται στη γραμμή εργαλείων αυτού του "
+"βιβλίου."
+
+#: includes/class-papyron-settings.php:78
+msgid "Zoom buttons"
+msgstr "Κουμπιά μεγέθυνσης"
+
+#: includes/class-papyron-settings.php:78
+msgid "Fullscreen button"
+msgstr "Κουμπί πλήρους οθόνης"
+
+#: includes/class-papyron-settings.php:78
+msgid "Print button"
+msgstr "Κουμπί εκτύπωσης"
+
+#: includes/class-papyron-settings.php:78
+msgid "Download PDF link"
+msgstr "Σύνδεσμος λήψης PDF"
+
+#: includes/class-papyron-settings.php:79
+msgid "Hide"
+msgstr "Απόκρυψη"
+
+#: includes/class-papyron-settings.php:81
+msgid "Embed this PDF"
+msgstr "Ενσωμάτωση αυτού του PDF"
+
+#: includes/class-papyron-settings.php:81
+msgid "Use this shortcode in a post or page."
+msgstr "Χρησιμοποιήστε αυτό το shortcode σε άρθρο ή σελίδα."
+
+#. translators: %s: the name of a book setting, such as Starting page.
+#. translators: %s: the name of a toolbar setting, such as Download PDF link.
+#: includes/class-papyron-settings.php:91
+#: includes/class-papyron-settings.php:114
+#, php-format
+msgid "Use a custom %s for this PDF"
+msgstr "Χρήση προσαρμοσμένης ρύθμισης «%s» για αυτό το PDF"
+
+#. translators: %s: the current global default for this book setting.
+#. translators: %s: the current global default choice for this book setting.
+#: includes/class-papyron-settings.php:93
+#: includes/class-papyron-settings.php:116
+#, php-format
+msgid "Global default: %s"
+msgstr "Γενική προεπιλογή: %s"
+
+#. translators: %s: a selectable value, such as Show or Hide.
+#: includes/class-papyron-settings.php:123
+#, php-format
+msgid "%s for this PDF"
+msgstr "%s για αυτό το PDF"
+
+#: includes/elementor/class-papyron-elementor-book-widget.php:6
+msgid "Papyron PDF Book"
+msgstr "Βιβλίο Papyron PDF"
+
+#: includes/elementor/class-papyron-elementor-book-widget.php:14
+msgid "Book"
+msgstr "Βιβλίο"
+
+#: includes/elementor/class-papyron-elementor-book-widget.php:15
+msgid "PDF book"
+msgstr "Βιβλίο PDF"
+
+#: includes/elementor/class-papyron-elementor-book-widget.php:16
+msgid "Use 0 to keep the book default."
+msgstr "Χρησιμοποιήστε 0 για να διατηρήσετε την προεπιλογή του βιβλίου."
+
+#: includes/elementor/class-papyron-elementor-library-widget.php:6
+msgid "Papyron PDF Library"
+msgstr "Βιβλιοθήκη Papyron PDF"
+
+#: includes/elementor/class-papyron-elementor-library-widget.php:13
+msgid "Library"
+msgstr "Βιβλιοθήκη"
+
+#: includes/elementor/class-papyron-elementor-library-widget.php:14
+msgid "PDF category"
+msgstr "Κατηγορία PDF"
+
+#: includes/elementor/class-papyron-elementor-library-widget.php:15
+msgid "Use 0 to inherit the library default."
+msgstr "Χρησιμοποιήστε 0 για να κληρονομήσετε την προεπιλογή της βιβλιοθήκης."
+
+#. translators: %d: number of active Stoa tools.
+#, php-format
+msgid "%d active tool"
+msgid_plural "%d active tools"
+msgstr[0] "%d ενεργό εργαλείο"
+msgstr[1] "%d ενεργά εργαλεία"
+
+msgid "Overview"
+msgstr "Επισκόπηση"
+
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Δεν έχετε δικαίωμα πρόσβασης σε αυτή τη σελίδα."
+
+msgid "WP Heroes suite"
+msgstr "Σουίτα WP Heroes"
+
+msgid ""
+"A shared workspace inspired by the roofed colonnades of the Greek agora."
+msgstr ""
+"Ένας κοινός χώρος εργασίας, εμπνευσμένος από τις στεγασμένες στοές της "
+"αρχαίας ελληνικής αγοράς."
+
+msgid "One coherent home"
+msgstr "Ένας ενιαίος χώρος"
+
+msgid ""
+"Each tool remains independent. Stoa simply brings their settings and "
+"everyday actions into one calm, consistent place."
+msgstr ""
+"Κάθε εργαλείο παραμένει ανεξάρτητο. Η Stoa συγκεντρώνει απλώς τις ρυθμίσεις "
+"και τις καθημερινές ενέργειές τους σε έναν ήρεμο, συνεπή χώρο."
+
+msgid "Active modules"
+msgstr "Ενεργά εργαλεία"
+
+msgid "Installed modules"
+msgstr "Εγκατεστημένα εργαλεία"
+
+msgid "Your Stoa tools"
+msgstr "Τα εργαλεία της Stoa"
+
+msgid ""
+"All installed Stoa tools appear here. Inactive tools remain off until you "
+"choose to activate them."
+msgstr ""
+"Εδώ εμφανίζονται όλα τα εγκατεστημένα εργαλεία της Stoa. Τα ανενεργά "
+"παραμένουν κλειστά μέχρι να επιλέξετε να τα ενεργοποιήσετε."
+
+msgid "Inactive"
+msgstr "Ανενεργό"
+
+msgid "Activate"
+msgstr "Ενεργοποίηση"
+
+msgid ""
+"This installed Stoa tool is currently inactive. Activating it enables its "
+"workspace and settings."
+msgstr ""
+"Αυτό το εγκατεστημένο εργαλείο της Stoa είναι ανενεργό. Με την ενεργοποίησή "
+"του διατίθενται ο χώρος εργασίας και οι ρυθμίσεις του."
+
+msgid "This Stoa tool is not installed."
+msgstr "Αυτό το εργαλείο της Stoa δεν είναι εγκατεστημένο."
+
+msgid "WooCommerce must be active before this tool can be activated."
+msgstr ""
+"Το WooCommerce πρέπει να είναι ενεργό πριν ενεργοποιηθεί αυτό το εργαλείο."
+
+#. translators: 1: number of active Stoa tools, 2: number of inactive Stoa tools.
+#, php-format
+msgid "%1$d active · %2$d inactive"
+msgstr "%1$d ενεργά · %2$d ανενεργά"
+
+msgid ""
+"Open a workspace or go directly to its settings. Only active modules "
+"available to your account appear here."
+msgstr ""
+"Ανοίξτε έναν χώρο εργασίας ή μεταβείτε απευθείας στις ρυθμίσεις του. Εδώ "
+"εμφανίζονται μόνο τα ενεργά εργαλεία που είναι διαθέσιμα στον λογαριασμό σας."
+
+msgid "Active"
+msgstr "Ενεργό"
+
+msgid "Stoa colonnade"
+msgstr "Κιονοστοιχία της Stoa"
+
+msgid "Add New"
+msgstr "Προσθήκη νέου"
+
+msgid "Categories"
+msgstr "Κατηγορίες"
+
+msgid "Dashboard"
+msgstr "Πίνακας ελέγχου"
+
+msgid "Suggestions"
+msgstr "Προτάσεις"
+
+msgid "Scan History"
+msgstr "Ιστορικό σαρώσεων"
+
+msgid "Logs"
+msgstr "Αρχεία καταγραφής"
+
+msgid "Debug"
+msgstr "Διαγνωστικά"
+
+msgid "Papyron navigation"
+msgstr "Πλοήγηση Papyron"
+
+msgid "Argus navigation"
+msgstr "Πλοήγηση Argus"
+
+msgid "Papyron · Settings"
+msgstr "Papyron · Ρυθμίσεις"
+
+msgid "Papyron · Library"
+msgstr "Papyron · Βιβλιοθήκη"
+
+msgid "Papyron · Add New"
+msgstr "Papyron · Προσθήκη νέου"
+
+msgid "Papyron · Categories"
+msgstr "Papyron · Κατηγορίες"
+
+msgid "Papyron · Migration"
+msgstr "Papyron · Μεταφορά"
+
+msgid "Argus · Suggestions"
+msgstr "Argus · Προτάσεις"
+
+msgid "Argus · Scan History"
+msgstr "Argus · Ιστορικό σαρώσεων"
+
+msgid "Argus · Settings"
+msgstr "Argus · Ρυθμίσεις"
+
+msgid "Argus · Logs"
+msgstr "Argus · Αρχεία καταγραφής"
+
+msgid "Argus · Debug"
+msgstr "Argus · Διαγνωστικά"
+
+msgid "PDF books, reader defaults, and library presentation."
+msgstr "Βιβλία PDF, προεπιλογές ανάγνωσης και παρουσίαση βιβλιοθήκης."
+
+msgid "SEO scans, analysis scope, automation, and optional AI connections."
+msgstr ""
+"Σαρώσεις SEO, εύρος ανάλυσης, αυτοματισμοί και προαιρετικές συνδέσεις ΤΝ."
+
+msgid ""
+"Writing preferences, document overrides, provider settings, and usage "
+"context."
+msgstr ""
+"Προτιμήσεις γραφής, ρυθμίσεις ανά έγγραφο, πάροχοι και στοιχεία χρήσης."
+
+msgid "WooCommerce cancellation-notification controls and message context."
+msgstr "Ρυθμίσεις ειδοποιήσεων ακύρωσης WooCommerce και περιεχόμενο μηνυμάτων."
+
+msgid "Local image conversion, delivery modes, and optimization controls."
+msgstr ""
+"Τοπική μετατροπή εικόνων, τρόποι παράδοσης και ρυθμίσεις βελτιστοποίησης."
+
+#. translators: %d: number of active Stoa tools.
+#, php-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d ενεργό"
+msgstr[1] "%d ενεργά"
+
+#. translators: %d: number of inactive Stoa tools.
+#, php-format
+msgid "%d inactive"
+msgid_plural "%d inactive"
+msgstr[0] "%d ανενεργό"
+msgstr[1] "%d ανενεργά"
+
+#. translators: 1: localized active count, 2: localized inactive count.
+#, php-format
+msgid "%1$s · %2$s"
+msgstr "%1$s · %2$s"
+
+#~ msgid ""
+#~ "Added smoother page turns, pointer-following drag, and accessible "
+#~ "navigation controls at the viewer edges."
+#~ msgstr ""
+#~ "Προστέθηκαν ομαλότερες αλλαγές σελίδας, drag που ακολουθεί την κίνηση και "
+#~ "προσβάσιμα χειριστήρια πλοήγησης στα άκρα του viewer."
+
+#~ msgid "Content"
+#~ msgstr "Περιεχόμενο"
+
+#~ msgid "Choose the flow and toolbar style for this book."
+#~ msgstr ""
+#~ "Επιλέξτε τη φορά ανάγνωσης και την εμφάνιση της γραμμής εργαλείων για "
+#~ "αυτό το βιβλίο."
+
+#~ msgid "Dark"
+#~ msgstr "Σκούρο"
+
+#~ msgid "Light"
+#~ msgstr "Ανοιχτόχρωμο"
+
+#~ msgid "Right-to-left pages"
+#~ msgstr "Σελίδες από δεξιά προς τα αριστερά"
+
+#~ msgid "Yes"
+#~ msgstr "Ναι"
+
+#~ msgid "No"
+#~ msgstr "Όχι"
+
+#~ msgid ""
+#~ "Controls the library archive for each category. A category shortcode uses "
+#~ "its own gallery layout."
+#~ msgstr ""
+#~ "Ρυθμίζει τη σελίδα βιβλιοθήκης κάθε κατηγορίας. Το shortcode κατηγορίας "
+#~ "έχει δική του διάταξη."
+
+#~ msgid ""
+#~ "Choose what visitors see on PDF category archive pages. These controls do "
+#~ "not change category shortcodes."
+#~ msgstr ""
+#~ "Επιλέξτε τι θα βλέπουν οι επισκέπτες στις σελίδες κατηγοριών PDF. Αυτές "
+#~ "οι επιλογές δεν αλλάζουν τα shortcode."
+
+msgid "Continue from last page"
+msgstr "Συνέχεια από την τελευταία σελίδα"
+
+msgid "Remember reading position"
+msgstr "Απομνημόνευση θέσης ανάγνωσης"
+
+msgid "Remember position"
+msgstr "Απομνημόνευση θέσης"
+
+msgid "Always use starting page"
+msgstr "Πάντα χρήση της αρχικής σελίδας"
+
+msgid "Help & diagnostics"
+msgstr "Βοήθεια και διαγνωστικά"
+
+msgid "Help & safe diagnostics"
+msgstr "Βοήθεια και ασφαλή διαγνωστικά"
+
+msgid "Copy safe report"
+msgstr "Αντιγραφή ασφαλούς αναφοράς"
+
+msgid "Open Site Health"
+msgstr "Άνοιγμα Υγείας ιστοτόπου"
+
+msgid "Safe diagnostics report"
+msgstr "Ασφαλής αναφορά διαγνωστικών"
+
+msgid "Unsaved changes"
+msgstr "Μη αποθηκευμένες αλλαγές"
+
+msgid "All changes are saved."
+msgstr "Όλες οι αλλαγές έχουν αποθηκευτεί."
+
+msgid "All settings are saved."
+msgstr "Όλες οι ρυθμίσεις έχουν αποθηκευτεί."
+
+msgid "You have unsaved Papyron changes. Leave this page?"
+msgstr "Υπάρχουν μη αποθηκευμένες αλλαγές στο Papyron. Θέλετε να φύγετε από τη σελίδα;"
+
+msgid "Safe diagnostics copied."
+msgstr "Αντιγράφηκαν τα ασφαλή διαγνωστικά."
+
+msgid "Could not copy the report. Select and copy it manually."
+msgstr "Δεν ήταν δυνατή η αντιγραφή της αναφοράς. Επιλέξτε και αντιγράψτε τη χειροκίνητα."
+
+msgid "Open PDF directly"
+msgstr "Άνοιγμα PDF απευθείας"
+
+msgid "Edit this book"
+msgstr "Επεξεργασία αυτού του βιβλίου"
+
+msgid "Publish your first PDF book"
+msgstr "Δημοσιεύστε το πρώτο σας βιβλίο PDF"
+
+msgid "Create a Papyron PDF book"
+msgstr "Δημιουργία βιβλίου Papyron PDF"
+
+msgid "Choose or upload its source PDF."
+msgstr "Επιλέξτε ή μεταφορτώστε το αρχείο PDF του."
+
+msgid "Publish the book and preview the reader."
+msgstr "Δημοσιεύστε το βιβλίο και προβάλετε τον αναγνώστη."
+
+msgid "Insert it with the Papyron block or its shortcode."
+msgstr "Εισαγάγετέ το με το block Papyron ή το shortcode του."
+
+msgid "Create first book"
+msgstr "Δημιουργία πρώτου βιβλίου"
+
+msgid "Dismiss this guide"
+msgstr "Απόκρυψη αυτού του οδηγού"
+
+msgid "When enabled, each browser remembers the last successfully displayed page for each book. No reading data leaves the visitor’s device."
+msgstr "Όταν είναι ενεργό, κάθε browser θυμάται την τελευταία σελίδα που προβλήθηκε επιτυχώς για κάθε βιβλίο. Κανένα δεδομένο ανάγνωσης δεν φεύγει από τη συσκευή του επισκέπτη."
+
+msgid "Read-only checks. The report contains no paths, URLs, PDF names, user data, or external requests."
+msgstr "Έλεγχοι μόνο για ανάγνωση. Η αναφορά δεν περιέχει διαδρομές, URL, ονόματα PDF, δεδομένα χρηστών ή εξωτερικά αιτήματα."
+
+msgid "Papyron public version"
+msgstr "Δημόσια έκδοση Papyron"
+
+msgid "Papyron internal build"
+msgstr "Εσωτερικό build Papyron"
+
+msgid "PDF.js worker"
+msgstr "Worker PDF.js"
+
+msgid "Uploads"
+msgstr "Μεταφορτώσεις"
+
+msgid "Permalinks"
+msgstr "Μόνιμοι σύνδεσμοι"
+
+msgid "REST API"
+msgstr "REST API"
+
+msgid "Available"
+msgstr "Διαθέσιμο"
+
+msgid "Missing"
+msgstr "Λείπει"
+
+msgid "Writable"
+msgstr "Εγγράψιμο"
+
+msgid "Needs attention"
+msgstr "Χρειάζεται προσοχή"
+
+msgid "Enabled"
+msgstr "Ενεργοί"
+
+msgid "Plain"
+msgstr "Απλοί"
+
+msgid "Unavailable"
+msgstr "Μη διαθέσιμο"
+
+msgid "Tools"
+msgstr "Εργαλεία"
