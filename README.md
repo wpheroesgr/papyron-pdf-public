@@ -13,4 +13,4 @@ The [plugin readme](readme.txt) describes viewer features, migration, and instal
 - [Desktop library](.wordpress-org/screenshot-1.jpg) and [mobile library](.wordpress-org/screenshot-2.jpg)
 - [Desktop viewer with page thumbnails](.wordpress-org/screenshot-3.jpg) and [single-page mobile viewer](.wordpress-org/screenshot-4.jpg)
 
-The screenshots show synthetic sample content. See the [license](LICENSE) and [WP Heroes product page](https://wpheroes.gr/papyron-pdf/).
+The screenshots show synthetic sample content. See the [license](LICENSE) and [WP Heroes product page](https://wpheroes.gr/plugins/papyron-pdf/).
