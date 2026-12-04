@@ -4,7 +4,7 @@ import argparse, hashlib, json, pathlib, subprocess, zipfile
 p = argparse.ArgumentParser()
 p.add_argument('candidate'); p.add_argument('--source', required=True); p.add_argument('--write-manifest', action='store_true')
 a = p.parse_args(); candidate = pathlib.Path(a.candidate); source = pathlib.Path(a.source)
-roots = {'assets', 'includes', 'languages', 'templates'}
+roots = {'assets', 'includes', 'templates'}
 required = {'papyron-pdf.php', 'uninstall.php', 'readme.txt', 'LICENSE'}
 def allowed(name):
     parts = pathlib.PurePosixPath(name).parts

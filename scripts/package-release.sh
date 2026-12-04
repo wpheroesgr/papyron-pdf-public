@@ -16,7 +16,7 @@ stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/papyron-pdf"
 cp "$repo_root/papyron-pdf.php" "$repo_root/uninstall.php" "$repo_root/readme.txt" "$repo_root/LICENSE" "$stage/papyron-pdf/"
-cp -R "$repo_root/assets" "$repo_root/includes" "$repo_root/languages" "$repo_root/templates" "$stage/papyron-pdf/"
+cp -R "$repo_root/assets" "$repo_root/includes" "$repo_root/templates" "$stage/papyron-pdf/"
 find "$stage/papyron-pdf" -name '.DS_Store' -delete
 
 archive="$output_dir/papyron-pdf-$version-candidate-$build.zip"

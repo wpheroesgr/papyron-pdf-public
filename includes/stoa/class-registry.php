@@ -74,31 +74,9 @@ final class Registry {
 		}
 
 		self::$booted = true;
-		add_action( 'init', array( __CLASS__, 'load_translations' ), 0 );
 		add_action( 'admin_menu', array( __CLASS__, 'register_menu' ), 99 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		return true;
-	}
-
-	/**
-	 * Load bundled suite translations.
-	 *
-	 * @return void
-	 */
-	public static function load_translations() {
-		$locale  = function_exists( 'get_user_locale' ) ? get_user_locale() : determine_locale();
-		$locales = array( $locale );
-		if ( false !== strpos( $locale, '_' ) ) {
-			$locales[] = strstr( $locale, '_', true );
-		}
-
-		foreach ( array_unique( $locales ) as $candidate ) {
-			$mofile = dirname( __DIR__, 2 ) . '/languages/' . self::TEXT_DOMAIN . '-' . sanitize_file_name( $candidate ) . '.mo';
-			if ( is_readable( $mofile ) ) {
-				load_textdomain( self::TEXT_DOMAIN, $mofile );
-				break;
-			}
-		}
 	}
 
 	/**

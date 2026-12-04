@@ -1,9 +1,8 @@
 === Papyron PDF ===
-Contributors: johnpapast
 Tags: pdf, flipbook, document viewer, pdf viewer, library
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,7 +11,7 @@ Display PDFs as page-turning books, add document search and page links, and orga
 
 == Description ==
 
-Product page: https://wpheroes.gr/plugins/papyron-pdf/
+Product page: https://wpheroes.gr/papyron-pdf/
 
 
 Papyron PDF brings your PDF publications into WordPress with a page-turning viewer and organized document libraries. Publish magazines, catalogs, guides, or reports from your Media Library, then add a book or collection to your content with a block or shortcode.
@@ -121,6 +120,10 @@ Yes. Imported books keep their PDF URLs, and books created from WordPress Media 
 4. The single-page viewer at a 390-pixel mobile viewport.
 
 == Changelog ==
+
+= 1.0.3 =
+* Use WordPress.org language packs and the public WP Heroes product page.
+* Require well-formed authorization fields when saving book and category settings.
 
 = 1.0.2 =
 * Use the official WordPress Plugin Directory for plugin information.

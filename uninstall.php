@@ -26,26 +26,26 @@ function papyron_pdf_delete_site_settings() {
 
 // Keep books, categories, attachments, and content metadata, including migration rollback data.
 if ( is_multisite() ) {
-	$batch_size = 100;
-	$offset     = 0;
+	$papyron_batch_size = 100;
+	$papyron_offset     = 0;
 	do {
-		$site_ids = get_sites(
+		$papyron_site_ids = get_sites(
 			array(
 				'fields'  => 'ids',
-				'number'  => $batch_size,
-				'offset'  => $offset,
+				'number'  => $papyron_batch_size,
+				'offset'  => $papyron_offset,
 				'orderby' => 'id',
 				'order'   => 'ASC',
 			)
 		);
-		foreach ( $site_ids as $site_id ) {
-			switch_to_blog( (int) $site_id );
+		foreach ( $papyron_site_ids as $papyron_site_id ) {
+			switch_to_blog( (int) $papyron_site_id );
 			papyron_pdf_delete_site_settings();
 			restore_current_blog();
 		}
-		$received = count( $site_ids );
-		$offset  += $received;
-	} while ( $received === $batch_size );
+		$papyron_received = count( $papyron_site_ids );
+		$papyron_offset  += $papyron_received;
+	} while ( $papyron_received === $papyron_batch_size );
 } else {
 	papyron_pdf_delete_site_settings();
 }

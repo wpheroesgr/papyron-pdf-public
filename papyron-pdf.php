@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: Papyron PDF
- * Plugin URI: https://wpheroes.gr/plugins/papyron-pdf/
+ * Plugin URI: https://wpheroes.gr/papyron-pdf/
  * Description: Display PDFs as page-turning books and organize them in searchable libraries.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: WP Heroes
  * Author URI: https://wpheroes.gr/
  * Requires at least: 6.5
@@ -11,14 +11,13 @@
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: papyron-pdf
- * Domain Path: /languages
  */
 
 defined('ABSPATH') || exit;
 
-define('PAPYRON_PDF_VERSION', '1.0.2');
+define('PAPYRON_PDF_VERSION', '1.0.3');
 // The internal build identifies the bundled assets independently of the public version.
-define('PAPYRON_PDF_BUILD', '10017');
+define('PAPYRON_PDF_BUILD', '10018');
 define('PAPYRON_PDF_FILE', __FILE__);
 define('PAPYRON_PDF_URL', plugin_dir_url(__FILE__));
 define('PAPYRON_PDF_PATH', plugin_dir_path(__FILE__));
@@ -56,13 +55,6 @@ add_action('added_post_meta', array('Papyron_Migration', 'bump_cover_cache_gener
 add_action('updated_post_meta', array('Papyron_Migration', 'bump_cover_cache_generation'), 10, 3);
 add_action('deleted_post_meta', array('Papyron_Migration', 'bump_cover_cache_generation'), 10, 3);
 
-add_action(
-	'init',
-	static function () {
-		load_plugin_textdomain( 'papyron-pdf', false, dirname( plugin_basename( PAPYRON_PDF_FILE ) ) . '/languages' );
-	},
-	0
-);
 add_action('init', array('Papyron_PDF', 'register'));
 add_action('plugins_loaded', array('Papyron_Lifecycle', 'maybe_upgrade'), 5);
 register_activation_hook(__FILE__, array('Papyron_Lifecycle', 'activate'));
@@ -113,11 +105,6 @@ add_filter('script_loader_tag', function($tag, $handle) {
 
 if ( method_exists( \WPHeroes\Stoa\Admin\Registry::class, 'supports' ) && \WPHeroes\Stoa\Admin\Registry::supports( 1 ) ) {
 	\WPHeroes\Stoa\Admin\Registry::boot( PAPYRON_PDF_URL . 'assets/css/stoa-admin.css' );
-
-	// WordPress loads Papyron's bundled translations, including when another plugin owns the registry.
-	if ( defined( '\WPHeroes\Stoa\Admin\Registry::TEXT_DOMAIN' ) && 'papyron-pdf' === \WPHeroes\Stoa\Admin\Registry::TEXT_DOMAIN ) {
-		remove_action( 'init', array( \WPHeroes\Stoa\Admin\Registry::class, 'load_translations' ), 0 );
-	}
 
 	\WPHeroes\Stoa\Admin\Registry::register(
 		array(

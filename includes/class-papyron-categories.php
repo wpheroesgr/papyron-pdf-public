@@ -127,7 +127,12 @@ final class Papyron_Categories {
     }
 
     public static function save_presentation_fields($term_id) {
-        if (!current_user_can('edit_term', $term_id) || !isset($_POST['papyron_category_presentation_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['papyron_category_presentation_nonce'])), 'papyron_category_presentation')) return;
+		if ( ! current_user_can( 'edit_term', $term_id ) ||
+			! isset( $_POST['papyron_category_presentation_nonce'] ) ||
+			! is_string( $_POST['papyron_category_presentation_nonce'] ) ||
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['papyron_category_presentation_nonce'] ) ), 'papyron_category_presentation' ) ) {
+			return;
+		}
         $layout = isset($_POST['papyron_category_layout']) ? self::sanitize_layout_meta(sanitize_key(wp_unslash($_POST['papyron_category_layout']))) : '';
         $material = isset($_POST['papyron_category_shelf_material']) ? self::sanitize_material_meta(sanitize_key(wp_unslash($_POST['papyron_category_shelf_material']))) : '';
         if ($layout) update_term_meta($term_id, self::LAYOUT_META, $layout); else delete_term_meta($term_id, self::LAYOUT_META);

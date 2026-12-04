@@ -157,7 +157,11 @@ final class Papyron_Settings {
     }
 
     public static function save($post_id) {
-        if (!isset($_POST['papyron_document_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['papyron_document_nonce'])), 'papyron_document_save')) return;
+		if ( ! isset( $_POST['papyron_document_nonce'] ) ||
+			! is_string( $_POST['papyron_document_nonce'] ) ||
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['papyron_document_nonce'] ) ), 'papyron_document_save' ) ) {
+			return;
+		}
         if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
         if (!current_user_can('edit_post', $post_id)) return;
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The nested settings array is unslashed here; each known field is sanitized and bounded below before storage.
