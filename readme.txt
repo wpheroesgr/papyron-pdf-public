@@ -1,8 +1,8 @@
 === Papyron PDF ===
 Tags: pdf, flipbook, document viewer, pdf viewer, library
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 1.0.5
+Tested up to: 7.2
+Stable tag: 1.0.6
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -120,6 +120,10 @@ Yes. Imported books keep their PDF URLs, and books created from WordPress Media 
 4. The single-page viewer at a 390-pixel mobile viewport.
 
 == Changelog ==
+
+= 1.0.6 =
+
+* Update the Stoa illustration and recognize Kirke Image Optimizer in the Stoa overview.
 
 = 1.0.5 =
 * Include the full GNU GPL license text and clarify the bundled dependency notices.

@@ -14,10 +14,11 @@ defined( 'ABSPATH' ) || exit;
 
 /** Registers suite navigation without coupling plugin lifecycles. */
 final class Registry {
-	const API_VERSION   = 1;
-	const ASSET_VERSION = '3.0.0-workspace';
-	const PARENT_SLUG   = 'wph-stoa';
-	const TEXT_DOMAIN   = 'papyron-pdf';
+	const API_VERSION              = 1;
+	const ASSET_VERSION            = '3.0.1-workspace';
+	const SUPPORTS_MODULE_BASENAME = true;
+	const PARENT_SLUG              = 'wph-stoa';
+	const TEXT_DOMAIN              = 'papyron-pdf';
 
 	/**
 	 * Registered module descriptors.
@@ -178,10 +179,11 @@ final class Registry {
 				'requires' => 'woocommerce/woocommerce.php',
 			),
 			'helios'   => array(
-				'id'       => 'helios',
-				'basename' => 'helios-images/helios-images.php',
-				'label'    => 'Helios Image Optimizer',
-				'order'    => 50,
+				'id'                => 'helios',
+				'basename'          => 'kirke-image-optimizer/kirke-image-optimizer.php',
+				'fallback_basename' => 'helios-images/helios-images.php',
+				'label'             => 'Kirke Image Optimizer',
+				'order'             => 50,
 			),
 		);
 	}
@@ -202,14 +204,17 @@ final class Registry {
 		// A registered module is running, even when its folder name differs from the known basename.
 		foreach ( self::known_modules() + self::$modules as $id => $known ) {
 			$registered = isset( self::$modules[ $id ] );
-			$basename   = isset( $known['basename'] ) ? $known['basename'] : '';
+			$module     = $registered ? array_merge( $known, self::$modules[ $id ] ) : $known;
+			$basename   = $module['basename'] ?? '';
+			if ( ! $registered && ! empty( $module['fallback_basename'] ) && ! self::plugin_file_exists( $basename ) ) {
+				$basename = $module['fallback_basename'];
+			}
 			if ( ! $registered && ! self::plugin_file_exists( $basename ) ) {
 				continue;
 			}
-			$active           = $registered || is_plugin_active( $basename ) || ( is_multisite() && is_plugin_active_for_network( $basename ) );
-			$module           = isset( self::$modules[ $id ] ) ? array_merge( $known, self::$modules[ $id ] ) : $known;
-			$module['active'] = $active;
-			$installed[]      = $module;
+			$module['basename'] = $basename;
+			$module['active']   = $registered || is_plugin_active( $basename ) || ( is_multisite() && is_plugin_active_for_network( $basename ) );
+			$installed[]        = $module;
 		}
 		usort(
 			$installed,
@@ -346,6 +351,7 @@ final class Registry {
 		echo '<div class="wrap wph-stoa"><h1 class="screen-reader-text">Stoa</h1><header class="wph-stoa__header"><div class="wph-stoa__brand">';
 		// The suite artwork is bundled locally; no external image request.
 		$art_url = str_replace( '/css/stoa-admin.css', '/branding/stoa-hangout.png', self::$asset_url );
+		$art_url = add_query_arg( 'ver', self::ASSET_VERSION, $art_url );
 		echo '<div class="wph-stoa__brand-copy"><p class="wph-stoa__eyebrow">' . esc_html( self::text( 'suite' ) ) . '</p><span class="wph-stoa__title" aria-hidden="true">Stoa</span><p class="wph-stoa__lede">' . esc_html( self::text( 'tagline' ) ) . '</p></div></div>';
 		echo '<div class="wph-stoa__principle"><span>' . esc_html( self::text( 'coherent_home' ) ) . '</span><p>' . esc_html( self::text( 'independence' ) ) . '</p></div><img class="wph-stoa__art" src="' . esc_url( $art_url ) . '" alt="" width="1536" height="1024"></header>';
 		$active_count   = count(
