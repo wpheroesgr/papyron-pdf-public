@@ -42,20 +42,24 @@ async function call(action, data = {}) {
 importButton.addEventListener('click', async () => {
   if (busy) return;
   setBusy(true);
-  let offset = 0, created = 0, skipped = 0;
+  let offset = 0, created = 0, skipped = 0, redirects = 0;
+  const auto = document.querySelector('#papyron-auto-primary');
+  const enabled = auto?.checked ? '1' : '0';
+  if (auto) auto.disabled = true;
   report(t.startingImport, 'running', 0);
   try {
     while (offset < cfg.total) {
-      const result = await call('papyron_import_batch', {offset});
+      const result = await call('papyron_import_batch', {offset, papyron_auto: enabled});
       offset = result.next;
       created += result.created;
+      redirects += result.redirects;
       skipped += result.skipped;
       if (result.errors.length) throw new Error(format(t.importIdsFailed, result.errors.join(', ')));
       report(format(t.importProgress, offset, result.total, created, skipped), 'running', offset / result.total * 100);
     }
-    report(format(t.importDone, created, skipped), 'success', 100);
+    report(format(t.importDone, created, skipped) + ' ' + format(t.redirectsSaved, redirects), 'success', 100);
   } catch (error) { report(error.message, 'error'); }
-  finally { setBusy(false); }
+  finally { if (auto) auto.disabled = !auto.defaultChecked; setBusy(false); }
 });
 
 rewriteButton.addEventListener('click', async () => {

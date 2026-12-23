@@ -2,7 +2,7 @@
 Tags: pdf, flipbook, document viewer, pdf viewer, library
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.0.6
+Stable tag: 1.1.0
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -120,6 +120,13 @@ Yes. Imported books keep their PDF URLs, and books created from WordPress Media 
 4. The single-page viewer at a 390-pixel mobile viewport.
 
 == Changelog ==
+
+= 1.1.0 =
+
+* Browse book covers and copy shortcodes from the PDF list.
+* Preview the reader while changing files and settings in a dedicated book editor. Existing post content is preserved.
+* Import public flipbook permalinks before uninstalling Real3D, DearFlip or PDF Poster. Preview the mappings and leave automatic 301 redirects checked. Rules follow the published book and survive source plugin removal. Roll back imported redirects separately from manual rules and shortcode changes. Embedded articles and direct PDF links are excluded.
+* Administrators can redirect old flipbook pages to a published book. Enter one local permalink per line under 301 redirects. Clear the field to remove the rules. Cached permanent redirects may persist in browsers.
 
 = 1.0.6 =
 

@@ -3,7 +3,7 @@
  * Plugin Name: Papyron PDF
  * Plugin URI: https://wpheroes.gr/plugins/papyron-pdf/
  * Description: Display PDFs as page-turning books and organize them in searchable libraries.
- * Version: 1.0.6
+ * Version: 1.1.0
  * Author: WP Heroes
  * Author URI: https://wpheroes.gr/
  * Requires at least: 6.5
@@ -15,9 +15,9 @@
 
 defined('ABSPATH') || exit;
 
-define('PAPYRON_PDF_VERSION', '1.0.6');
+define('PAPYRON_PDF_VERSION', '1.1.0');
 // The internal build identifies the bundled assets independently of the public version.
-define('PAPYRON_PDF_BUILD', '10023');
+define('PAPYRON_PDF_BUILD', '10025');
 define('PAPYRON_PDF_FILE', __FILE__);
 define('PAPYRON_PDF_URL', plugin_dir_url(__FILE__));
 define('PAPYRON_PDF_PATH', plugin_dir_path(__FILE__));
@@ -35,6 +35,10 @@ require_once PAPYRON_PDF_PATH . 'includes/class-papyron-lifecycle.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-admin-experience.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-migration.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-settings.php';
+require_once PAPYRON_PDF_PATH . 'includes/class-papyron-books.php';
+Papyron_Books::register();
+require_once PAPYRON_PDF_PATH . 'includes/class-papyron-migration-redirects.php';
+add_action( 'admin_post_papyron_undo_redirects', array( 'Papyron_Migration_Redirects', 'rollback' ) );
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-covers.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-global-settings.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-categories.php';
@@ -69,7 +73,7 @@ add_action('init', array('Papyron_Categories', 'register'));
 add_action('init', array('Papyron_Blocks', 'register'));
 add_action('plugins_loaded', array('Papyron_Elementor', 'register'), 20);
 add_action('init', array('Papyron_Categories', 'maybe_flush_rewrite'), 20);
-add_action('add_meta_boxes_papyron_pdf', array('Papyron_Settings', 'add_meta_box'));
+add_action( 'edit_form_after_title', array( 'Papyron_Settings', 'book_editor' ), 1 );
 add_action('save_post_papyron_pdf', array('Papyron_Settings', 'save'));
 add_action('admin_enqueue_scripts', array('Papyron_Settings', 'enqueue_assets'));
 add_action('wp_ajax_papyron_upload_pdf', array('Papyron_Settings', 'ajax_upload_pdf'));

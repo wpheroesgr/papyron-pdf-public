@@ -61,9 +61,16 @@ final class Papyron_Settings {
         wp_send_json_success(array('id' => $attachment, 'url' => wp_get_attachment_url($attachment), 'name' => get_the_title($attachment)));
     }
 
-    public static function add_meta_box() {
-        add_meta_box('papyron_document_settings', __('Papyron PDF settings', 'papyron-pdf'), array(__CLASS__, 'render'), 'papyron_pdf', 'normal', 'high');
-    }
+	/**
+	 * Keep book controls directly under the title.
+	 *
+	 * @param WP_Post $post Edited post.
+	 */
+	public static function book_editor( $post ) {
+		if ( 'papyron_pdf' === $post->post_type ) {
+			self::render( $post );
+		}
+	}
 
     public static function render($post) {
         $d = get_post_meta($post->ID, '_papyron_document', true);
@@ -80,6 +87,7 @@ final class Papyron_Settings {
         echo '<div class="papyron-current-file"' . (!$pdf_url ? ' hidden' : '') . '><strong>' . esc_html__('PDF:', 'papyron-pdf') . '</strong> <a class="papyron-current-link" href="' . esc_url($pdf_url) . '" target="_blank" rel="noopener">' . esc_html($pdf_url ? wp_basename(wp_parse_url($pdf_url, PHP_URL_PATH)) : '') . '</a> <button type="button" class="button papyron-select-pdf">' . esc_html__('Replace PDF', 'papyron-pdf') . '</button> <button type="button" class="button papyron-remove-pdf">' . esc_html__('Remove PDF', 'papyron-pdf') . '</button></div>';
         echo '<div class="papyron-empty-file"' . ($pdf_url ? ' hidden' : '') . '><div class="papyron-dropzone" role="button" tabindex="0">' . esc_html__('Drag and drop a PDF here, or', 'papyron-pdf') . ' <span>' . esc_html__('choose a file', 'papyron-pdf') . '</span></div><button type="button" class="button papyron-select-pdf">' . esc_html__('Choose from Media Library', 'papyron-pdf') . '</button></div>';
         echo '<p class="description">' . esc_html__('Removing the PDF disconnects it from this book. The Media Library file remains available.', 'papyron-pdf') . '</p><p class="papyron-upload-status" role="status" aria-live="polite"></p></div></section>';
+		Papyron_Books::preview( $post );
         echo '<div class="papyron-setting-intro"><div><span class="papyron-kicker">' . esc_html__('BOOK PREFERENCES', 'papyron-pdf') . '</span><h2>' . esc_html__('Make this PDF your own', 'papyron-pdf') . '</h2><p>' . esc_html__('Turn on a switch to replace the global value for this PDF. Turn it off to inherit the global setting again.', 'papyron-pdf') . '</p></div><a class="button" href="' . esc_url(admin_url('admin.php?page=papyron-settings')) . '">' . esc_html__('View global settings', 'papyron-pdf') . ' <span aria-hidden="true">↗</span></a></div>';
         echo '<section class="papyron-admin-card"><div class="papyron-card-heading"><span class="papyron-card-icon" aria-hidden="true">▣</span><div><h2>' . esc_html__('Viewer & layout', 'papyron-pdf') . '</h2><p>' . esc_html__('Control how this PDF first appears.', 'papyron-pdf') . '</p></div></div><div class="papyron-card-body">';
         /* translators: %d: the globally configured starting page. */
@@ -199,6 +207,7 @@ final class Papyron_Settings {
         }
         if (!$old['buttons']) unset($old['buttons']);
         update_post_meta($post_id, '_papyron_document', $old);
+		Papyron_Books::save_redirects( $post_id );
         $selected_cover = isset($_POST['_thumbnail_id']) ? absint($_POST['_thumbnail_id']) : 0;
         if ($attachment && !$selected_cover && !has_post_thumbnail($post_id)) Papyron_Covers::ensure_from_pdf($post_id, $attachment);
     }

@@ -21,8 +21,8 @@ final class Papyron_Migration {
 		$hook = add_submenu_page($parent, __('Migration', 'papyron-pdf'), __('Migration', 'papyron-pdf'), 'manage_options', 'papyron-migration', array(__CLASS__, 'render_page'));
         add_action('admin_enqueue_scripts', function($current_hook) use ($hook) {
 			if ($current_hook !== $hook) return;
-            wp_enqueue_style('papyron-pdf-admin', PAPYRON_PDF_URL . 'assets/admin.css', array(), PAPYRON_PDF_VERSION);
-            wp_enqueue_style('papyron-pdf-migration', PAPYRON_PDF_URL . 'assets/migration.css', array('papyron-pdf-admin'), PAPYRON_PDF_VERSION);
+            wp_enqueue_style('papyron-pdf-admin', PAPYRON_PDF_URL . 'assets/admin.css', array(), PAPYRON_PDF_BUILD);
+            wp_enqueue_style('papyron-pdf-migration', PAPYRON_PDF_URL . 'assets/migration.css', array('papyron-pdf-admin'), PAPYRON_PDF_BUILD);
         });
     }
 
@@ -41,7 +41,7 @@ final class Papyron_Migration {
         return $ids;
     }
 
-    private static function map($source_id) {
+    public static function map($source_id) {
         if (null === self::$source_map) {
             self::$source_map = array();
             $posts = get_posts(array('post_type' => 'papyron_pdf', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids'));
@@ -137,7 +137,7 @@ final class Papyron_Migration {
         $ids = self::source_ids(); $imported = 0;
         foreach ($ids as $id) if (self::map($id)) $imported++;
         $scan = self::occurrences();
-        wp_enqueue_script('papyron-migration', PAPYRON_PDF_URL . 'assets/migration.js', array(), PAPYRON_PDF_VERSION, true);
+        wp_enqueue_script('papyron-migration', PAPYRON_PDF_URL . 'assets/migration.js', array(), PAPYRON_PDF_BUILD, true);
         $documents = get_posts(array('post_type' => 'papyron_pdf', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids'));
         $missing_covers = 0;
         foreach ($documents as $document_id) {
@@ -148,6 +148,8 @@ final class Papyron_Migration {
             'total' => count($ids), 'documents' => count($documents),
             'strings' => array(
                 'requestFailed' => __('Request failed.', 'papyron-pdf'),
+				/* translators: %d: newly saved redirect count. */
+				'redirectsSaved' => __( 'New 301 redirects saved: %d. Refresh to review.', 'papyron-pdf' ),
                 'startingImport' => __('Starting book import…', 'papyron-pdf'),
                 /* translators: %s: comma-separated source book IDs that could not be imported. */
                 'importIdsFailed' => __('Could not import IDs: %s', 'papyron-pdf'),
@@ -183,6 +185,8 @@ final class Papyron_Migration {
         self::metric($scan['unmapped'], __('Shortcodes needing review', 'papyron-pdf'), $scan['unmapped'] ? __('Review drafts and protected posts', 'papyron-pdf') : __('Ready for review', 'papyron-pdf'), $scan['unmapped'] > 0);
         echo '</div>';
         echo '<div class="papyron-migration-notice"><span aria-hidden="true">!</span><p>' . esc_html__('Run this on staging first and back up your site before changing post content. Review the affected posts below after importing.', 'papyron-pdf') . '</p></div>';
+		Papyron_Migration_Redirects::recovery();
+		Papyron_Migration_Redirects::preview( Papyron_Migration_Redirects::real3d( $ids ), 'primary' );
         echo '<div class="papyron-migration-steps">';
         /* translators: 1: imported books, 2: total source books. */
         $import_status = sprintf(__('%1$d of %2$d imported', 'papyron-pdf'), $imported, count($ids));
@@ -223,11 +227,14 @@ final class Papyron_Migration {
         self::authorize();
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- authorize() verifies the action-specific AJAX nonce immediately above.
         $offset = isset($_POST['offset']) ? max(0, absint($_POST['offset'])) : 0;
-		wp_send_json_success( self::import_batch( $offset ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Authorized above, exact checkbox value only.
+		$auto = isset( $_POST['papyron_auto'] ) && '1' === $_POST['papyron_auto'];
+		wp_send_json_success( self::import_batch( $offset, $auto ) );
 	}
 
-	public static function import_batch( $offset ) {
+	public static function import_batch( $offset, $auto = true ) {
         $ids = self::source_ids(); $slice = array_slice($ids, $offset, 10); $result = array('created' => 0, 'skipped' => 0, 'errors' => array());
+		$rows = $auto ? Papyron_Migration_Redirects::real3d( $slice ) : array();
         foreach ($slice as $id) {
             $source = get_option('real3dflipbook_' . $id);
             $existing = self::map($id);
@@ -264,6 +271,10 @@ final class Papyron_Migration {
             self::copy_article_cover($id, $post_id);
             $result['created']++;
         }
+		$result['redirects'] = 0;
+		foreach ( $rows as $key => $row ) {
+			$result['redirects'] += Papyron_Migration_Redirects::capture( $row['paths'], self::map( $key ) );
+		}
         $result['next'] = $offset + count($slice); $result['total'] = count($ids);
 		return $result;
     }
@@ -331,7 +342,7 @@ final class Papyron_Migration {
         self::authorize();
         $posts = get_posts(array('post_type' => 'any', 'post_status' => 'any', 'posts_per_page' => -1,
             // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Rollback intentionally enumerates only posts marked by the migration hash.
-            'meta_key' => '_papyron_rewritten_hash'));
+            'meta_key'                       => '_papyron_rewritten_hash'));
         $restored = 0; $conflicts = 0;
         foreach ($posts as $post) {
             $hash = get_post_meta($post->ID, '_papyron_rewritten_hash', true);

@@ -618,7 +618,7 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
   buttons['search-submit'].addEventListener('click', searchPdf);
   searchInput.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); searchPdf(); } });
   buttons.share?.addEventListener('click', async () => {
-    const url = new URL(location.href);
+    const url = new URL(config.shareUrl || location.href);
     url.searchParams.delete('papyron_pdf');
     url.searchParams.set('papyron_book', String(config.documentId));
     url.searchParams.set('papyron_page', String(page));

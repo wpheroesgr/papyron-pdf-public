@@ -29,10 +29,16 @@ final class Papyron_PDF {
 
     public static function register() {
         register_post_type('papyron_pdf', array(
-            'labels' => array('name' => __('Papyron PDFs', 'papyron-pdf'), 'singular_name' => __('Papyron PDF', 'papyron-pdf')),
+			'labels' => array(
+				'name'          => __( 'Papyron PDFs', 'papyron-pdf' ),
+				'singular_name' => __( 'Papyron PDF', 'papyron-pdf' ),
+				'edit_item'     => __( 'Edit PDF', 'papyron-pdf' ),
+				'add_new_item'  => __( 'Add PDF', 'papyron-pdf' ),
+				'add_new'       => __( 'Add PDF', 'papyron-pdf' ),
+			),
             'public' => true,
             'show_in_rest' => true,
-            'supports' => array('title', 'editor', 'thumbnail'),
+            'supports' => array('title', 'thumbnail'),
 			'show_in_menu' => !self::uses_stoa_admin(),
             'menu_icon' => PAPYRON_PDF_URL . 'assets/admin-menu-icon.svg',
             'rewrite' => array('slug' => 'papyron-pdf'),
@@ -265,6 +271,19 @@ final class Papyron_PDF {
         self::register_assets();
         wp_enqueue_style('papyron-pdf');
         wp_enqueue_script('papyron-pdf');
+		return self::reader( $id, $document, $pdf_url, $atts );
+	}
+
+	/**
+	 * Render the same reader for shortcodes and the editor template.
+	 *
+	 * @param int    $id Book ID.
+	 * @param array  $document Settings.
+	 * @param string $pdf_url File URL.
+	 * @param array  $atts Shortcode attributes.
+	 * @return string
+	 */
+	public static function reader( $id, $document, $pdf_url, $atts ) {
         $global = Papyron_Global_Settings::get();
         $start_page = absint($atts['startpage']) ?: max(1, absint($document['start_page'] ?? $global['start_page']));
         $config = array(

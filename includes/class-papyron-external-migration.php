@@ -166,6 +166,11 @@ final class Papyron_External_Migration {
                 $resolved = self::resolve($source, array('id' => (string) $old_id), '', $config['record_tag'] ?? $tags[0]);
                 if (!$resolved) { $result['unresolved']++; continue; }
                 $resolved['target'] = self::target($source, $resolved['key']);
+				$path = Papyron_Migration_Redirects::source_path( $old_id, $config['records'] );
+				$resolved['paths'] = $result['books'][ $resolved['key'] ]['paths'] ?? array();
+				if ( $path ) {
+					$resolved['paths'][] = $path;
+				}
                 $result['books'][$resolved['key']] = $resolved;
             }
         }
@@ -179,14 +184,20 @@ final class Papyron_External_Migration {
 
     public static function import() {
         $source = self::guard('papyron_external_import');
-        self::import_source($source);
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() verified the import nonce.
+		$auto = isset( $_POST['papyron_auto'] ) && '1' === $_POST['papyron_auto'];
+		self::import_source( $source, $auto );
         self::redirect($source, 'imported');
     }
 
-    public static function import_source($source) {
+    public static function import_source($source, $auto = true) {
         $scan = self::scan($source); $created = 0;
         foreach ($scan['books'] as $book) {
-            if ($book['target']) continue;
+			$paths = $auto ? ( $book['paths'] ?? array() ) : array();
+			if ( $book['target'] ) {
+				Papyron_Migration_Redirects::capture( $paths, $book['target'] );
+				continue;
+			}
             $id = wp_insert_post(array('post_type' => 'papyron_pdf', 'post_status' => 'draft', 'post_title' => $book['title']), true);
             if (is_wp_error($id)) continue;
             update_post_meta($id, '_papyron_external_key', hash('sha256', $source . '|' . $book['key']));
@@ -196,6 +207,7 @@ final class Papyron_External_Migration {
             if ($book['attachment']) {
                 update_post_meta($id, '_papyron_attachment_id', $book['attachment']);
             }
+			Papyron_Migration_Redirects::capture( $paths, $id );
             $created++;
             if ($created >= 20) break;
         }
@@ -340,7 +352,8 @@ final class Papyron_External_Migration {
         foreach (array('import' => __('Import next 20 books', 'papyron-pdf'), 'rewrite' => __('Replace mapped shortcodes', 'papyron-pdf'), 'rollback' => __('Restore original shortcodes', 'papyron-pdf')) as $action => $label) {
             echo '<form class="papyron-external-action" method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="papyron_external_' . esc_attr($action) . '"><input type="hidden" name="source" value="' . esc_attr($selected) . '">';
             wp_nonce_field('papyron_external_' . $action);
-            submit_button($label, $action === 'rollback' ? 'secondary' : 'primary', 'submit', false, $action === 'import' && !$pending ? array('disabled' => 'disabled') : array());
+			$available = 'import' === $action && isset( $sources[ $selected ]['records'] ) && Papyron_Migration_Redirects::preview( $scan['books'], $selected );
+            submit_button($label, $action === 'rollback' ? 'secondary' : 'primary', 'submit', false, $action === 'import' && !$pending && !$available ? array('disabled' => 'disabled') : array());
             echo '</form>';
         }
         echo '</div></section></section>';
@@ -437,7 +450,7 @@ final class Papyron_PDF_Poster_Adapter {
         $meta = get_post_meta($id, '_fpdf', true);
         if (!is_array($meta) || ($meta['flipbook_source_type'] ?? 'pdf') !== 'pdf' || !empty($meta['protect']) || !empty($meta['watermark_enable'])) return array();
         $attachment = isset($meta['source_id']) ? absint($meta['source_id']) : 0;
-        $url = $meta['source'] ?? '';
+        $url        = $meta['source'] ?? '';
         if ($attachment && get_post_mime_type($attachment) === 'application/pdf') $url = wp_get_attachment_url($attachment);
         if (!$url) return array();
         return array('url' => $url, 'title' => $post->post_title, 'cover' => get_post_thumbnail_id($id));

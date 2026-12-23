@@ -12,6 +12,8 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  */
 function papyron_pdf_delete_site_settings() {
 	delete_option( 'papyron_pdf_global' );
+	delete_option( 'papyron_book_redirects' );
+	delete_option( 'papyron_migration_redirects' );
 	delete_option( 'papyron_pdf_schema_version' );
 	delete_option( 'papyron_pdf_category_rewrite_ready' );
 
