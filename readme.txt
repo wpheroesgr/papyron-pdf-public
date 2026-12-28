@@ -2,7 +2,7 @@
 Tags: pdf, flipbook, document viewer, pdf viewer, library
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.1.2
+Stable tag: 1.2.0
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -25,6 +25,8 @@ Readers can turn pages, zoom in, search PDF text, and copy a link to a specific 
 * Page-turning animation with two-page spreads on wider screens and a single-page layout on narrower screens.
 * Page controls, mouse dragging, keyboard navigation while the viewer is active, and zoom.
 * Optional fullscreen, page thumbnails, print controls, and a link to the PDF file.
+* Nested PDF bookmarks and a page number field that works even without bookmarks.
+* Clickable web links and internal page links, with an option to disable them per book.
 * Text search within PDFs and shareable links to individual pages.
 
 = Build a document library =
@@ -67,6 +69,14 @@ Migration is separate and optional. On a staging copy, open Papyron PDFs > Migra
 Migration imports books as drafts. Review the source access rules and publish only books intended for public access before replacing their shortcodes.
 
 == Frequently Asked Questions ==
+
+= How do I disable links inside a PDF? =
+
+Edit the book, enable the custom PDF links setting, choose Disable links and save. This changes the viewer only. Links in the original file remain intact.
+
+= Why is there no selectable text on a scanned page? =
+
+The viewer uses the text embedded in the PDF. Image-only scans need optical character recognition before readers can select or search their text. The viewer does not add tags or correct the reading order of the source file.
 
 = Can I use PDFs already in my Media Library? =
 
@@ -120,6 +130,13 @@ Yes. Imported books keep their PDF URLs, and books created from WordPress Media 
 4. The single-page viewer at a 390-pixel mobile viewport.
 
 == Changelog ==
+
+= 1.2.0 =
+
+* Follow HTTP(S) links and internal destinations in a PDF. Turn links off for an individual book in the editor.
+* Open Contents to choose a bookmark or enter a page number. Press Escape to return to the toolbar.
+* Load distant books as readers approach them and limit canvas size when zooming.
+* Improve keyboard focus and text selection, indicate pages without selectable text and preserve the selected page when entering fullscreen.
 
 = 1.1.2 =
 

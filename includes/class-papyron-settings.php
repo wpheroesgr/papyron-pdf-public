@@ -95,6 +95,16 @@ final class Papyron_Settings {
         /* translators: %d: the globally configured viewer height in pixels. */
         self::override_field('height', __('Viewer height (px)', 'papyron-pdf'), 'number', $d, $global, sprintf(__('%d px', 'papyron-pdf'), (int) $global['height']));
         self::override_field('fit_mode', __('Initial page fit', 'papyron-pdf'), 'fit', $d, $global, $global['fit_mode'] === 'width' ? __('Fit width', 'papyron-pdf') : __('Fit entire page', 'papyron-pdf'));
+		self::choice_override_field(
+			'pdf_links',
+			__( 'PDF links', 'papyron-pdf' ),
+			$d,
+			true,
+			array(
+				'1' => __( 'Enable links', 'papyron-pdf' ),
+				'0' => __( 'Disable links', 'papyron-pdf' ),
+			)
+		);
         self::choice_override_field('resume_last_page', __('Continue from last page', 'papyron-pdf'), $d, !empty($global['resume_last_page']), array('1' => __('Remember position', 'papyron-pdf'), '0' => __('Always use starting page', 'papyron-pdf')));
         echo '</div></section><fieldset class="papyron-admin-card papyron-control-settings"><legend class="screen-reader-text">' . esc_html__('Navigation and controls', 'papyron-pdf') . '</legend><div class="papyron-card-heading"><span class="papyron-card-icon" aria-hidden="true">⌘</span><div><h2>' . esc_html__('Navigation & controls', 'papyron-pdf') . '</h2><p>' . esc_html__('Choose which actions appear in this book toolbar.', 'papyron-pdf') . '</p></div></div><div class="papyron-card-body">';
         foreach (array('thumbnails' => __('Page thumbnails', 'papyron-pdf'), 'zoom' => __('Zoom buttons', 'papyron-pdf'), 'fullscreen' => __('Fullscreen button', 'papyron-pdf'), 'search' => __('Search in PDF', 'papyron-pdf'), 'share' => __('Copy link to this page', 'papyron-pdf'), 'print' => __('Print button', 'papyron-pdf'), 'download' => __('Download PDF link', 'papyron-pdf')) as $key => $label) {
@@ -190,11 +200,14 @@ final class Papyron_Settings {
         }
         unset($old['thumbnail_url']);
         $overrides = is_array($input['override'] ?? null) ? $input['override'] : array();
-        foreach (array('start_page', 'height', 'fit_mode', 'resume_last_page') as $key) {
+        foreach (array('start_page', 'height', 'fit_mode', 'resume_last_page', 'pdf_links') as $key) {
             if (empty($overrides[$key])) { unset($old[$key]); continue; }
             if ($key === 'start_page') $old[$key] = max(1, absint($input[$key] ?? 1));
             if ($key === 'height') $old[$key] = min(1200, max(300, absint($input[$key] ?? 720)));
             if ($key === 'fit_mode') $old[$key] = in_array($input[$key] ?? '', array('page', 'width'), true) ? $input[$key] : 'page';
+			if ( 'pdf_links' === $key ) {
+				$old[ $key ] = isset( $input[ $key ] ) && '1' === $input[ $key ];
+			}
             if ($key === 'resume_last_page') $old[$key] = isset($input[$key]) && (string) $input[$key] === '1';
         }
         unset($old['rtl'], $old['toolbar_theme'], $old['background_color']);

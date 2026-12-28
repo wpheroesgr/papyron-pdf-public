@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Papyron PDF 1.1.2\n"
+"Project-Id-Version: Papyron PDF 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/papyron-pdf\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T19:24:28+00:00\n"
+"POT-Creation-Date: 2026-12-28T19:47:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: papyron-pdf\n"
@@ -481,7 +481,7 @@ msgid "Oldest first"
 msgstr ""
 
 #: includes/class-papyron-categories.php:280
-#: includes/class-papyron-settings.php:101
+#: includes/class-papyron-settings.php:111
 msgid "Show"
 msgstr ""
 
@@ -722,13 +722,13 @@ msgstr ""
 
 #: includes/class-papyron-global-settings.php:123
 #: includes/class-papyron-settings.php:97
-#: includes/class-papyron-settings.php:121
+#: includes/class-papyron-settings.php:131
 msgid "Fit entire page"
 msgstr ""
 
 #: includes/class-papyron-global-settings.php:123
 #: includes/class-papyron-settings.php:97
-#: includes/class-papyron-settings.php:121
+#: includes/class-papyron-settings.php:131
 msgid "Fit width"
 msgstr ""
 
@@ -781,7 +781,7 @@ msgid "Light toolbar"
 msgstr ""
 
 #: includes/class-papyron-global-settings.php:130
-#: includes/class-papyron-settings.php:98
+#: includes/class-papyron-settings.php:108
 msgid "Continue from last page"
 msgstr ""
 
@@ -802,8 +802,8 @@ msgid "Show only the actions readers need. Books can still choose their own cont
 msgstr ""
 
 #: includes/class-papyron-global-settings.php:133
-#: includes/class-papyron-pdf.php:329
-#: includes/class-papyron-settings.php:100
+#: includes/class-papyron-pdf.php:335
+#: includes/class-papyron-settings.php:110
 msgid "Page thumbnails"
 msgstr ""
 
@@ -812,23 +812,23 @@ msgid "Zoom"
 msgstr ""
 
 #: includes/class-papyron-global-settings.php:133
-#: includes/class-papyron-pdf.php:307
-#: includes/class-papyron-pdf.php:334
+#: includes/class-papyron-pdf.php:313
+#: includes/class-papyron-pdf.php:340
 msgid "Fullscreen"
-msgstr ""
-
-#: includes/class-papyron-global-settings.php:133
-#: includes/class-papyron-pdf.php:308
-#: includes/class-papyron-pdf.php:330
-#: includes/class-papyron-pdf.php:335
-#: includes/class-papyron-settings.php:100
-msgid "Search in PDF"
 msgstr ""
 
 #: includes/class-papyron-global-settings.php:133
 #: includes/class-papyron-pdf.php:314
 #: includes/class-papyron-pdf.php:336
-#: includes/class-papyron-settings.php:100
+#: includes/class-papyron-pdf.php:341
+#: includes/class-papyron-settings.php:110
+msgid "Search in PDF"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:133
+#: includes/class-papyron-pdf.php:320
+#: includes/class-papyron-pdf.php:342
+#: includes/class-papyron-settings.php:110
 msgid "Copy link to this page"
 msgstr ""
 
@@ -889,7 +889,7 @@ msgid "Choose the title, search, sorting and colors for both category views."
 msgstr ""
 
 #: includes/class-papyron-global-settings.php:146
-#: includes/class-papyron-pdf.php:330
+#: includes/class-papyron-pdf.php:336
 msgid "Search"
 msgstr ""
 
@@ -1202,7 +1202,7 @@ msgid "Select a PDF file from the Media Library."
 msgstr ""
 
 #: includes/class-papyron-inserter.php:105
-#: includes/class-papyron-pdf.php:297
+#: includes/class-papyron-pdf.php:298
 msgid "Access to this PDF was denied. Check the file permissions."
 msgstr ""
 
@@ -1684,120 +1684,140 @@ msgstr ""
 msgid "Papyron PDF: PDF URL missing."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:294
-#: includes/class-papyron-pdf.php:329
+#: includes/class-papyron-pdf.php:295
+#: includes/class-papyron-pdf.php:335
 msgid "Loading PDF…"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:295
+#: includes/class-papyron-pdf.php:296
 msgid "Loading page…"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:296
+#: includes/class-papyron-pdf.php:297
 msgid "The PDF file was not found. Check its URL or replace the file in the book settings."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:298
+#: includes/class-papyron-pdf.php:299
 msgid "This file is not a valid PDF or is damaged."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:299
+#: includes/class-papyron-pdf.php:300
 msgid "This PDF requires a password and cannot be opened here."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:300
+#: includes/class-papyron-pdf.php:301
 msgid "The PDF could not be reached. Check your connection and try again."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:301
+#: includes/class-papyron-pdf.php:302
 msgid "Could not load this PDF. Try again or open the PDF file directly."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:302
+#: includes/class-papyron-pdf.php:303
 msgid "The PDF server or browser blocked access. Open the file directly, then check CORS and file permissions if it still fails."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:303
+#: includes/class-papyron-pdf.php:304
 msgid "Could not display this PDF page. Please try again."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:304
-#: includes/class-papyron-pdf.php:329
+#: includes/class-papyron-pdf.php:305
+#: includes/class-papyron-pdf.php:335
 msgid "Retry"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:305
-msgid "Page"
+#: includes/class-papyron-pdf.php:306
+msgid "Contents and page number"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:306
-msgid "Exit fullscreen"
+#: includes/class-papyron-pdf.php:307
+msgid "Opens in a new tab"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:308
+msgid "Go to page"
 msgstr ""
 
 #: includes/class-papyron-pdf.php:309
-#: includes/class-papyron-pdf.php:330
-msgid "Search text…"
+msgid "Load PDF"
 msgstr ""
 
 #: includes/class-papyron-pdf.php:310
-msgid "Searching PDF pages…"
+msgid "No selectable text on this page."
 msgstr ""
 
 #: includes/class-papyron-pdf.php:311
-msgid "No matches found."
+msgid "Page"
 msgstr ""
 
 #: includes/class-papyron-pdf.php:312
-msgid "matching pages"
-msgstr ""
-
-#: includes/class-papyron-pdf.php:313
-msgid "Search is unavailable for this PDF."
+msgid "Exit fullscreen"
 msgstr ""
 
 #: includes/class-papyron-pdf.php:315
-msgid "Page link copied"
+#: includes/class-papyron-pdf.php:336
+msgid "Search text…"
 msgstr ""
 
 #: includes/class-papyron-pdf.php:316
+msgid "Searching PDF pages…"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:317
+msgid "No matches found."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:318
+msgid "matching pages"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:319
+msgid "Search is unavailable for this PDF."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:321
+msgid "Page link copied"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:322
 msgid "Could not copy the link."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:325
+#: includes/class-papyron-pdf.php:331
 msgid "Open PDF directly"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:326
+#: includes/class-papyron-pdf.php:332
 msgid "Edit this book"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:329
-#: includes/class-papyron-pdf.php:331
+#: includes/class-papyron-pdf.php:335
+#: includes/class-papyron-pdf.php:337
 msgid "Previous page"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:329
-#: includes/class-papyron-pdf.php:331
+#: includes/class-papyron-pdf.php:335
+#: includes/class-papyron-pdf.php:337
 msgid "Next page"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:332
+#: includes/class-papyron-pdf.php:338
 msgid "Show page thumbnails"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:333
+#: includes/class-papyron-pdf.php:339
 msgid "Zoom out"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:333
+#: includes/class-papyron-pdf.php:339
 msgid "Zoom in"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:337
+#: includes/class-papyron-pdf.php:343
 msgid "Print PDF"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:338
+#: includes/class-papyron-pdf.php:344
 msgid "Open PDF file"
 msgstr ""
 
@@ -1883,16 +1903,16 @@ msgid "Off"
 msgstr ""
 
 #: includes/class-papyron-settings.php:17
-#: includes/class-papyron-settings.php:118
-#: includes/class-papyron-settings.php:141
-#: includes/class-papyron-settings.php:161
+#: includes/class-papyron-settings.php:128
+#: includes/class-papyron-settings.php:151
+#: includes/class-papyron-settings.php:171
 msgid "Custom"
 msgstr ""
 
 #: includes/class-papyron-settings.php:18
-#: includes/class-papyron-settings.php:118
-#: includes/class-papyron-settings.php:141
-#: includes/class-papyron-settings.php:161
+#: includes/class-papyron-settings.php:128
+#: includes/class-papyron-settings.php:151
+#: includes/class-papyron-settings.php:171
 msgid "Global"
 msgstr ""
 
@@ -2027,75 +2047,87 @@ msgstr ""
 msgid "%d px"
 msgstr ""
 
-#: includes/class-papyron-settings.php:98
+#: includes/class-papyron-settings.php:100
+msgid "PDF links"
+msgstr ""
+
+#: includes/class-papyron-settings.php:104
+msgid "Enable links"
+msgstr ""
+
+#: includes/class-papyron-settings.php:105
+msgid "Disable links"
+msgstr ""
+
+#: includes/class-papyron-settings.php:108
 msgid "Remember position"
 msgstr ""
 
-#: includes/class-papyron-settings.php:98
+#: includes/class-papyron-settings.php:108
 msgid "Always use starting page"
 msgstr ""
 
-#: includes/class-papyron-settings.php:99
+#: includes/class-papyron-settings.php:109
 msgid "Navigation and controls"
 msgstr ""
 
-#: includes/class-papyron-settings.php:99
+#: includes/class-papyron-settings.php:109
 msgid "Navigation & controls"
 msgstr ""
 
-#: includes/class-papyron-settings.php:99
+#: includes/class-papyron-settings.php:109
 msgid "Choose which actions appear in this book toolbar."
 msgstr ""
 
-#: includes/class-papyron-settings.php:100
+#: includes/class-papyron-settings.php:110
 msgid "Zoom buttons"
 msgstr ""
 
-#: includes/class-papyron-settings.php:100
+#: includes/class-papyron-settings.php:110
 msgid "Fullscreen button"
 msgstr ""
 
-#: includes/class-papyron-settings.php:100
+#: includes/class-papyron-settings.php:110
 msgid "Print button"
 msgstr ""
 
-#: includes/class-papyron-settings.php:100
+#: includes/class-papyron-settings.php:110
 msgid "Download PDF link"
 msgstr ""
 
-#: includes/class-papyron-settings.php:101
+#: includes/class-papyron-settings.php:111
 msgid "Hide"
 msgstr ""
 
-#: includes/class-papyron-settings.php:103
+#: includes/class-papyron-settings.php:113
 msgid "Embed this PDF"
 msgstr ""
 
-#: includes/class-papyron-settings.php:103
+#: includes/class-papyron-settings.php:113
 msgid "Use this shortcode in a post or page."
 msgstr ""
 
 #. translators: %s: the name of a book setting, such as Starting page.
 #. translators: %s: the name of a toolbar setting, such as Download PDF link.
 #. translators: %s: the name of a book setting, such as Continue from last page.
-#: includes/class-papyron-settings.php:113
-#: includes/class-papyron-settings.php:136
-#: includes/class-papyron-settings.php:158
+#: includes/class-papyron-settings.php:123
+#: includes/class-papyron-settings.php:146
+#: includes/class-papyron-settings.php:168
 #, php-format
 msgid "Use a custom %s for this PDF"
 msgstr ""
 
 #. translators: %s: the current global default for this book setting.
 #. translators: %s: the current global default choice for this book setting.
-#: includes/class-papyron-settings.php:115
-#: includes/class-papyron-settings.php:138
-#: includes/class-papyron-settings.php:156
+#: includes/class-papyron-settings.php:125
+#: includes/class-papyron-settings.php:148
+#: includes/class-papyron-settings.php:166
 #, php-format
 msgid "Global default: %s"
 msgstr ""
 
 #. translators: %s: a selectable value, such as Show or Hide.
-#: includes/class-papyron-settings.php:145
+#: includes/class-papyron-settings.php:155
 #, php-format
 msgid "%s for this PDF"
 msgstr ""

@@ -109,6 +109,163 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
     try { localStorage.setItem(readingPositionKey, String(number)); } catch (error) {}
   }
 
+  async function resolvePage(dest) {
+    try {
+      const target = typeof dest === 'string' ? await pdf.getDestination(dest) : dest;
+      if (!Array.isArray(target) || !['XYZ', 'Fit', 'FitB', 'FitH', 'FitBH', 'FitV', 'FitBV', 'FitR'].includes(target[1]?.name)) return null;
+      const ref = target[0];
+      const index = Number.isInteger(ref) ? ref : await pdf.getPageIndex(ref);
+      return Number.isInteger(index) && index >= 0 && index < pdf.numPages ? index + 1 : null;
+    } catch { return null; }
+  }
+
+  function jump(number) {
+    if (!Number.isInteger(number) || number < 1 || number > pdf.numPages) return;
+    navigate(number, number < page ? 'prev' : 'next');
+    root.focus({preventScroll: true});
+  }
+
+  async function appendLinks(pdfPage, scale, sheet, canvas) {
+    const viewport = pdfPage.getViewport({scale});
+    const links = document.createElement('div');
+    links.className = 'papyron-links';
+    links.style.width = viewport.width + 'px';
+    links.style.height = viewport.height + 'px';
+    const annotations = await pdfPage.getAnnotations({intent: 'display'});
+    for (const item of annotations) {
+      if (lifecycle.signal.aborted || sheet.querySelector('canvas') !== canvas) return;
+      if (item.subtype !== 'Link' || item.action || item.actions || item.attachment || item.setOCGState || !Array.isArray(item.rect)) continue;
+      const [x, y] = viewport.convertToViewportPoint(item.rect[0], item.rect[1]);
+      const [u, v] = viewport.convertToViewportPoint(item.rect[2], item.rect[3]);
+      const left = Math.max(0, Math.min(x, u)), top = Math.max(0, Math.min(y, v));
+      const width = Math.min(viewport.width, Math.max(x, u)) - left;
+      const height = Math.min(viewport.height, Math.max(y, v)) - top;
+      if (!(width > 0 && height > 0)) continue;
+      let control;
+      if (item.url) {
+        let url;
+        try { url = new URL(item.url); } catch { continue; }
+        if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) continue;
+        control = document.createElement('a');
+        control.href = url.href;
+        control.rel = 'noopener noreferrer';
+        control.target = '_blank';
+        control.draggable = false;
+        control.setAttribute('aria-label', url.href + ' · ' + strings.newWindow);
+      } else {
+        const number = await resolvePage(item.dest);
+        if (!number) continue;
+        control = document.createElement('button');
+        control.type = 'button';
+        control.setAttribute('aria-label', strings.page + ' ' + number);
+        control.addEventListener('click', () => jump(number));
+      }
+      Object.assign(control.style, {left: left + 'px', top: top + 'px', width: width + 'px', height: height + 'px'});
+      let start, dragged;
+      control.addEventListener('pointerdown', event => {
+        control.setPointerCapture?.(event.pointerId);
+        start = [event.clientX, event.clientY];
+        dragged = false;
+      });
+      control.addEventListener('pointermove', event => {
+        if (start && Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 6) dragged = true;
+      });
+      control.addEventListener('click', event => {
+        if (event.detail && (dragged || performance.now() < suppressClickUntil)) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      }, true);
+      links.append(control);
+    }
+    if (links.childElementCount && !lifecycle.signal.aborted && sheet.querySelector('canvas') === canvas) sheet.append(links);
+  }
+
+  const contents = document.createElement('button');
+  contents.type = 'button';
+  contents.disabled = true;
+  contents.dataset.action = 'contents';
+  contents.setAttribute('aria-label', strings.contents);
+  contents.setAttribute('aria-expanded', 'false');
+  contents.textContent = '☰';
+  buttons.next.after(contents);
+  const panel = document.createElement('div');
+  panel.className = 'papyron-contents';
+  panel.hidden = true;
+  const entry = document.createElement('input');
+  entry.type = 'number';
+  entry.min = '1';
+  entry.required = true;
+  entry.setAttribute('aria-label', strings.page);
+  const go = document.createElement('button');
+  go.type = 'button';
+  go.textContent = strings.go;
+  const outline = document.createElement('ul');
+  panel.append(entry, go, outline);
+  root.querySelector('.papyron-toolbar').before(panel);
+  function closeContents() {
+    panel.hidden = true;
+    contents.setAttribute('aria-expanded', 'false');
+    contents.focus({preventScroll: true});
+  }
+  function submitPage() {
+    if (!entry.reportValidity()) return;
+    closeContents();
+    navigate(entry.valueAsNumber, entry.valueAsNumber < page ? 'prev' : 'next');
+  }
+  go.addEventListener('click', submitPage);
+  entry.addEventListener('keydown', event => {
+    if (event.key === 'Enter') { event.preventDefault(); submitPage(); }
+  });
+  let outlineRequested = false;
+  function addSections(items, list, depth = 0) {
+    if (!Array.isArray(items) || depth > 24) return;
+    for (const item of items) {
+      const li = document.createElement('li');
+      const label = document.createElement('span');
+      label.textContent = item?.title || strings.contents;
+      li.append(label);
+      list.append(li);
+      if (item?.dest) resolvePage(item.dest).then(number => {
+        if (!number || lifecycle.signal.aborted) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label.textContent;
+        button.addEventListener('click', () => {
+          closeContents();
+          navigate(number, number < page ? 'prev' : 'next');
+        });
+        label.replaceWith(button);
+      });
+      if (item?.items?.length) {
+        const children = document.createElement('ul');
+        li.append(children);
+        addSections(item.items, children, depth + 1);
+      }
+    }
+  }
+  contents.addEventListener('click', () => {
+    if (!panel.hidden) return closeContents();
+    panel.hidden = false;
+    contents.setAttribute('aria-expanded', 'true');
+    entry.max = String(pdf.numPages);
+    entry.value = String(page);
+    entry.focus();
+    entry.select();
+    if (outlineRequested) return;
+    outlineRequested = true;
+    pdf.getOutline().then(items => {
+      if (!lifecycle.signal.aborted) addSections(items, outline);
+    }).catch(() => { /* Keep page entry available without a readable outline. */ });
+  });
+
+  root.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      event.preventDefault();
+      closeContents();
+    }
+  }, {signal: lifecycle.signal});
+
   async function appendTextLayer(pdfPage, number, scale, sheet, canvas) {
     const viewport = pdfPage.getViewport({scale});
     const layer = document.createElement('div');
@@ -123,7 +280,14 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
     layer.style.width = viewport.width + 'px';
     layer.style.height = viewport.height + 'px';
     await textLayer.render();
-    if (sheet.querySelector('canvas') !== canvas || !textLayer.textContentItemsStr.some(value => value.trim())) return;
+    if (lifecycle.signal.aborted || sheet.querySelector('canvas') !== canvas) return;
+    if (!textLayer.textContentItemsStr.some(value => value.trim())) {
+      const note = document.createElement('span');
+      note.className = 'papyron-no-text';
+      note.textContent = strings.noText;
+      sheet.append(note);
+      return;
+    }
     const readable = document.createElement('div');
     readable.className = 'papyron-page-readable';
     readable.setAttribute('role', 'group');
@@ -138,6 +302,8 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
     const promise = (async () => {
       const viewport = pdfPage.getViewport({scale});
       const canvas = document.createElement('canvas');
+      ratio = Math.min(ratio, 4096 / Math.max(viewport.width, viewport.height),
+        Math.sqrt(4000000 / (viewport.width * viewport.height)));
       canvas.width = Math.max(1, Math.floor(viewport.width * ratio));
       canvas.height = Math.max(1, Math.floor(viewport.height * ratio));
       canvas.style.width = viewport.width + 'px';
@@ -149,7 +315,7 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
       throw error;
     });
     renderCache.set(key, promise);
-    if (renderCache.size > 12) renderCache.delete(renderCache.keys().next().value);
+    if (renderCache.size > 6) renderCache.delete(renderCache.keys().next().value);
     return promise;
   }
 
@@ -407,6 +573,7 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
     sheets.forEach(sheet => {
       sheet.style.width = width + 'px';
       sheet.style.height = height + 'px';
+      sheet.replaceChildren();
       sheet.classList.add('is-empty');
       sheet.classList.remove('is-dragging', 'is-cancelling');
       sheet.style.removeProperty('--papyron-drag-transform');
@@ -415,6 +582,7 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
       const sheet = sheets[slots[index]];
       sheet.replaceChildren(canvas);
       sheet.classList.remove('is-empty');
+      if (config.pdfLinks !== false) appendLinks(pdfPages[index], scale, sheet, canvas).catch(() => {});
       appendTextLayer(pdfPages[index], numbers[index], scale, sheet, canvas).catch(error => console.warn('Papyron PDF text layer error', error));
     });
     const closed = !isSingle && numbers.length === 1 && numbers[0] === 1;
@@ -422,6 +590,7 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
     book.style.width = width * (isSingle || closed ? 1 : 2) + 'px';
     updateControls(numbers, isSingle);
     rememberPage(numbers[0]);
+    contents.disabled = false;
     hasRendered = true;
     loading.hidden = true;
     lastFailure = null;
@@ -437,6 +606,10 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
 
   async function render() {
     if (!pdf) return;
+    // A zoom or fullscreen resize can interrupt a turn before it commits.
+    // Render the last requested destination in the new layout.
+    const destination = pendingNavigation?.number ?? navigationTarget ?? page;
+    page = single() ? destination : spread(destination);
     queued = true;
     if (rendering) return;
     rendering = true;
@@ -554,9 +727,10 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
     thumbnails.hidden = !open;
     buttons.thumbnails.setAttribute('aria-expanded', String(open));
     if (!open || thumbnails.childElementCount) return;
-    const observer = new IntersectionObserver(entries => {
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) { observer.unobserve(entry.target); renderThumbnail(entry.target); }
-    }, {root: thumbnails, rootMargin: '100px'});
+    }, {root: thumbnails, rootMargin: '100px'}) : null;
+    lifecycle.signal.addEventListener('abort', () => observer?.disconnect());
     for (let number = 1; number <= pdf.numPages; number++) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -566,7 +740,8 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
       button.append(document.createElement('canvas'), document.createTextNode(String(number)));
       button.addEventListener('click', () => navigate(number, number < page ? 'prev' : 'next'));
       thumbnails.append(button);
-      observer.observe(button);
+      if (observer) observer.observe(button);
+      else button.querySelector('canvas').hidden = true;
     }
   }
 
@@ -663,6 +838,10 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
         cleanupGesture();
         return;
       }
+      if (!gesture.moved && !touch && window.getSelection()?.toString() && sheet.contains(window.getSelection().anchorNode)) {
+        cleanupGesture();
+        return;
+      }
       if (!gesture.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         gesture.moved = true;
         root.focus({preventScroll: true});
@@ -726,6 +905,7 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
     };
     const usePointer = event => !nativeTouch || event.pointerType !== 'touch';
     sheet.addEventListener('pointerdown', event => {
+      if (event.target.closest('.papyron-links')) return;
       if (event.button === 0 && usePointer(event)) beginGesture(event.pointerId, event.clientX, event.clientY, false);
     });
     sheet.addEventListener('pointermove', event => {
@@ -745,6 +925,7 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
       // Safari can cancel Pointer Events before deciding whether a touch is a horizontal drag.
       // Keep tracking the native touch and suppress scrolling only after it becomes a page turn.
       sheet.addEventListener('touchstart', event => {
+        if (event.target.closest('.papyron-links')) return;
         if (event.touches.length !== 1) {
           if (gesture?.touch) cleanupGesture();
           return;
@@ -770,6 +951,7 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
     sheet.addEventListener('dragstart', event => event.preventDefault());
     sheet.addEventListener('selectstart', event => { if (root.classList.contains('is-page-turn-dragging')) event.preventDefault(); });
     sheet.addEventListener('click', event => {
+      if (event.target.closest('.papyron-links')) return;
       if (performance.now() < suppressClickUntil || event.target.closest('.papyron-text-layer span') || window.getSelection()?.toString()) return;
       const onlyVisibleSheet = !single() && sheets[1 - index].classList.contains('is-empty');
       const forward = single() || (onlyVisibleSheet ? page <= 1 : index === (config.rtl ? 0 : 1));
@@ -885,7 +1067,7 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
     const width = stage.clientWidth, height = stage.clientHeight;
     if (width === stageWidth && height === stageHeight) return;
     stageWidth = width; stageHeight = height;
-    if (pdf) { page = single() ? page : spread(page); renderCache.clear(); render(); }
+    if (pdf) { renderCache.clear(); render(); }
   });
   resizeObserver.observe(stage);
   async function loadDocument() {
@@ -894,6 +1076,7 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
     if (loadTask) await loadTask.destroy().catch(() => {});
     try {
       await ensureViewerStyles(root);
+      if (lifecycle.signal.aborted) return;
       loadTask = pdfjs.getDocument({url: config.url});
       pdf = await loadTask.promise;
       page = rememberedPage() || page;
@@ -901,6 +1084,7 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
       if (!single()) page = spread(page);
       render();
     } catch (error) {
+      if (lifecycle.signal.aborted) return;
       lastFailure = 'load';
       showStatus(loadFailureMessage(error) || strings.loadError || 'Could not load this PDF.', true);
       console.error('Papyron PDF loading error', error);
@@ -913,6 +1097,13 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
   root.papyronDestroy = () => {
     if (root.dataset.papyronReady !== 'true') return;
     lifecycle.abort();
+    searchGeneration++;
+    motionGeneration++;
+    cleanupMotion();
+    contents.remove();
+    panel.remove();
+    thumbnails.replaceChildren();
+    sheets.forEach(sheet => sheet.replaceChildren());
     resizeObserver?.disconnect();
     if (gesture) cleanupGesture();
     if (activeViewer === root) activeViewer = null;
@@ -921,7 +1112,34 @@ for (const root of scope.querySelectorAll('.papyron-viewer')) {
     delete root.dataset.papyronReady;
     delete root.papyronDestroy;
   };
-  loadDocument();
+  // Start visible readers without waiting for the first observer callback.
+  const bounds = root.getBoundingClientRect();
+  const visible = bounds.width > 0 && bounds.height > 0 && bounds.top < innerHeight &&
+    bounds.bottom > 0 && bounds.left < innerWidth && bounds.right > 0;
+  if (visible || hasExplicitPage || !('IntersectionObserver' in window)) loadDocument();
+  else {
+    let started = false;
+    const activate = document.createElement('button');
+    activate.type = 'button';
+    activate.textContent = strings.load;
+    loadingMessage.textContent = '';
+    loading.append(activate);
+    function start() {
+      if (started || lifecycle.signal.aborted) return;
+      started = true;
+      observer.disconnect();
+      if (document.activeElement === activate) root.focus({preventScroll: true});
+      activate.remove();
+      loadDocument();
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) start();
+    }, {rootMargin: '240px'});
+    activate.addEventListener('click', start);
+    root.addEventListener('focusin', start, {once: true, signal: lifecycle.signal});
+    lifecycle.signal.addEventListener('abort', () => { observer.disconnect(); activate.remove(); });
+    observer.observe(root);
+  }
 }
 }
 

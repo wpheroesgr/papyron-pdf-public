@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Papyron PDF 1.1.2\n"
+"Project-Id-Version: Papyron PDF 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/papyron-pdf\n"
-"POT-Creation-Date: 2026-12-28T19:24:28+00:00\n"
+"POT-Creation-Date: 2026-12-28T19:47:16+00:00\n"
 "PO-Revision-Date: 2026-12-28 19:25+0000\n"
 "Last-Translator: Papyron PDF contributors\n"
 "Language-Team: Greek\n"
@@ -471,7 +471,7 @@ msgid "Oldest first"
 msgstr "Παλαιότερα πρώτα"
 
 #: includes/class-papyron-categories.php:280
-#: includes/class-papyron-settings.php:101
+#: includes/class-papyron-settings.php:111
 msgid "Show"
 msgstr "Εμφάνιση"
 
@@ -711,13 +711,13 @@ msgstr "Επιλέξτε αν θα χωρά ολόκληρη η σελίδα ή 
 
 #: includes/class-papyron-global-settings.php:123
 #: includes/class-papyron-settings.php:97
-#: includes/class-papyron-settings.php:121
+#: includes/class-papyron-settings.php:131
 msgid "Fit entire page"
 msgstr "Προσαρμογή ολόκληρης σελίδας"
 
 #: includes/class-papyron-global-settings.php:123
 #: includes/class-papyron-settings.php:97
-#: includes/class-papyron-settings.php:121
+#: includes/class-papyron-settings.php:131
 msgid "Fit width"
 msgstr "Προσαρμογή στο πλάτος"
 
@@ -770,7 +770,7 @@ msgid "Light toolbar"
 msgstr "Ανοιχτόχρωμη γραμμή εργαλείων"
 
 #: includes/class-papyron-global-settings.php:130
-#: includes/class-papyron-settings.php:98
+#: includes/class-papyron-settings.php:108
 msgid "Continue from last page"
 msgstr "Συνέχεια από την τελευταία σελίδα"
 
@@ -791,7 +791,7 @@ msgid "Show only the actions readers need. Books can still choose their own cont
 msgstr "Εμφανίστε μόνο τις ενέργειες που χρειάζονται οι αναγνώστες. Κάθε βιβλίο μπορεί να έχει δικές του επιλογές."
 
 #: includes/class-papyron-global-settings.php:133
-#: includes/class-papyron-pdf.php:329 includes/class-papyron-settings.php:100
+#: includes/class-papyron-pdf.php:335 includes/class-papyron-settings.php:110
 msgid "Page thumbnails"
 msgstr "Μικρογραφίες σελίδων"
 
@@ -800,19 +800,19 @@ msgid "Zoom"
 msgstr "Μεγέθυνση"
 
 #: includes/class-papyron-global-settings.php:133
-#: includes/class-papyron-pdf.php:307 includes/class-papyron-pdf.php:334
+#: includes/class-papyron-pdf.php:313 includes/class-papyron-pdf.php:340
 msgid "Fullscreen"
 msgstr "Πλήρης οθόνη"
 
 #: includes/class-papyron-global-settings.php:133
-#: includes/class-papyron-pdf.php:308 includes/class-papyron-pdf.php:330
-#: includes/class-papyron-pdf.php:335 includes/class-papyron-settings.php:100
+#: includes/class-papyron-pdf.php:314 includes/class-papyron-pdf.php:336
+#: includes/class-papyron-pdf.php:341 includes/class-papyron-settings.php:110
 msgid "Search in PDF"
 msgstr "Αναζήτηση μέσα στο PDF"
 
 #: includes/class-papyron-global-settings.php:133
-#: includes/class-papyron-pdf.php:314 includes/class-papyron-pdf.php:336
-#: includes/class-papyron-settings.php:100
+#: includes/class-papyron-pdf.php:320 includes/class-papyron-pdf.php:342
+#: includes/class-papyron-settings.php:110
 msgid "Copy link to this page"
 msgstr "Αντιγραφή συνδέσμου για αυτήν τη σελίδα"
 
@@ -873,7 +873,7 @@ msgid "Choose the title, search, sorting and colors for both category views."
 msgstr "Ορίστε τον τίτλο, την αναζήτηση, την ταξινόμηση και τα χρώματα και για τις δύο προβολές κατηγορίας."
 
 #: includes/class-papyron-global-settings.php:146
-#: includes/class-papyron-pdf.php:330
+#: includes/class-papyron-pdf.php:336
 msgid "Search"
 msgstr "Αναζήτηση"
 
@@ -1184,7 +1184,7 @@ msgstr "Άκυρο"
 msgid "Select a PDF file from the Media Library."
 msgstr "Επιλέξτε αρχείο PDF από τη Βιβλιοθήκη Πολυμέσων."
 
-#: includes/class-papyron-inserter.php:105 includes/class-papyron-pdf.php:297
+#: includes/class-papyron-inserter.php:105 includes/class-papyron-pdf.php:298
 msgid "Access to this PDF was denied. Check the file permissions."
 msgstr "Η πρόσβαση στο PDF απορρίφθηκε. Ελέγξτε τα δικαιώματα του αρχείου."
 
@@ -1662,115 +1662,135 @@ msgstr "Papyron PDF: το βιβλίο δεν βρέθηκε."
 msgid "Papyron PDF: PDF URL missing."
 msgstr "Papyron PDF: λείπει ο σύνδεσμος του PDF."
 
-#: includes/class-papyron-pdf.php:294 includes/class-papyron-pdf.php:329
+#: includes/class-papyron-pdf.php:295 includes/class-papyron-pdf.php:335
 msgid "Loading PDF…"
 msgstr "Φόρτωση PDF…"
 
-#: includes/class-papyron-pdf.php:295
+#: includes/class-papyron-pdf.php:296
 msgid "Loading page…"
 msgstr "Φόρτωση σελίδας…"
 
-#: includes/class-papyron-pdf.php:296
+#: includes/class-papyron-pdf.php:297
 msgid "The PDF file was not found. Check its URL or replace the file in the book settings."
 msgstr "Το αρχείο PDF δεν βρέθηκε. Ελέγξτε τον σύνδεσμο ή αντικαταστήστε το αρχείο στις ρυθμίσεις του βιβλίου."
 
-#: includes/class-papyron-pdf.php:298
+#: includes/class-papyron-pdf.php:299
 msgid "This file is not a valid PDF or is damaged."
 msgstr "Το αρχείο δεν είναι έγκυρο PDF ή έχει καταστραφεί."
 
-#: includes/class-papyron-pdf.php:299
+#: includes/class-papyron-pdf.php:300
 msgid "This PDF requires a password and cannot be opened here."
 msgstr "Αυτό το PDF απαιτεί κωδικό και δεν μπορεί να ανοίξει εδώ."
 
-#: includes/class-papyron-pdf.php:300
+#: includes/class-papyron-pdf.php:301
 msgid "The PDF could not be reached. Check your connection and try again."
 msgstr "Δεν ήταν δυνατή η σύνδεση με το PDF. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
 
-#: includes/class-papyron-pdf.php:301
+#: includes/class-papyron-pdf.php:302
 msgid "Could not load this PDF. Try again or open the PDF file directly."
 msgstr "Δεν ήταν δυνατή η φόρτωση του PDF. Δοκιμάστε ξανά ή ανοίξτε απευθείας το αρχείο."
 
-#: includes/class-papyron-pdf.php:302
+#: includes/class-papyron-pdf.php:303
 msgid "The PDF server or browser blocked access. Open the file directly, then check CORS and file permissions if it still fails."
 msgstr "Ο διακομιστής του PDF ή το πρόγραμμα περιήγησης απέκλεισε την πρόσβαση. Ανοίξτε απευθείας το αρχείο. Αν το πρόβλημα παραμένει, ελέγξτε τις ρυθμίσεις CORS και τα δικαιώματα αρχείου."
 
-#: includes/class-papyron-pdf.php:303
+#: includes/class-papyron-pdf.php:304
 msgid "Could not display this PDF page. Please try again."
 msgstr "Δεν ήταν δυνατή η εμφάνιση αυτής της σελίδας PDF. Δοκιμάστε ξανά."
 
-#: includes/class-papyron-pdf.php:304 includes/class-papyron-pdf.php:329
+#: includes/class-papyron-pdf.php:305 includes/class-papyron-pdf.php:335
 msgid "Retry"
 msgstr "Νέα προσπάθεια"
 
-#: includes/class-papyron-pdf.php:305
+#: includes/class-papyron-pdf.php:306
+msgid "Contents and page number"
+msgstr "Περιεχόμενα και αριθμός σελίδας"
+
+#: includes/class-papyron-pdf.php:307
+msgid "Opens in a new tab"
+msgstr "Ανοίγει σε νέα καρτέλα"
+
+#: includes/class-papyron-pdf.php:308
+msgid "Go to page"
+msgstr "Μετάβαση στη σελίδα"
+
+#: includes/class-papyron-pdf.php:309
+msgid "Load PDF"
+msgstr "Φόρτωση PDF"
+
+#: includes/class-papyron-pdf.php:310
+msgid "No selectable text on this page."
+msgstr "Δεν υπάρχει επιλέξιμο κείμενο σε αυτή τη σελίδα."
+
+#: includes/class-papyron-pdf.php:311
 msgid "Page"
 msgstr "Σελίδα"
 
-#: includes/class-papyron-pdf.php:306
+#: includes/class-papyron-pdf.php:312
 msgid "Exit fullscreen"
 msgstr "Έξοδος από πλήρη οθόνη"
 
-#: includes/class-papyron-pdf.php:309 includes/class-papyron-pdf.php:330
+#: includes/class-papyron-pdf.php:315 includes/class-papyron-pdf.php:336
 msgid "Search text…"
 msgstr "Αναζήτηση κειμένου…"
 
-#: includes/class-papyron-pdf.php:310
+#: includes/class-papyron-pdf.php:316
 msgid "Searching PDF pages…"
 msgstr "Αναζήτηση στις σελίδες του PDF…"
 
-#: includes/class-papyron-pdf.php:311
+#: includes/class-papyron-pdf.php:317
 msgid "No matches found."
 msgstr "Δεν βρέθηκαν αποτελέσματα."
 
-#: includes/class-papyron-pdf.php:312
+#: includes/class-papyron-pdf.php:318
 msgid "matching pages"
 msgstr "σελίδες με αποτελέσματα"
 
-#: includes/class-papyron-pdf.php:313
+#: includes/class-papyron-pdf.php:319
 msgid "Search is unavailable for this PDF."
 msgstr "Η αναζήτηση δεν είναι διαθέσιμη για αυτό το PDF."
 
-#: includes/class-papyron-pdf.php:315
+#: includes/class-papyron-pdf.php:321
 msgid "Page link copied"
 msgstr "Ο σύνδεσμος της σελίδας αντιγράφηκε"
 
-#: includes/class-papyron-pdf.php:316
+#: includes/class-papyron-pdf.php:322
 msgid "Could not copy the link."
 msgstr "Δεν ήταν δυνατή η αντιγραφή του συνδέσμου."
 
-#: includes/class-papyron-pdf.php:325
+#: includes/class-papyron-pdf.php:331
 msgid "Open PDF directly"
 msgstr "Άνοιγμα PDF απευθείας"
 
-#: includes/class-papyron-pdf.php:326
+#: includes/class-papyron-pdf.php:332
 msgid "Edit this book"
 msgstr "Επεξεργασία αυτού του βιβλίου"
 
-#: includes/class-papyron-pdf.php:329 includes/class-papyron-pdf.php:331
+#: includes/class-papyron-pdf.php:335 includes/class-papyron-pdf.php:337
 msgid "Previous page"
 msgstr "Προηγούμενη σελίδα"
 
-#: includes/class-papyron-pdf.php:329 includes/class-papyron-pdf.php:331
+#: includes/class-papyron-pdf.php:335 includes/class-papyron-pdf.php:337
 msgid "Next page"
 msgstr "Επόμενη σελίδα"
 
-#: includes/class-papyron-pdf.php:332
+#: includes/class-papyron-pdf.php:338
 msgid "Show page thumbnails"
 msgstr "Εμφάνιση μικρογραφιών σελίδων"
 
-#: includes/class-papyron-pdf.php:333
+#: includes/class-papyron-pdf.php:339
 msgid "Zoom out"
 msgstr "Σμίκρυνση"
 
-#: includes/class-papyron-pdf.php:333
+#: includes/class-papyron-pdf.php:339
 msgid "Zoom in"
 msgstr "Μεγέθυνση"
 
-#: includes/class-papyron-pdf.php:337
+#: includes/class-papyron-pdf.php:343
 msgid "Print PDF"
 msgstr "Εκτύπωση PDF"
 
-#: includes/class-papyron-pdf.php:338
+#: includes/class-papyron-pdf.php:344
 msgid "Open PDF file"
 msgstr "Άνοιγμα αρχείου PDF"
 
@@ -1856,16 +1876,16 @@ msgid "Off"
 msgstr "Ανενεργό"
 
 #: includes/class-papyron-settings.php:17
-#: includes/class-papyron-settings.php:118
-#: includes/class-papyron-settings.php:141
-#: includes/class-papyron-settings.php:161
+#: includes/class-papyron-settings.php:128
+#: includes/class-papyron-settings.php:151
+#: includes/class-papyron-settings.php:171
 msgid "Custom"
 msgstr "Προσαρμοσμένη"
 
 #: includes/class-papyron-settings.php:18
-#: includes/class-papyron-settings.php:118
-#: includes/class-papyron-settings.php:141
-#: includes/class-papyron-settings.php:161
+#: includes/class-papyron-settings.php:128
+#: includes/class-papyron-settings.php:151
+#: includes/class-papyron-settings.php:171
 msgid "Global"
 msgstr "Γενική"
 
@@ -2000,75 +2020,87 @@ msgstr "Ύψος προβολής (px)"
 msgid "%d px"
 msgstr "%d px"
 
-#: includes/class-papyron-settings.php:98
+#: includes/class-papyron-settings.php:100
+msgid "PDF links"
+msgstr "Σύνδεσμοι PDF"
+
+#: includes/class-papyron-settings.php:104
+msgid "Enable links"
+msgstr "Ενεργοποίηση συνδέσμων"
+
+#: includes/class-papyron-settings.php:105
+msgid "Disable links"
+msgstr "Απενεργοποίηση συνδέσμων"
+
+#: includes/class-papyron-settings.php:108
 msgid "Remember position"
 msgstr "Απομνημόνευση θέσης"
 
-#: includes/class-papyron-settings.php:98
+#: includes/class-papyron-settings.php:108
 msgid "Always use starting page"
 msgstr "Πάντα χρήση της αρχικής σελίδας"
 
-#: includes/class-papyron-settings.php:99
+#: includes/class-papyron-settings.php:109
 msgid "Navigation and controls"
 msgstr "Πλοήγηση και κουμπιά"
 
-#: includes/class-papyron-settings.php:99
+#: includes/class-papyron-settings.php:109
 msgid "Navigation & controls"
 msgstr "Πλοήγηση και κουμπιά"
 
-#: includes/class-papyron-settings.php:99
+#: includes/class-papyron-settings.php:109
 msgid "Choose which actions appear in this book toolbar."
 msgstr "Επιλέξτε ποιες ενέργειες θα εμφανίζονται στη γραμμή εργαλείων αυτού του βιβλίου."
 
-#: includes/class-papyron-settings.php:100
+#: includes/class-papyron-settings.php:110
 msgid "Zoom buttons"
 msgstr "Κουμπιά μεγέθυνσης"
 
-#: includes/class-papyron-settings.php:100
+#: includes/class-papyron-settings.php:110
 msgid "Fullscreen button"
 msgstr "Κουμπί πλήρους οθόνης"
 
-#: includes/class-papyron-settings.php:100
+#: includes/class-papyron-settings.php:110
 msgid "Print button"
 msgstr "Κουμπί εκτύπωσης"
 
-#: includes/class-papyron-settings.php:100
+#: includes/class-papyron-settings.php:110
 msgid "Download PDF link"
 msgstr "Σύνδεσμος λήψης PDF"
 
-#: includes/class-papyron-settings.php:101
+#: includes/class-papyron-settings.php:111
 msgid "Hide"
 msgstr "Απόκρυψη"
 
-#: includes/class-papyron-settings.php:103
+#: includes/class-papyron-settings.php:113
 msgid "Embed this PDF"
 msgstr "Ενσωμάτωση αυτού του PDF"
 
-#: includes/class-papyron-settings.php:103
+#: includes/class-papyron-settings.php:113
 msgid "Use this shortcode in a post or page."
 msgstr "Χρησιμοποιήστε αυτό το shortcode σε άρθρο ή σελίδα."
 
 #. translators: %s: the name of a book setting, such as Starting page.
 #. translators: %s: the name of a toolbar setting, such as Download PDF link.
 #. translators: %s: the name of a book setting, such as Continue from last page.
-#: includes/class-papyron-settings.php:113
-#: includes/class-papyron-settings.php:136
-#: includes/class-papyron-settings.php:158
+#: includes/class-papyron-settings.php:123
+#: includes/class-papyron-settings.php:146
+#: includes/class-papyron-settings.php:168
 #, php-format
 msgid "Use a custom %s for this PDF"
 msgstr "Χρήση προσαρμοσμένης ρύθμισης «%s» για αυτό το PDF"
 
 #. translators: %s: the current global default for this book setting.
 #. translators: %s: the current global default choice for this book setting.
-#: includes/class-papyron-settings.php:115
-#: includes/class-papyron-settings.php:138
-#: includes/class-papyron-settings.php:156
+#: includes/class-papyron-settings.php:125
+#: includes/class-papyron-settings.php:148
+#: includes/class-papyron-settings.php:166
 #, php-format
 msgid "Global default: %s"
 msgstr "Γενική προεπιλογή: %s"
 
 #. translators: %s: a selectable value, such as Show or Hide.
-#: includes/class-papyron-settings.php:145
+#: includes/class-papyron-settings.php:155
 #, php-format
 msgid "%s for this PDF"
 msgstr "%s για αυτό το PDF"

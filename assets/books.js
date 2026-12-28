@@ -42,6 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const config = JSON.parse(root.dataset.papyron);
     config.url = file;
     config.resumeLastPage = false;
+    config.pdfLinks = Boolean(Number(value('pdf_links', 1)));
     config.startPage = Math.max(1, Number(value('start_page', config.startPage)));
     config.fitMode = value('fit_mode', config.fitMode);
     config.shareUrl = panel.dataset.share;
