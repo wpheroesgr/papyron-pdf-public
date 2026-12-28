@@ -82,10 +82,13 @@ final class Papyron_Migration {
 			'target'   => self::map( $key ),
 		);
 		if ( ! is_array( $source ) || empty( $source['pdfUrl'] ) || ! is_string( $source['pdfUrl'] ) ) {
-			return $blocked;
+			return $blocked + array( 'issue' => 'skipped' );
 		}
 		$settings = array_merge( (array) get_option( 'real3dflipbook_global', array() ), $source );
-		if ( ! empty( $settings['protect'] ) || ! in_array( $settings['access'] ?? '', array( '', 'free', 'all', 'public', 'everyone' ), true ) || ( isset( $source['id'] ) && (int) $source['id'] !== $key ) ) {
+		if ( ! empty( $settings['protect'] ) || ! in_array( $settings['access'] ?? '', array( '', 'free', 'all', 'public', 'everyone' ), true ) ) {
+			return $blocked + array( 'issue' => 'restricted' );
+		}
+		if ( isset( $source['id'] ) && (int) $source['id'] !== $key ) {
 			return $blocked;
 		}
 		if ( null === self::$records ) {
@@ -114,7 +117,10 @@ final class Papyron_Migration {
 		if ( $post_id ) {
 			$post   = get_post( $post_id );
 			$stored = absint( get_post_meta( $post_id, 'flipbook_id', true ) );
-			if ( ! $post || 'r3d' !== $post->post_type || 'publish' !== $post->post_status || '' !== $post->post_password || ( $stored && $stored !== $key ) ) {
+			if ( $post && ( 'publish' !== $post->post_status || '' !== $post->post_password ) ) {
+				return $blocked + array( 'issue' => 'restricted' );
+			}
+			if ( ! $post || 'r3d' !== $post->post_type || ( $stored && $stored !== $key ) ) {
 				return $blocked;
 			}
 		}
@@ -262,6 +268,7 @@ final class Papyron_Migration {
 		foreach ( $ids as $key ) {
 			Papyron_Migration_Identity::review( 'real3d', $key, self::decision( $key ) );
 		}
+		Papyron_Migration_Report::render( Papyron_Migration_Report::build( 'real3d', $ids ) );
 		Papyron_Migration_Redirects::recovery();
 		Papyron_Migration_Redirects::preview( Papyron_Migration_Redirects::real3d( $ids ), 'primary' );
         echo '<div class="papyron-migration-steps">';

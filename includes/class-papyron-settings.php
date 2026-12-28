@@ -176,7 +176,8 @@ final class Papyron_Settings {
         $input = isset($_POST['papyron_document']) && is_array($_POST['papyron_document']) ? wp_unslash($_POST['papyron_document']) : array();
         $old = get_post_meta($post_id, '_papyron_document', true);
         if (!is_array($old)) $old = array();
-        $attachment = absint($input['pdf_id'] ?? 0);
+		$previous_pdf = absint( get_post_meta( $post_id, '_papyron_attachment_id', true ) );
+		$attachment   = absint( $input['pdf_id'] ?? 0 );
         if ($attachment && get_post_mime_type($attachment) === 'application/pdf') {
             $old['pdf_url'] = esc_url_raw(wp_get_attachment_url($attachment), array('http', 'https'));
             update_post_meta($post_id, '_papyron_attachment_id', $attachment);
@@ -198,7 +199,7 @@ final class Papyron_Settings {
         }
         unset($old['rtl'], $old['toolbar_theme'], $old['background_color']);
         if (!is_array($old['buttons'] ?? null)) $old['buttons'] = array();
-        $input_buttons = is_array($input['buttons'] ?? null) ? $input['buttons'] : array();
+        $input_buttons    = is_array($input['buttons'] ?? null) ? $input['buttons'] : array();
         $button_overrides = is_array($overrides['buttons'] ?? null) ? $overrides['buttons'] : array();
         foreach (array('thumbnails', 'zoom', 'fullscreen', 'search', 'share', 'print', 'download') as $key) {
             if (empty($button_overrides[$key])) { unset($old['buttons'][$key]); continue; }
@@ -208,7 +209,7 @@ final class Papyron_Settings {
         if (!$old['buttons']) unset($old['buttons']);
         update_post_meta($post_id, '_papyron_document', $old);
 		Papyron_Books::save_redirects( $post_id );
-        $selected_cover = isset($_POST['_thumbnail_id']) ? absint($_POST['_thumbnail_id']) : 0;
-        if ($attachment && !$selected_cover && !has_post_thumbnail($post_id)) Papyron_Covers::ensure_from_pdf($post_id, $attachment);
+		$selected_cover = isset( $_POST['_thumbnail_id'] ) ? (int) $_POST['_thumbnail_id'] : 0;
+		Papyron_Covers::refresh( $post_id, $previous_pdf, $attachment, $selected_cover );
     }
 }

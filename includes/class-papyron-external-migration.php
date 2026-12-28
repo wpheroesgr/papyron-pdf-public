@@ -188,10 +188,19 @@ final class Papyron_External_Migration {
             $book_ids = self::post_ids($config['records']);
             foreach ($book_ids as $old_id) {
                 $resolved = self::resolve($source, array('id' => (string) $old_id), '', $config['record_tag'] ?? $tags[0]);
-                if (!$resolved) { $result['unresolved']++; continue; }
-                $resolved['target'] = self::target($source, $resolved['key']);
-				$path = Papyron_Migration_Redirects::source_path( $old_id, $config['records'] );
-				$resolved['paths'] = $result['books'][ $resolved['key'] ]['paths'] ?? array();
+				if ( ! $resolved ) {
+					++$result['unresolved'];
+					$post                          = get_post( $old_id );
+					$meta                          = 'pdf_poster' === $source ? get_post_meta( $old_id, '_fpdf', true ) : array();
+					$restricted                    = $post && ( 'publish' !== $post->post_status || '' !== $post->post_password || ! empty( $meta['protect'] ) || ! empty( $meta['watermark_enable'] ) );
+					$result['excluded'][ $old_id ] = $restricted ? 'restricted' : 'skipped';
+					continue;
+				}
+				$resolved['target']             = self::target($source, $resolved['key']);
+				$path                           = Papyron_Migration_Redirects::source_path( $old_id, $config['records'] );
+				$resolved['records']            = $result['books'][ $resolved['key'] ]['records'] ?? array();
+				$resolved['records'][ $old_id ] = $path;
+				$resolved['paths']              = $result['books'][ $resolved['key'] ]['paths'] ?? array();
 				if ( $path ) {
 					$resolved['paths'][] = $path;
 				}
@@ -225,9 +234,10 @@ final class Papyron_External_Migration {
 				continue;
 			}
 			Papyron_Migration_Identity::remember( $pair );
-			$paths = $auto ? ( $book['paths'] ?? array() ) : array();
+			$paths   = $auto ? ( $book['paths'] ?? array() ) : array();
+			$records = array_flip( array_filter( $book['records'] ?? array() ) );
 			if ( $book['target'] ) {
-				Papyron_Migration_Redirects::capture( $paths, $book['target'] );
+				Papyron_Migration_Redirects::capture( $paths, $book['target'], $source, $records );
 				continue;
 			}
             $id = wp_insert_post(array('post_type' => 'papyron_pdf', 'post_status' => 'draft', 'post_title' => $book['title']), true);
@@ -242,7 +252,7 @@ final class Papyron_External_Migration {
 			$pair = self::decision( $source, $book );
 			if ( ! $pair['conflict'] ) {
 				Papyron_Migration_Identity::remember( $pair );
-				Papyron_Migration_Redirects::capture( $paths, $id );
+				Papyron_Migration_Redirects::capture( $paths, $id, $source, $records );
 			}
             $created++;
             if ($created >= 20) break;
@@ -352,6 +362,7 @@ final class Papyron_External_Migration {
         echo '<nav class="papyron-settings-nav" aria-label="' . esc_attr__('Migration sources', 'papyron-pdf') . '">';
         foreach ($sources as $key => $source) echo '<a ' . ($key === $selected ? 'aria-current="page" ' : '') . 'href="' . esc_url(add_query_arg('external_source', $key, admin_url('admin.php?page=papyron-migration#papyron-external-migration'))) . '">' . esc_html($source['label']) . '</a>';
         echo '</nav>';
+		Papyron_Migration_Report::render( Papyron_Migration_Report::build( $selected, $scan ) );
         if (isset($notices[$status])) echo '<div class="notice notice-info inline"><p>' . esc_html($notices[$status]) . '</p></div>';
         echo '<div class="papyron-migration-stats">';
         Papyron_Migration_Metric::output(count($scan['books']), __('Unique PDFs', 'papyron-pdf'));

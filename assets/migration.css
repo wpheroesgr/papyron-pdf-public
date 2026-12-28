@@ -56,3 +56,9 @@
 .papyron-route-plan p { margin: 10px 0; }
 .papyron-route-plan details[open] { max-height: 360px; overflow: auto; }
 .papyron-external-action:has(.papyron-route-plan) { width: 100%; }
+
+.papyron-report { min-width: 0; overflow-wrap: anywhere; }
+.papyron-report p span { display: inline-block; margin-inline-end: 1em; }
+.papyron-report caption { padding: 1em 0 .4em; text-align: start; font-weight: 600; }
+.papyron-report .papyron-migration-table-wrap { overflow-x: auto; }
+.papyron-report table { min-width: 620px; }

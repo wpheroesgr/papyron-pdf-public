@@ -105,3 +105,15 @@ thumbnailsButton.addEventListener('click', async () => {
   } catch (error) { report(error.message, 'error'); }
   finally { setBusy(false); }
 });
+
+document.querySelectorAll('.papyron-report [data-report]').forEach(button => {
+  button.addEventListener('click', () => {
+    const report = JSON.parse(button.dataset.report);
+    const file = new Blob([JSON.stringify(report, null, 2)], {type: 'application/json'});
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = 'papyron-' + report.provider + '.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+});

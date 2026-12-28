@@ -112,19 +112,25 @@ final class Papyron_Migration_Redirects {
 	/**
 	 * Add only missing paths. Never replace a manual mapping.
 	 *
-	 * @param array $paths Validated source paths.
-	 * @param int   $target Imported book.
+	 * @param array  $paths Validated source paths.
+	 * @param int    $target Imported book.
+	 * @param string $provider Source plugin.
+	 * @param array  $records Source IDs by path.
 	 * @return int
 	 */
-	public static function capture( $paths, $target ) {
+	public static function capture( $paths, $target, $provider = '', $records = array() ) {
 		if ( ! $paths || ! $target || 'papyron_pdf' !== get_post_type( $target ) ) {
 			return 0;
 		}
 		return (int) Papyron_Books::write_rules(
-			static function () use ( $paths, $target ) {
+			static function () use ( $paths, $target, $provider, $records ) {
 				$auto = get_option( self::OPTION, array() );
 				$new  = array_diff_key( array_fill_keys( $paths, (int) $target ), Papyron_Books::rules() );
-				return $new && update_option( self::OPTION, $auto + $new, false ) ? count( $new ) : 0;
+				if ( ! $new || ! update_option( self::OPTION, $auto + $new, false ) ) {
+					return 0;
+				}
+				Papyron_Migration_Report::remember( $target, $provider, array_intersect_key( $records, $new ) );
+				return count( $new );
 			}
 		);
 	}

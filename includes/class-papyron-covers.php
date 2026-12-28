@@ -92,6 +92,64 @@ final class Papyron_Covers {
         return self::$linked_covers[$document_id] ?? 0;
     }
 
+	/**
+	 * Detach only a generated image tied to the previous PDF. Never delete media.
+	 *
+	 * @param int $book Book being edited.
+	 * @param int $previous Previous PDF attachment.
+	 * @param int $current Current PDF attachment.
+	 * @param int $selected Featured image in the submitted editor.
+	 */
+	public static function refresh( $book, $previous, $current, $selected ) {
+		$featured = (int) get_post_thumbnail_id( $book );
+		$tracked  = (int) get_post_meta( $book, '_papyron_auto_cover_id', true );
+		if ( $featured && $featured !== $tracked && $tracked ) {
+			delete_post_meta( $book, '_papyron_auto_cover_id' );
+			return;
+		}
+		if ( $selected > 0 && $selected !== $featured ) {
+			return;
+		}
+		if ( $featured ) {
+			$source = (int) get_post_meta( $featured, '_papyron_pdf_cover_source', true );
+			$owned  = $tracked === $featured || ( ! $tracked && (int) wp_get_post_parent_id( $featured ) === $book );
+			if ( ! $owned || ! $source || $source !== $previous || $previous === $current ) {
+				return;
+			}
+			delete_post_meta( $book, '_thumbnail_id', $featured );
+			delete_post_meta( $book, '_papyron_auto_cover_id' );
+		}
+		if ( $current ) {
+			self::ensure_from_pdf( $book, $current );
+		}
+	}
+
+	/**
+	 * Remember automatic selections per book, including reused images.
+	 *
+	 * @param int $book Book ID.
+	 * @param int $image Generated image ID.
+	 * @return bool
+	 */
+	private static function assign_generated( $book, $image ) {
+		if ( ! set_post_thumbnail( $book, $image ) ) {
+			return false;
+		}
+		update_post_meta( $book, '_papyron_auto_cover_id', $image );
+		return true;
+	}
+
+	/**
+	 * Ensure a generated attachment is available to this book.
+	 *
+	 * @param int $image Generated image ID.
+	 * @param int $book Book ID.
+	 * @return bool
+	 */
+	private static function image_allowed( $image, $book ) {
+		return wp_attachment_is_image( $image ) && Papyron_PDF::attachment_can_be_embedded( $image, $book );
+	}
+
     public static function ensure_from_pdf($document_id, $pdf_id) {
         $document_id = absint($document_id);
         $pdf_id = absint($pdf_id);
@@ -105,7 +163,9 @@ final class Papyron_Covers {
             'fields' => 'ids',
             // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key,WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Exact, bounded legacy-cover reuse lookup; one result is requested and validated as an image.
             'meta_key' => '_papyron_pdf_cover_source', 'meta_value' => (string) $pdf_id));
-        if ($existing && wp_attachment_is_image($existing[0])) return (bool) set_post_thumbnail($document_id, $existing[0]);
+		if ( $existing && self::image_allowed( $existing[0], $document_id ) ) {
+			return self::assign_generated( $document_id, $existing[0] );
+		}
 
         $pdf_file = get_attached_file($pdf_id);
         if (!$pdf_file || !is_readable($pdf_file)) return false;
@@ -125,6 +185,6 @@ final class Papyron_Covers {
         if (is_wp_error($cover_id)) return false;
         update_post_meta($cover_id, '_papyron_pdf_cover_source', $pdf_id);
         wp_update_attachment_metadata($cover_id, wp_generate_attachment_metadata($cover_id, $preview_file));
-        return (bool) set_post_thumbnail($document_id, $cover_id);
+		return self::assign_generated( $document_id, $cover_id );
     }
 }

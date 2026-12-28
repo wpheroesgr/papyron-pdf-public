@@ -2,22 +2,28 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Papyron PDF 1.0.0\n"
+"Project-Id-Version: Papyron PDF 1.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/papyron-pdf\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-31T18:24:14+00:00\n"
+"POT-Creation-Date: 2026-12-28T19:24:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: papyron-pdf\n"
 
 #. Plugin Name of the plugin
 #: papyron-pdf.php
-#: includes/class-papyron-pdf.php:28
+#: includes/class-papyron-global-settings.php:113
+#: includes/class-papyron-pdf.php:34
 msgid "Papyron PDF"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: papyron-pdf.php
+msgid "https://wpheroes.gr/plugins/papyron-pdf/"
 msgstr ""
 
 #. Description of the plugin
@@ -33,6 +39,139 @@ msgstr ""
 #. Author URI of the plugin
 #: papyron-pdf.php
 msgid "https://wpheroes.gr/"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:14
+msgid "Publish your first PDF book"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:15
+msgid "Create a Papyron PDF book"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:16
+msgid "Choose or upload its source PDF."
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:16
+msgid "Publish the book and preview the reader."
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:17
+msgid "Insert it with the Papyron block or its shortcode."
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:18
+msgid "Create first book"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:18
+msgid "Dismiss this guide"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:23
+msgid "You are not allowed to do that."
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:35
+msgid "Papyron public version"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:36
+msgid "Papyron internal build"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:37
+msgid "WordPress"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:38
+msgid "PHP"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:39
+msgid "PDF.js worker"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:39
+#: includes/class-papyron-admin-experience.php:42
+msgid "Available"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:39
+msgid "Missing"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:40
+msgid "Uploads"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:40
+msgid "Writable"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:40
+msgid "Needs attention"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:41
+msgid "Permalinks"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:41
+msgid "Enabled"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:41
+msgid "Plain"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:42
+msgid "REST API"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:42
+msgid "Unavailable"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:46
+msgid "Help & safe diagnostics"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:46
+msgid "Read-only checks. The report contains no paths, URLs, PDF names, user data, or external requests."
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:49
+msgid "Safe diagnostics report"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:49
+msgid "Copy safe report"
+msgstr ""
+
+#: includes/class-papyron-admin-experience.php:49
+msgid "Open Site Health"
+msgstr ""
+
+#: includes/class-papyron-availability.php:22
+msgid "Waiting for public book"
+msgstr ""
+
+#: includes/class-papyron-availability.php:28
+msgid "Missing or invalid PDF URL."
+msgstr ""
+
+#: includes/class-papyron-availability.php:36
+msgid "The PDF attachment was removed or replaced."
+msgstr ""
+
+#: includes/class-papyron-availability.php:39
+msgid "The PDF attachment or its parent is restricted."
+msgstr ""
+
+#: includes/class-papyron-availability.php:63
+msgid "Local PDF missing, unreadable or invalid. Restore or replace the file to resume redirects."
 msgstr ""
 
 #: includes/class-papyron-blocks.php:11
@@ -54,7 +193,7 @@ msgid "Choose a category"
 msgstr ""
 
 #: includes/class-papyron-blocks.php:15
-#: includes/class-papyron-inserter.php:62
+#: includes/class-papyron-inserter.php:67
 msgid "Search books"
 msgstr ""
 
@@ -64,21 +203,21 @@ msgstr ""
 
 #. translators: %d: the globally configured starting page.
 #: includes/class-papyron-blocks.php:17
-#: includes/class-papyron-global-settings.php:110
-#: includes/class-papyron-settings.php:73
+#: includes/class-papyron-global-settings.php:124
+#: includes/class-papyron-settings.php:94
 #: includes/elementor/class-papyron-elementor-book-widget.php:16
 msgid "Starting page"
 msgstr ""
 
 #: includes/class-papyron-blocks.php:18
-#: includes/class-papyron-global-settings.php:125
-#: includes/class-papyron-inserter.php:73
+#: includes/class-papyron-global-settings.php:140
+#: includes/class-papyron-inserter.php:78
 #: includes/elementor/class-papyron-elementor-library-widget.php:15
 msgid "PDFs per page"
 msgstr ""
 
 #: includes/class-papyron-blocks.php:19
-#: includes/class-papyron-inserter.php:74
+#: includes/class-papyron-inserter.php:79
 #: includes/elementor/class-papyron-elementor-library-widget.php:16
 msgid "Presentation"
 msgstr ""
@@ -86,15 +225,15 @@ msgstr ""
 #: includes/class-papyron-blocks.php:20
 #: includes/class-papyron-categories.php:115
 #: includes/class-papyron-categories.php:126
-#: includes/class-papyron-global-settings.php:127
-#: includes/class-papyron-inserter.php:75
+#: includes/class-papyron-global-settings.php:143
+#: includes/class-papyron-inserter.php:80
 #: includes/elementor/class-papyron-elementor-library-widget.php:17
 msgid "Shelf material"
 msgstr ""
 
 #: includes/class-papyron-blocks.php:21
-#: includes/class-papyron-inserter.php:74
-#: includes/class-papyron-inserter.php:75
+#: includes/class-papyron-inserter.php:79
+#: includes/class-papyron-inserter.php:80
 #: includes/elementor/class-papyron-elementor-library-widget.php:16
 #: includes/elementor/class-papyron-elementor-library-widget.php:17
 msgid "Inherit category or global setting"
@@ -104,8 +243,8 @@ msgstr ""
 #: includes/class-papyron-blocks.php:22
 #: includes/class-papyron-categories.php:86
 #: includes/class-papyron-categories.php:88
-#: includes/class-papyron-global-settings.php:126
-#: includes/class-papyron-inserter.php:74
+#: includes/class-papyron-global-settings.php:142
+#: includes/class-papyron-inserter.php:79
 #: includes/elementor/class-papyron-elementor-library-widget.php:16
 msgid "Grid"
 msgstr ""
@@ -114,32 +253,32 @@ msgstr ""
 #: includes/class-papyron-blocks.php:23
 #: includes/class-papyron-categories.php:86
 #: includes/class-papyron-categories.php:89
-#: includes/class-papyron-global-settings.php:126
-#: includes/class-papyron-inserter.php:74
+#: includes/class-papyron-global-settings.php:142
+#: includes/class-papyron-inserter.php:79
 #: includes/elementor/class-papyron-elementor-library-widget.php:16
 msgid "Shelf"
 msgstr ""
 
 #: includes/class-papyron-blocks.php:24
 #: includes/class-papyron-categories.php:91
-#: includes/class-papyron-global-settings.php:127
-#: includes/class-papyron-inserter.php:75
+#: includes/class-papyron-global-settings.php:143
+#: includes/class-papyron-inserter.php:80
 #: includes/elementor/class-papyron-elementor-library-widget.php:17
 msgid "Wood"
 msgstr ""
 
 #: includes/class-papyron-blocks.php:25
 #: includes/class-papyron-categories.php:91
-#: includes/class-papyron-global-settings.php:127
-#: includes/class-papyron-inserter.php:75
+#: includes/class-papyron-global-settings.php:143
+#: includes/class-papyron-inserter.php:80
 #: includes/elementor/class-papyron-elementor-library-widget.php:17
 msgid "Glass"
 msgstr ""
 
 #: includes/class-papyron-blocks.php:26
 #: includes/class-papyron-categories.php:91
-#: includes/class-papyron-global-settings.php:127
-#: includes/class-papyron-inserter.php:75
+#: includes/class-papyron-global-settings.php:143
+#: includes/class-papyron-inserter.php:80
 #: includes/elementor/class-papyron-elementor-library-widget.php:17
 msgid "Metal"
 msgstr ""
@@ -160,14 +299,76 @@ msgstr ""
 msgid "Use library default"
 msgstr ""
 
+#: includes/class-papyron-books.php:44
+msgid "Cover"
+msgstr ""
+
+#: includes/class-papyron-books.php:46
+#: includes/class-papyron-categories.php:63
+msgid "Shortcode"
+msgstr ""
+
+#: includes/class-papyron-books.php:47
+msgid "Author"
+msgstr ""
+
+#: includes/class-papyron-books.php:75
+msgid "Copied"
+msgstr ""
+
+#: includes/class-papyron-books.php:75
+msgid "Press Ctrl+C or ⌘C"
+msgstr ""
+
+#: includes/class-papyron-books.php:75
+msgid "Copy"
+msgstr ""
+
+#: includes/class-papyron-books.php:90
+msgid "Live preview"
+msgstr ""
+
+#: includes/class-papyron-books.php:91
+msgid "Choose a PDF to preview this book."
+msgstr ""
+
+#: includes/class-papyron-books.php:112
+msgid "301 redirects"
+msgstr ""
+
+#: includes/class-papyron-books.php:113
+msgid "Enter old flipbook page URLs on this site, one per line. Saving replaces these rules. Clear to remove. Permanent redirects can stay cached after removal."
+msgstr ""
+
+#: includes/class-papyron-books.php:115
+#: includes/class-papyron-books.php:116
+msgid "Add a flipbook URL"
+msgstr ""
+
+#: includes/class-papyron-books.php:134
+msgid "Old flipbook URLs"
+msgstr ""
+
+#: includes/class-papyron-books.php:135
+msgid "Destination after publication"
+msgstr ""
+
+#: includes/class-papyron-books.php:263
+msgid "Redirects unchanged. Reload this book and review the current paths before saving redirects again."
+msgstr ""
+
+#: includes/class-papyron-books.php:266
+msgid "Redirects unchanged. Use unique local page paths without query strings, file extensions or reserved routes."
+msgstr ""
+
 #: includes/class-papyron-categories.php:12
 #: includes/class-papyron-categories.php:22
-#: includes/class-papyron-global-settings.php:157
+#: includes/class-papyron-global-settings.php:175
 msgid "PDF Categories"
 msgstr ""
 
 #: includes/class-papyron-categories.php:13
-#: includes/class-papyron-inserter.php:66
+#: includes/class-papyron-inserter.php:71
 msgid "PDF Category"
 msgstr ""
 
@@ -203,10 +404,6 @@ msgstr ""
 msgid "New PDF Category Name"
 msgstr ""
 
-#: includes/class-papyron-categories.php:63
-msgid "Shortcode"
-msgstr ""
-
 #. translators: %s: global Grid or Shelf presentation.
 #. translators: %s: global shelf material.
 #: includes/class-papyron-categories.php:86
@@ -230,94 +427,94 @@ msgstr ""
 msgid "Shown only when this category resolves to the Shelf presentation."
 msgstr ""
 
-#: includes/class-papyron-categories.php:191
+#: includes/class-papyron-categories.php:199
 msgid "Papyron PDF: category not found."
 msgstr ""
 
 #. translators: %s: localized number of PDFs.
-#: includes/class-papyron-categories.php:231
+#: includes/class-papyron-categories.php:245
 #, php-format
 msgid "%s PDF"
 msgid_plural "%s PDFs"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-papyron-categories.php:243
+#: includes/class-papyron-categories.php:257
 msgid "DIGITAL LIBRARY"
 msgstr ""
 
-#: includes/class-papyron-categories.php:246
+#: includes/class-papyron-categories.php:260
 msgid "Explore and browse the PDFs in this collection."
 msgstr ""
 
-#: includes/class-papyron-categories.php:252
+#: includes/class-papyron-categories.php:266
 msgid "PDF subcategories"
 msgstr ""
 
-#: includes/class-papyron-categories.php:256
+#: includes/class-papyron-categories.php:270
 msgid "Collection PDFs"
 msgstr ""
 
-#: includes/class-papyron-categories.php:260
+#: includes/class-papyron-categories.php:274
 msgid "Search PDFs"
 msgstr ""
 
-#: includes/class-papyron-categories.php:260
-#: includes/class-papyron-inserter.php:62
+#: includes/class-papyron-categories.php:274
+#: includes/class-papyron-inserter.php:67
 msgid "Search titles…"
 msgstr ""
 
-#: includes/class-papyron-categories.php:262
+#: includes/class-papyron-categories.php:276
 msgid "Sort by"
 msgstr ""
 
-#: includes/class-papyron-categories.php:263
+#: includes/class-papyron-categories.php:277
 msgid "Title A–Z"
 msgstr ""
 
-#: includes/class-papyron-categories.php:263
+#: includes/class-papyron-categories.php:277
 msgid "Newest first"
 msgstr ""
 
-#: includes/class-papyron-categories.php:263
+#: includes/class-papyron-categories.php:277
 msgid "Oldest first"
 msgstr ""
 
-#: includes/class-papyron-categories.php:266
-#: includes/class-papyron-settings.php:79
+#: includes/class-papyron-categories.php:280
+#: includes/class-papyron-settings.php:101
 msgid "Show"
 msgstr ""
 
-#: includes/class-papyron-categories.php:269
-#: includes/class-papyron-inserter.php:29
+#: includes/class-papyron-categories.php:283
+#: includes/class-papyron-inserter.php:34
 msgid "No PDFs found"
 msgstr ""
 
-#: includes/class-papyron-categories.php:269
+#: includes/class-papyron-categories.php:283
 msgid "Try a different search."
 msgstr ""
 
-#: includes/class-papyron-categories.php:269
+#: includes/class-papyron-categories.php:283
 msgid "No PDFs have been added to this collection yet."
 msgstr ""
 
-#: includes/class-papyron-categories.php:270
+#: includes/class-papyron-categories.php:284
 msgid "View all"
 msgstr ""
 
-#: includes/class-papyron-categories.php:275
+#: includes/class-papyron-categories.php:290
 msgid "Open PDF"
 msgstr ""
 
-#: includes/class-papyron-categories.php:279
+#: includes/class-papyron-categories.php:294
 msgid "Previous"
 msgstr ""
 
-#: includes/class-papyron-categories.php:279
+#: includes/class-papyron-categories.php:294
 msgid "Next"
 msgstr ""
 
-#: includes/class-papyron-categories.php:285
+#: includes/class-papyron-categories.php:300
 msgid "PDF pages"
 msgstr ""
 
@@ -327,1107 +524,1375 @@ msgstr ""
 msgid "Book #%d"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:15
+#: includes/class-papyron-external-migration.php:21
 msgid "Unknown migration source."
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:20
-#: includes/class-papyron-inserter.php:81
-#: includes/class-papyron-inserter.php:116
-#: includes/class-papyron-settings.php:33
+#: includes/class-papyron-external-migration.php:26
+#: includes/class-papyron-inserter.php:86
+#: includes/class-papyron-inserter.php:127
+#: includes/class-papyron-inserter.php:133
+#: includes/class-papyron-migration-identity.php:129
+#: includes/class-papyron-migration-redirects.php:196
+#: includes/class-papyron-settings.php:38
 msgid "Not authorized."
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:44
+#: includes/class-papyron-external-migration.php:81
 msgid "Imported PDF"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:170
-msgid "Import batch completed. Review the remaining books before replacing shortcodes."
+#: includes/class-papyron-external-migration.php:360
+msgid "Import batch completed. Review each draft’s access rules before publishing."
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:170
-msgid "Mapped shortcodes were replaced. Unmapped references were kept."
+#: includes/class-papyron-external-migration.php:360
+msgid "Eligible shortcodes were replaced. Other references were kept."
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:170
+#: includes/class-papyron-external-migration.php:360
 msgid "Shortcodes restored."
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:170
+#: includes/class-papyron-external-migration.php:360
 msgid "Some posts changed after migration and were left unchanged."
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:171
+#: includes/class-papyron-external-migration.php:361
 msgid "Import from other PDF plugins"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:171
+#: includes/class-papyron-external-migration.php:361
 msgid "Review source shortcodes and affected posts, import books, then replace mapped references. Source content remains available for rollback."
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:172
+#: includes/class-papyron-external-migration.php:362
 msgid "Migration sources"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:177
+#: includes/class-papyron-external-migration.php:368
 msgid "Unique PDFs"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:178
-#: includes/class-papyron-migration.php:129
+#: includes/class-papyron-external-migration.php:369
+#: includes/class-papyron-migration.php:264
 msgid "Affected posts"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:179
+#: includes/class-papyron-external-migration.php:370
 msgid "References"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:190
-#: includes/class-papyron-migration.php:150
-msgid "Shortcodes"
-msgstr ""
-
-#: includes/class-papyron-external-migration.php:180
+#: includes/class-papyron-external-migration.php:371
+#: includes/class-papyron-external-migration.php:384
 msgid "Needs manual review"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:181
+#: includes/class-papyron-external-migration.php:372
 msgid "Preview of source books"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:182
+#: includes/class-papyron-external-migration.php:378
 msgid "No compatible PDF references found."
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:184
+#: includes/class-papyron-external-migration.php:380
 msgid "PDF"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:184
-#: includes/class-papyron-migration.php:150
+#: includes/class-papyron-external-migration.php:380
+#: includes/class-papyron-migration-report.php:193
+#: includes/class-papyron-migration.php:291
 msgid "Status"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:185
-#: includes/class-papyron-settings-transfer.php:85
-msgid "Imported"
+#: includes/class-papyron-external-migration.php:382
+msgid "Pending import"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:185
-msgid "Pending"
+#: includes/class-papyron-external-migration.php:384
+msgid "Published"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:188
+#: includes/class-papyron-external-migration.php:387
+msgid "Mapping conflict"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:400
 msgid "References without a usable PDF URL, private source record, or supported access model need manual review and will not be changed."
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:276
-msgid "Viewer appearance, passwords, role restrictions, annotations, watermarks, and analytics are not transferred. Review access rules before replacing source references."
+#: includes/class-papyron-external-migration.php:401
+msgid "Viewer appearance, passwords, role restrictions, annotations, watermarks, and analytics are not transferred. Imports start as drafts. Publish only books intended for public access before replacing their references."
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:190
+#: includes/class-papyron-external-migration.php:403
 msgid "Posts that contain source shortcodes"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:190
-#: includes/class-papyron-migration.php:150
+#: includes/class-papyron-external-migration.php:403
+#: includes/class-papyron-migration.php:291
 msgid "Post"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:194
+#: includes/class-papyron-external-migration.php:403
+#: includes/class-papyron-migration.php:291
+msgid "Shortcodes"
+msgstr ""
+
+#: includes/class-papyron-external-migration.php:407
 msgid "Import next 20 books"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:194
-#: includes/class-papyron-migration.php:139
+#: includes/class-papyron-external-migration.php:407
+#: includes/class-papyron-migration.php:280
 msgid "Replace mapped shortcodes"
 msgstr ""
 
-#: includes/class-papyron-external-migration.php:194
+#: includes/class-papyron-external-migration.php:407
 msgid "Restore original shortcodes"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:89
+#: includes/class-papyron-global-settings.php:97
 msgid "Papyron Settings"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:89
+#: includes/class-papyron-global-settings.php:97
+#: includes/class-papyron-pdf.php:152
+#: includes/stoa/class-registry.php:472
+#: papyron-pdf.php:99
 msgid "Settings"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:101
+#: includes/class-papyron-global-settings.php:113
 msgid "PAPYRON PDF / PREFERENCES"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:101
-msgid "Papyron settings"
-msgstr ""
-
-#: includes/class-papyron-global-settings.php:101
+#: includes/class-papyron-global-settings.php:113
 msgid "Configure the book reader and the PDF category library in separate sections."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:105
+#: includes/class-papyron-global-settings.php:119
 msgid "Settings sections"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:105
-#: includes/class-papyron-global-settings.php:106
+#: includes/class-papyron-global-settings.php:119
+#: includes/class-papyron-global-settings.php:120
 msgid "Book viewer defaults"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:105
-#: includes/class-papyron-global-settings.php:123
+#: includes/class-papyron-global-settings.php:119
+#: includes/class-papyron-global-settings.php:138
 msgid "PDF category pages"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:106
+#: includes/class-papyron-global-settings.php:119
+msgid "Help & diagnostics"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:120
 msgid "Reading direction, toolbar appearance, and background color apply to every PDF. Other viewer defaults can be customized in a book."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:107
-#: includes/class-papyron-settings.php:71
+#: includes/class-papyron-global-settings.php:121
+#: includes/class-papyron-settings.php:92
 msgid "Viewer & layout"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:107
+#: includes/class-papyron-global-settings.php:121
 msgid "Set the size and starting view for your books."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:108
+#: includes/class-papyron-global-settings.php:122
 msgid "Viewer height"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:108
+#: includes/class-papyron-global-settings.php:122
 msgid "The space reserved for the book, between 300 and 1200 pixels."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:109
-#: includes/class-papyron-settings.php:76
+#: includes/class-papyron-global-settings.php:123
+#: includes/class-papyron-settings.php:97
 msgid "Initial page fit"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:109
+#: includes/class-papyron-global-settings.php:123
 msgid "Choose whether the whole page or its width fills the viewer."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:109
-#: includes/class-papyron-settings.php:76
-#: includes/class-papyron-settings.php:99
+#: includes/class-papyron-global-settings.php:123
+#: includes/class-papyron-settings.php:97
+#: includes/class-papyron-settings.php:121
 msgid "Fit entire page"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:109
-#: includes/class-papyron-settings.php:76
-#: includes/class-papyron-settings.php:99
+#: includes/class-papyron-global-settings.php:123
+#: includes/class-papyron-settings.php:97
+#: includes/class-papyron-settings.php:121
 msgid "Fit width"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:110
+#: includes/class-papyron-global-settings.php:124
 msgid "The first PDF page shown when a book opens."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:111
+#: includes/class-papyron-global-settings.php:125
 msgid "Background color"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:111
+#: includes/class-papyron-global-settings.php:125
 msgid "Applies to every PDF; individual books cannot change this color."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:113
+#: includes/class-papyron-global-settings.php:127
 msgid "Reading & appearance"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:113
+#: includes/class-papyron-global-settings.php:127
 msgid "Choose the reading flow and toolbar style."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:114
+#: includes/class-papyron-global-settings.php:128
 msgid "Reading direction"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:114
+#: includes/class-papyron-global-settings.php:128
 msgid "Applies to every PDF; individual books cannot change this direction."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:114
+#: includes/class-papyron-global-settings.php:128
 msgid "Right to left"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:115
+#: includes/class-papyron-global-settings.php:129
 msgid "Toolbar appearance"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:115
+#: includes/class-papyron-global-settings.php:129
 msgid "Applies to every PDF; individual books cannot change this style."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:115
+#: includes/class-papyron-global-settings.php:129
 msgid "Dark toolbar"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:115
+#: includes/class-papyron-global-settings.php:129
 msgid "Light toolbar"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:117
+#: includes/class-papyron-global-settings.php:130
+#: includes/class-papyron-settings.php:98
+msgid "Continue from last page"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:130
+msgid "When enabled, each browser remembers the last successfully displayed page for each book. No reading data leaves the visitor’s device."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:130
+msgid "Remember reading position"
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:132
 msgid "Toolbar controls"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:117
+#: includes/class-papyron-global-settings.php:132
 msgid "Show only the actions readers need. Books can still choose their own controls."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:118
-#: includes/class-papyron-pdf.php:128
-#: includes/class-papyron-settings.php:78
+#: includes/class-papyron-global-settings.php:133
+#: includes/class-papyron-pdf.php:329
+#: includes/class-papyron-settings.php:100
 msgid "Page thumbnails"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:118
+#: includes/class-papyron-global-settings.php:133
 msgid "Zoom"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:118
-#: includes/class-papyron-pdf.php:110
-#: includes/class-papyron-pdf.php:133
+#: includes/class-papyron-global-settings.php:133
+#: includes/class-papyron-pdf.php:307
+#: includes/class-papyron-pdf.php:334
 msgid "Fullscreen"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:118
-#: includes/class-papyron-pdf.php:111
-#: includes/class-papyron-pdf.php:129
-#: includes/class-papyron-pdf.php:134
-#: includes/class-papyron-settings.php:78
+#: includes/class-papyron-global-settings.php:133
+#: includes/class-papyron-pdf.php:308
+#: includes/class-papyron-pdf.php:330
+#: includes/class-papyron-pdf.php:335
+#: includes/class-papyron-settings.php:100
 msgid "Search in PDF"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:118
-#: includes/class-papyron-pdf.php:117
-#: includes/class-papyron-pdf.php:135
-#: includes/class-papyron-settings.php:78
+#: includes/class-papyron-global-settings.php:133
+#: includes/class-papyron-pdf.php:314
+#: includes/class-papyron-pdf.php:336
+#: includes/class-papyron-settings.php:100
 msgid "Copy link to this page"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:118
+#: includes/class-papyron-global-settings.php:133
 msgid "Print"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:118
+#: includes/class-papyron-global-settings.php:133
 msgid "Download PDF"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:123
+#: includes/class-papyron-global-settings.php:138
 msgid "These settings control both category pages and category shortcodes."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:124
+#: includes/class-papyron-global-settings.php:139
 msgid "Library & collections"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:124
+#: includes/class-papyron-global-settings.php:139
 msgid "Control how many books appear at once in category archives and category shortcodes."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:125
+#: includes/class-papyron-global-settings.php:140
 msgid "Applies to every PDF category. A shortcode can override it with per_page=\"12\" (1-100)."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:131
+#: includes/class-papyron-global-settings.php:141
 msgid "Book-opening animation"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:131
+#: includes/class-papyron-global-settings.php:141
 msgid "Open library books with the 3D cover turn and zoom-in transition. Visitors who prefer reduced motion always skip it."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:131
+#: includes/class-papyron-global-settings.php:141
 msgid "Animate opening books"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:126
+#: includes/class-papyron-global-settings.php:142
 msgid "Default presentation"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:126
+#: includes/class-papyron-global-settings.php:142
 msgid "Existing and new categories use this layout unless the category, block, or shortcode chooses another one."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:127
+#: includes/class-papyron-global-settings.php:143
 msgid "Decorative material used when the shelf presentation is active."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:129
+#: includes/class-papyron-global-settings.php:145
 msgid "Category page"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:129
+#: includes/class-papyron-global-settings.php:145
 msgid "Choose the title, search, sorting and colors for both category views."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:130
-#: includes/class-papyron-pdf.php:129
+#: includes/class-papyron-global-settings.php:146
+#: includes/class-papyron-pdf.php:330
 msgid "Search"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:130
+#: includes/class-papyron-global-settings.php:146
 msgid "Allow visitors to search within the current PDF category."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:130
+#: includes/class-papyron-global-settings.php:146
 msgid "Show search field"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:131
+#: includes/class-papyron-global-settings.php:147
 msgid "Sorting"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:131
+#: includes/class-papyron-global-settings.php:147
 msgid "Allow visitors to change the order of books."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:131
+#: includes/class-papyron-global-settings.php:147
 msgid "Show sort menu"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:132
+#: includes/class-papyron-global-settings.php:148
 msgid "Page title design"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:132
+#: includes/class-papyron-global-settings.php:148
 msgid "Select the category heading style or hide the visible heading."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:132
+#: includes/class-papyron-global-settings.php:148
 msgid "Featured banner"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:132
+#: includes/class-papyron-global-settings.php:148
 msgid "Simple heading"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:132
+#: includes/class-papyron-global-settings.php:148
 msgid "Hide visible heading"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:133
+#: includes/class-papyron-global-settings.php:149
 msgid "Title background"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:133
+#: includes/class-papyron-global-settings.php:149
 msgid "Color of the featured banner and the simple page title."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:134
+#: includes/class-papyron-global-settings.php:150
 msgid "Accent color"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:134
+#: includes/class-papyron-global-settings.php:150
 msgid "Used for buttons, links, category highlights and pagination."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:136
+#: includes/class-papyron-global-settings.php:152
 msgid "PDF grid columns"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:136
+#: includes/class-papyron-global-settings.php:152
 msgid "Choose how many PDF covers appear in each row on different screen sizes."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:138
+#: includes/class-papyron-global-settings.php:154
 msgid "Desktop columns"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:138
+#: includes/class-papyron-global-settings.php:154
 msgid "Screens 1024px and wider."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:139
+#: includes/class-papyron-global-settings.php:155
 msgid "Tablet columns"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:139
+#: includes/class-papyron-global-settings.php:155
 msgid "Screens from 701px to 1023px."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:140
+#: includes/class-papyron-global-settings.php:156
 msgid "Mobile columns"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:140
+#: includes/class-papyron-global-settings.php:156
 msgid "Screens up to 700px wide."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:153
+#: includes/class-papyron-global-settings.php:172
+msgid "All settings are saved."
+msgstr ""
+
+#: includes/class-papyron-global-settings.php:172
 msgid "Book settings override viewer defaults. Category settings apply to pages and shortcodes."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:154
+#: includes/class-papyron-global-settings.php:173
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:157
+#: includes/class-papyron-global-settings.php:175
 msgid "ORGANIZE YOUR LIBRARY"
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:157
+#: includes/class-papyron-global-settings.php:175
 msgid "Group books and display a paginated category in a post or page. Set a different page size with the shortcode when needed."
 msgstr ""
 
-#: includes/class-papyron-global-settings.php:157
+#: includes/class-papyron-global-settings.php:175
 msgid "Manage PDF Categories"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:25
+#: includes/class-papyron-inserter.php:30
 msgid "Create and insert"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:26
-#: includes/class-papyron-inserter.php:77
+#: includes/class-papyron-inserter.php:31
+#: includes/class-papyron-inserter.php:82
 msgid "Insert shortcode"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:27
+#: includes/class-papyron-inserter.php:32
 msgid "Searching…"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:28
+#: includes/class-papyron-inserter.php:33
 msgid "Search failed."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:30
+#: includes/class-papyron-inserter.php:35
 msgid "Could not load the PDF list."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:31
+#: includes/class-papyron-inserter.php:36
 msgid "No active editor was found for the shortcode."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:32
+#: includes/class-papyron-inserter.php:37
 msgid "The Media Library is unavailable."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:33
+#: includes/class-papyron-inserter.php:38
 msgid "Choose PDF"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:34
+#: includes/class-papyron-inserter.php:39
 msgid "Use PDF"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:35
-#: includes/class-papyron-inserter.php:122
+#: includes/class-papyron-inserter.php:40
+#: includes/class-papyron-inserter.php:140
 #: includes/class-papyron-settings.php:24
-#: includes/class-papyron-settings.php:38
+#: includes/class-papyron-settings.php:43
 msgid "Select a PDF file."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:36
+#: includes/class-papyron-inserter.php:41
 msgid "Could not create the PDF book."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:37
+#: includes/class-papyron-inserter.php:42
 msgid "Choose a PDF category."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:38
+#: includes/class-papyron-inserter.php:43
 msgid "Enter 1 to 100 PDFs per page."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:39
+#: includes/class-papyron-inserter.php:44
 msgid "The starting page must be a positive number."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:40
+#: includes/class-papyron-inserter.php:45
 msgid "Drop a PDF or choose one from the Media Library."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:41
+#: includes/class-papyron-inserter.php:46
 msgid "Enter a book title."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:42
+#: includes/class-papyron-inserter.php:47
 msgid "Uploading PDF and creating book…"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:43
+#: includes/class-papyron-inserter.php:48
 msgid "Creating book…"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:44
+#: includes/class-papyron-inserter.php:49
 msgid "Choose a Papyron PDF."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:45
+#: includes/class-papyron-inserter.php:50
 msgid "Choose a PDF or category and insert its shortcode into the content."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:46
-#: includes/class-papyron-inserter.php:61
+#: includes/class-papyron-inserter.php:51
+#: includes/class-papyron-inserter.php:66
+#: includes/class-papyron-pdf.php:36
+#: includes/class-papyron-pdf.php:37
 msgid "Add PDF"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:61
+#: includes/class-papyron-inserter.php:66
 msgid "Choose what to show in this post or page."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:61
+#: includes/class-papyron-inserter.php:66
 msgid "Close"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:62
+#: includes/class-papyron-inserter.php:67
 msgid "Your books"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:62
+#: includes/class-papyron-inserter.php:67
 msgid "Choose an existing PDF."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:62
+#: includes/class-papyron-inserter.php:67
 msgid "Available PDFs"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:62
-#: includes/class-papyron-inserter.php:65
+#: includes/class-papyron-inserter.php:67
+#: includes/class-papyron-inserter.php:70
 msgid "Starting page (optional)"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:62
-#: includes/class-papyron-inserter.php:65
+#: includes/class-papyron-inserter.php:67
+#: includes/class-papyron-inserter.php:70
 msgid "Book setting"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:62
+#: includes/class-papyron-inserter.php:67
 msgid "Applies only to this insertion."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:63
+#: includes/class-papyron-inserter.php:68
 msgid "New book"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:63
+#: includes/class-papyron-inserter.php:68
 msgid "Upload a PDF or choose one from the Media Library."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:63
+#: includes/class-papyron-inserter.php:68
 msgid "Drop a PDF here or choose a file"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:63
+#: includes/class-papyron-inserter.php:68
 msgid "Drop your PDF here"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:63
+#: includes/class-papyron-inserter.php:68
 msgid "or click to choose a file"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:63
-#: includes/class-papyron-settings.php:68
+#: includes/class-papyron-inserter.php:68
+#: includes/class-papyron-settings.php:88
 msgid "Choose from Media Library"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:63
+#: includes/class-papyron-inserter.php:68
 msgid "Book title"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:63
+#: includes/class-papyron-inserter.php:68
 msgid "PDF title"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:63
+#: includes/class-papyron-inserter.php:68
 msgid "Category (optional)"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:63
+#: includes/class-papyron-inserter.php:68
 msgid "No category"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:65
+#: includes/class-papyron-inserter.php:70
 msgid "The book is created when you click Create and insert."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:66
+#: includes/class-papyron-inserter.php:71
 msgid "Insert an entire PDF category"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:66
+#: includes/class-papyron-inserter.php:71
 msgid "Choose a category…"
 msgstr ""
 
 #. translators: %d: default number of PDF books displayed per category page.
-#: includes/class-papyron-inserter.php:72
+#: includes/class-papyron-inserter.php:77
 #, php-format
 msgid "Global default: %d"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:73
+#: includes/class-papyron-inserter.php:78
 msgid "Leave empty to use the global setting."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:77
+#: includes/class-papyron-inserter.php:82
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-papyron-inserter.php:97
+#: includes/class-papyron-inserter.php:102
 msgid "Select a PDF file from the Media Library."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:100
+#: includes/class-papyron-inserter.php:105
+#: includes/class-papyron-pdf.php:297
+msgid "Access to this PDF was denied. Check the file permissions."
+msgstr ""
+
+#: includes/class-papyron-inserter.php:108
 msgid "The PDF file has no usable URL."
 msgstr ""
 
-#: includes/class-papyron-inserter.php:130
+#: includes/class-papyron-inserter.php:156
 msgid "The file is not a PDF."
 msgstr ""
 
-#: includes/class-papyron-migration.php:6
+#: includes/class-papyron-migration-identity.php:104
+msgid "Migration paused for this record"
+msgstr ""
+
+#: includes/class-papyron-migration-identity.php:106
+msgid "Check source access, duplicate IDs and missing or inconsistent PDF attachments before trying again."
+msgstr ""
+
+#: includes/class-papyron-migration-identity.php:108
+msgid "Review this draft and its access rules before publishing"
+msgstr ""
+
+#: includes/class-papyron-migration-identity.php:111
+#: includes/class-papyron-settings.php:84
+msgid "Source PDF"
+msgstr ""
+
+#: includes/class-papyron-migration-identity.php:118
+msgid "I verified both PDFs. Use this book for future imports and shortcode replacements."
+msgstr ""
+
+#: includes/class-papyron-migration-identity.php:119
+msgid "Confirm this mapping"
+msgstr ""
+
+#: includes/class-papyron-migration-identity.php:143
+msgid "Mapping changed or unavailable. Refresh the migration preview."
+msgstr ""
+
+#: includes/class-papyron-migration-redirects.php:80
+msgid "URL assigned on publication"
+msgstr ""
+
+#: includes/class-papyron-migration-redirects.php:83
+#: includes/class-papyron-migration-report.php:19
+msgid "Already mapped"
+msgstr ""
+
+#: includes/class-papyron-migration-redirects.php:83
+msgid "Conflict, skipped"
+msgstr ""
+
+#: includes/class-papyron-migration-redirects.php:97
+msgid "Create 301 redirects automatically"
+msgstr ""
+
+#: includes/class-papyron-migration-redirects.php:98
+msgid "Only public standalone flipbook pages are eligible. Import before removing the source plugin. Redirects start when the new book is public and remain after uninstall. Existing rules are preserved."
+msgstr ""
+
+#: includes/class-papyron-migration-redirects.php:99
+msgid "Preview redirects"
+msgstr ""
+
+#: includes/class-papyron-migration-redirects.php:104
+msgid "No eligible local permalinks found. Check the source plugin and permalink settings or add paths manually."
+msgstr ""
+
+#: includes/class-papyron-migration-redirects.php:160
+msgid "Imported 301 redirects"
+msgstr ""
+
+#: includes/class-papyron-migration-redirects.php:166
+msgid "Remove all imported redirects across all plugins. Manual paths, books and shortcodes stay unchanged. Browsers may cache permanent redirects."
+msgstr ""
+
+#: includes/class-papyron-migration-redirects.php:167
+msgid "Confirm removal"
+msgstr ""
+
+#: includes/class-papyron-migration-redirects.php:168
+msgid "Roll back imported redirects"
+msgstr ""
+
+#: includes/class-papyron-migration-redirects.php:200
+msgid "Reload the migration preview and review the imported redirects again."
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:15
+msgid "Ready to import"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:16
+msgid "Skipped"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:17
+msgid "Restricted"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:18
+msgid "Conflict"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:20
+msgid "Waiting"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:21
+#: includes/stoa/class-registry.php:454
+msgid "Active"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:58
+msgid "New source record."
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:61
+msgid "Check access before publishing. This source is excluded from migration."
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:64
+msgid "Review the source identity, PDF or existing path owner."
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:67
+msgid "No supported public PDF reference."
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:73
+msgid "The saved redirect has a public destination."
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:76
+msgid "Book imported. Path not yet saved."
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:76
+msgid "Book imported without a standalone path."
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:78
+msgid "No standalone path. Only the book can be imported."
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:140
+msgid "Source unavailable. Saved path retained."
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:142
+msgid "Source changed. Review this saved path before removing the old plugin."
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:172
+msgid "Migration report"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:178
+msgid "Unresolved embeds"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:178
+msgid "Rollback removes imported paths across all sources"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:179
+msgid "Download report (JSON)"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:182
+msgid "Current records"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:183
+msgid "Saved imported paths"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:193
+msgid "Source"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:193
+msgid "Old path"
+msgstr ""
+
+#: includes/class-papyron-migration-report.php:193
+msgid "Destination"
+msgstr ""
+
+#: includes/class-papyron-migration.php:21
+#: includes/class-papyron-pdf.php:147
+#: includes/stoa/class-registry.php:466
 msgid "Migration"
 msgstr ""
 
-#: includes/class-papyron-migration.php:97
+#: includes/class-papyron-migration.php:228
 msgid "Request failed."
 msgstr ""
 
-#: includes/class-papyron-migration.php:98
+#. translators: %d: newly saved redirect count.
+#: includes/class-papyron-migration.php:230
+#, php-format
+msgid "New 301 redirects saved: %d. Refresh to review."
+msgstr ""
+
+#: includes/class-papyron-migration.php:231
 msgid "Starting book import…"
 msgstr ""
 
 #. translators: %s: comma-separated source book IDs that could not be imported.
-#: includes/class-papyron-migration.php:100
+#: includes/class-papyron-migration.php:233
 #, php-format
 msgid "Could not import IDs: %s"
 msgstr ""
 
 #. translators: 1: processed books, 2: total books, 3: created books, 4: skipped books.
-#: includes/class-papyron-migration.php:102
+#: includes/class-papyron-migration.php:235
 #, php-format
 msgid "Processed %1$d / %2$d; created %3$d; skipped %4$d."
 msgstr ""
 
-#. translators: 1: created books, 2: skipped books.
-#: includes/class-papyron-migration.php:104
+#. translators: %d: number of conflicting mappings.
+#: includes/class-papyron-migration.php:237
 #, php-format
-msgid "Import finished. Created %1$d books; skipped %2$d. Refresh this page to review the shortcode mapping."
+msgid "Mappings requiring review: %d. Refresh the preview to check them."
 msgstr ""
 
-#: includes/class-papyron-migration.php:105
-msgid "Replace mapped Real3D shortcodes in site content? Originals will be stored for rollback."
+#. translators: 1: created books, 2: skipped books.
+#: includes/class-papyron-migration.php:239
+#, php-format
+msgid "Import finished. Created %1$d drafts; skipped %2$d. Review access rules before publishing the drafts."
 msgstr ""
 
-#: includes/class-papyron-migration.php:106
+#: includes/class-papyron-migration.php:240
+msgid "Replace eligible Real3D shortcodes with published Papyron books? Originals will be stored for rollback."
+msgstr ""
+
+#: includes/class-papyron-migration.php:241
 msgid "Replacing mapped shortcodes…"
 msgstr ""
 
 #. translators: %d: number of posts updated.
-#: includes/class-papyron-migration.php:108
+#: includes/class-papyron-migration.php:243
 #, php-format
 msgid "Updated %d posts. Refresh this page to verify."
 msgstr ""
 
-#: includes/class-papyron-migration.php:109
+#: includes/class-papyron-migration.php:244
 msgid "Restore content changed by Papyron migration? Later edits will be preserved."
 msgstr ""
 
-#: includes/class-papyron-migration.php:110
+#: includes/class-papyron-migration.php:245
 msgid "Restoring eligible posts…"
 msgstr ""
 
 #. translators: 1: restored posts, 2: posts with later edits.
-#: includes/class-papyron-migration.php:112
+#: includes/class-papyron-migration.php:247
 #, php-format
 msgid "Restored %1$d posts; %2$d had later edits and were left unchanged. Refresh this page to verify."
 msgstr ""
 
-#: includes/class-papyron-migration.php:113
+#: includes/class-papyron-migration.php:248
 msgid "Checking missing covers…"
 msgstr ""
 
 #. translators: 1: checked books, 2: total books, 3: generated covers, 4: skipped covers, 5: failed covers.
-#: includes/class-papyron-migration.php:115
+#: includes/class-papyron-migration.php:250
 #, php-format
 msgid "Checked %1$d / %2$d; generated %3$d; skipped %4$d; failed %5$d."
 msgstr ""
 
 #. translators: %s: comma-separated Papyron book IDs whose covers could not be generated.
-#: includes/class-papyron-migration.php:117
+#: includes/class-papyron-migration.php:252
 #, php-format
 msgid "Could not generate covers for Papyron IDs: %s."
 msgstr ""
 
-#: includes/class-papyron-migration.php:118
+#: includes/class-papyron-migration.php:253
 msgid "Refresh this page to view the new count."
 msgstr ""
 
 #. translators: 1: generated covers, 2: skipped covers, 3: optional follow-up message.
-#: includes/class-papyron-migration.php:120
+#: includes/class-papyron-migration.php:255
 #, php-format
 msgid "Cover check finished. Generated %1$d; skipped %2$d. %3$s"
 msgstr ""
 
-#: includes/class-papyron-migration.php:123
+#: includes/class-papyron-migration.php:258
 msgid "PAPYRON PDF / MIGRATION"
 msgstr ""
 
-#: includes/class-papyron-migration.php:123
+#: includes/class-papyron-migration.php:258
 msgid "Bring your books over"
 msgstr ""
 
-#: includes/class-papyron-migration.php:123
+#: includes/class-papyron-migration.php:258
 msgid "Move Real3D books into Papyron, update their shortcodes, and prepare missing covers. The original Real3D records are preserved."
 msgstr ""
 
-#: includes/class-papyron-migration.php:125
+#: includes/class-papyron-migration.php:260
 msgid "Source books"
 msgstr ""
 
-#: includes/class-papyron-migration.php:125
+#: includes/class-papyron-migration.php:260
 msgid "Real3D records found"
 msgstr ""
 
-#: includes/class-papyron-migration.php:126
+#: includes/class-papyron-migration.php:261
 msgid "Imported books"
 msgstr ""
 
-#: includes/class-papyron-migration.php:126
+#: includes/class-papyron-migration.php:261
 msgid "Already in Papyron"
 msgstr ""
 
 #. translators: %d: number of legacy shortcodes found in posts and pages.
-#: includes/class-papyron-migration.php:128
+#: includes/class-papyron-migration.php:263
 #, php-format
 msgid "%d legacy shortcodes"
 msgstr ""
 
-#: includes/class-papyron-migration.php:130
-msgid "Unmapped shortcodes"
+#: includes/class-papyron-migration.php:265
+msgid "Shortcodes needing review"
 msgstr ""
 
-#: includes/class-papyron-migration.php:130
-msgid "Import books before replacing"
+#: includes/class-papyron-migration.php:265
+msgid "Review drafts and protected posts"
 msgstr ""
 
-#: includes/class-papyron-migration.php:130
+#: includes/class-papyron-migration.php:265
 msgid "Ready for review"
 msgstr ""
 
-#: includes/class-papyron-migration.php:132
+#: includes/class-papyron-migration.php:267
 msgid "Run this on staging first and back up your site before changing post content. Review the affected posts below after importing."
 msgstr ""
 
 #. translators: 1: imported books, 2: total source books.
-#: includes/class-papyron-migration.php:135
+#: includes/class-papyron-migration.php:276
 #, php-format
 msgid "%1$d of %2$d imported"
 msgstr ""
 
-#: includes/class-papyron-migration.php:136
+#: includes/class-papyron-migration.php:277
 msgid "Import PDF books"
 msgstr ""
 
-#: includes/class-papyron-migration.php:136
+#: includes/class-papyron-migration.php:277
 msgid "Start with the source records."
 msgstr ""
 
-#: includes/class-papyron-migration.php:136
-msgid "Create Papyron books from valid Real3D records. Running this again skips books already imported and can fill missing covers."
+#: includes/class-papyron-migration.php:277
+msgid "Import valid Real3D records as drafts. Review each book’s access rules before publishing it."
 msgstr ""
 
-#: includes/class-papyron-migration.php:136
+#: includes/class-papyron-migration.php:277
 msgid "Import Real3D books"
 msgstr ""
 
 #. translators: 1: legacy shortcodes found, 2: shortcodes without a matching imported book.
-#: includes/class-papyron-migration.php:138
+#: includes/class-papyron-migration.php:279
 #, php-format
-msgid "%1$d found · %2$d unmapped"
+msgid "%1$d found · %2$d need review"
 msgstr ""
 
-#: includes/class-papyron-migration.php:139
+#: includes/class-papyron-migration.php:280
 msgid "Replace shortcodes"
 msgstr ""
 
-#: includes/class-papyron-migration.php:139
+#: includes/class-papyron-migration.php:280
 msgid "Connect existing posts to Papyron."
 msgstr ""
 
-#: includes/class-papyron-migration.php:139
-msgid "Replace mapped [real3dflipbook] references in posts and pages. Original content is saved for rollback."
+#: includes/class-papyron-migration.php:280
+msgid "Replace references in public posts when their Papyron book is published and unlocked. Original content is saved for rollback."
 msgstr ""
 
 #. translators: %d: number of PDF books without a cover image.
-#: includes/class-papyron-migration.php:141
+#: includes/class-papyron-migration.php:282
 #, php-format
 msgid "%d books need covers"
 msgstr ""
 
-#: includes/class-papyron-migration.php:142
+#: includes/class-papyron-migration.php:283
 msgid "Generate missing covers"
 msgstr ""
 
-#: includes/class-papyron-migration.php:142
+#: includes/class-papyron-migration.php:283
 msgid "Finish the visual library."
 msgstr ""
 
-#: includes/class-papyron-migration.php:142
+#: includes/class-papyron-migration.php:283
 msgid "Create first-page thumbnails for PDFs without a featured image. Existing covers are never replaced."
 msgstr ""
 
-#: includes/class-papyron-migration.php:144
+#: includes/class-papyron-migration.php:285
 msgid "Migration activity"
 msgstr ""
 
-#: includes/class-papyron-migration.php:145
+#: includes/class-papyron-migration.php:286
 msgid "RECOVERY"
 msgstr ""
 
-#: includes/class-papyron-migration.php:145
+#: includes/class-papyron-migration.php:286
 msgid "Need to undo shortcode changes?"
 msgstr ""
 
-#: includes/class-papyron-migration.php:145
+#: includes/class-papyron-migration.php:286
 msgid "Restore posts that have not been edited since replacement. Later edits stay in place and are reported as conflicts."
 msgstr ""
 
-#: includes/class-papyron-migration.php:145
+#: includes/class-papyron-migration.php:286
 msgid "Rollback shortcode replacements"
 msgstr ""
 
-#: includes/class-papyron-migration.php:146
+#: includes/class-papyron-migration.php:287
 msgid "Posts using the old shortcode"
 msgstr ""
 
-#: includes/class-papyron-migration.php:146
+#: includes/class-papyron-migration.php:287
 msgid "Review these posts before replacing references."
 msgstr ""
 
-#: includes/class-papyron-migration.php:146
+#: includes/class-papyron-migration.php:287
 msgid "Refresh results"
 msgstr ""
 
-#: includes/class-papyron-migration.php:148
+#: includes/class-papyron-migration.php:289
 msgid "No posts or pages currently contain the Real3D shortcode."
 msgstr ""
 
-#: includes/class-papyron-migration.php:150
+#: includes/class-papyron-migration.php:291
 msgid "Type"
 msgstr ""
 
-#: includes/class-papyron-migration.php:166
+#: includes/class-papyron-migration.php:307
 msgid "Not authorized"
 msgstr ""
 
-#: includes/class-papyron-migration.php:228
-msgid "Unmapped shortcodes remain. Import first."
-msgstr ""
-
-#: includes/class-papyron-pdf.php:28
+#: includes/class-papyron-pdf.php:33
 msgid "Papyron PDFs"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:77
+#: includes/class-papyron-pdf.php:35
+msgid "Edit PDF"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:121
+#: includes/elementor/class-papyron-elementor-library-widget.php:13
+#: includes/stoa/class-registry.php:463
+msgid "Library"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:122
+#: includes/stoa/class-registry.php:464
+msgid "Add New"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:123
+#: includes/stoa/class-registry.php:465
+msgid "Categories"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:126
+#: includes/stoa/class-registry.php:473
+msgid "Papyron navigation"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:142
+msgid "Tools"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:253
 msgid "Papyron PDF: document not found."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:81
+#: includes/class-papyron-pdf.php:260
 msgid "Papyron PDF: PDF URL missing."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:98
-#: includes/class-papyron-pdf.php:128
+#: includes/class-papyron-pdf.php:294
+#: includes/class-papyron-pdf.php:329
 msgid "Loading PDF…"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:99
+#: includes/class-papyron-pdf.php:295
 msgid "Loading page…"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:100
+#: includes/class-papyron-pdf.php:296
 msgid "The PDF file was not found. Check its URL or replace the file in the book settings."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:101
-msgid "Access to this PDF was denied. Check the file permissions."
-msgstr ""
-
-#: includes/class-papyron-pdf.php:102
+#: includes/class-papyron-pdf.php:298
 msgid "This file is not a valid PDF or is damaged."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:103
+#: includes/class-papyron-pdf.php:299
 msgid "This PDF requires a password and cannot be opened here."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:104
+#: includes/class-papyron-pdf.php:300
 msgid "The PDF could not be reached. Check your connection and try again."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:105
+#: includes/class-papyron-pdf.php:301
 msgid "Could not load this PDF. Try again or open the PDF file directly."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:106
+#: includes/class-papyron-pdf.php:302
+msgid "The PDF server or browser blocked access. Open the file directly, then check CORS and file permissions if it still fails."
+msgstr ""
+
+#: includes/class-papyron-pdf.php:303
 msgid "Could not display this PDF page. Please try again."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:107
-#: includes/class-papyron-pdf.php:128
+#: includes/class-papyron-pdf.php:304
+#: includes/class-papyron-pdf.php:329
 msgid "Retry"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:108
+#: includes/class-papyron-pdf.php:305
 msgid "Page"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:109
+#: includes/class-papyron-pdf.php:306
 msgid "Exit fullscreen"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:112
-#: includes/class-papyron-pdf.php:129
+#: includes/class-papyron-pdf.php:309
+#: includes/class-papyron-pdf.php:330
 msgid "Search text…"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:113
+#: includes/class-papyron-pdf.php:310
 msgid "Searching PDF pages…"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:114
+#: includes/class-papyron-pdf.php:311
 msgid "No matches found."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:115
+#: includes/class-papyron-pdf.php:312
 msgid "matching pages"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:116
+#: includes/class-papyron-pdf.php:313
 msgid "Search is unavailable for this PDF."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:118
+#: includes/class-papyron-pdf.php:315
 msgid "Page link copied"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:119
+#: includes/class-papyron-pdf.php:316
 msgid "Could not copy the link."
 msgstr ""
 
-#: includes/class-papyron-pdf.php:128
-#: includes/class-papyron-pdf.php:130
+#: includes/class-papyron-pdf.php:325
+msgid "Open PDF directly"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:326
+msgid "Edit this book"
+msgstr ""
+
+#: includes/class-papyron-pdf.php:329
+#: includes/class-papyron-pdf.php:331
 msgid "Previous page"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:128
-#: includes/class-papyron-pdf.php:130
+#: includes/class-papyron-pdf.php:329
+#: includes/class-papyron-pdf.php:331
 msgid "Next page"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:131
+#: includes/class-papyron-pdf.php:332
 msgid "Show page thumbnails"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:132
+#: includes/class-papyron-pdf.php:333
 msgid "Zoom out"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:132
+#: includes/class-papyron-pdf.php:333
 msgid "Zoom in"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:136
+#: includes/class-papyron-pdf.php:337
 msgid "Print PDF"
 msgstr ""
 
-#: includes/class-papyron-pdf.php:137
+#: includes/class-papyron-pdf.php:338
 msgid "Open PDF file"
 msgstr ""
 
 #: includes/class-papyron-settings-transfer.php:8
+#: includes/class-papyron-settings-transfer.php:32
 msgid "You are not allowed to manage these settings."
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:66
+#: includes/class-papyron-settings-transfer.php:75
 msgid "The settings file is invalid or incomplete."
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:66
+#: includes/class-papyron-settings-transfer.php:75
 msgid "The import preview expired. Upload the file again."
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:66
+#: includes/class-papyron-settings-transfer.php:75
 msgid "Papyron settings imported."
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:67
+#: includes/class-papyron-settings-transfer.php:76
 msgid "Move settings between sites"
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:67
+#: includes/class-papyron-settings-transfer.php:76
 msgid "Export a JSON file and preview its values before importing on another site. Books and uploaded files are not included."
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:69
+#: includes/class-papyron-settings-transfer.php:78
 msgid "Export"
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:71
+#: includes/class-papyron-settings-transfer.php:80
 msgid "Download settings JSON"
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:72
+#: includes/class-papyron-settings-transfer.php:81
 msgid "Import"
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:74
+#: includes/class-papyron-settings-transfer.php:83
 msgid "Choose a Papyron settings JSON file"
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:75
+#: includes/class-papyron-settings-transfer.php:84
 msgid "Preview import"
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:81
+#: includes/class-papyron-settings-transfer.php:90
 msgid "Import preview"
 msgstr ""
 
 #. translators: %d: number of settings that will change.
-#: includes/class-papyron-settings-transfer.php:83
+#: includes/class-papyron-settings-transfer.php:92
 #, php-format
 msgid "%d settings will change."
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:85
+#: includes/class-papyron-settings-transfer.php:94
 msgid "Setting"
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:85
+#: includes/class-papyron-settings-transfer.php:94
 msgid "Current"
 msgstr ""
 
 #: includes/class-papyron-settings-transfer.php:94
+msgid "Imported"
+msgstr ""
+
+#: includes/class-papyron-settings-transfer.php:103
 msgid "Apply imported settings"
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:101
-#: includes/class-papyron-settings-transfer.php:102
+#: includes/class-papyron-settings-transfer.php:110
+#: includes/class-papyron-settings-transfer.php:111
 msgid "On"
 msgstr ""
 
-#: includes/class-papyron-settings-transfer.php:101
-#: includes/class-papyron-settings-transfer.php:102
+#: includes/class-papyron-settings-transfer.php:110
+#: includes/class-papyron-settings-transfer.php:111
 msgid "Off"
 msgstr ""
 
 #: includes/class-papyron-settings.php:17
-#: includes/class-papyron-settings.php:96
-#: includes/class-papyron-settings.php:119
+#: includes/class-papyron-settings.php:118
+#: includes/class-papyron-settings.php:141
+#: includes/class-papyron-settings.php:161
 msgid "Custom"
 msgstr ""
 
 #: includes/class-papyron-settings.php:18
-#: includes/class-papyron-settings.php:96
-#: includes/class-papyron-settings.php:119
+#: includes/class-papyron-settings.php:118
+#: includes/class-papyron-settings.php:141
+#: includes/class-papyron-settings.php:161
 msgid "Global"
 msgstr ""
 
@@ -1465,149 +1930,172 @@ msgstr ""
 msgid "Upload failed."
 msgstr ""
 
-#: includes/class-papyron-settings.php:35
+#: includes/class-papyron-settings.php:29
+msgid "Unsaved changes"
+msgstr ""
+
+#: includes/class-papyron-settings.php:30
+msgid "All changes are saved."
+msgstr ""
+
+#: includes/class-papyron-settings.php:31
+msgid "You have unsaved Papyron changes. Leave this page?"
+msgstr ""
+
+#: includes/class-papyron-settings.php:32
+msgid "Safe diagnostics copied."
+msgstr ""
+
+#: includes/class-papyron-settings.php:33
+msgid "Could not copy the report. Select and copy it manually."
+msgstr ""
+
+#: includes/class-papyron-settings.php:40
 msgid "Invalid document."
 msgstr ""
 
-#: includes/class-papyron-settings.php:36
+#: includes/class-papyron-settings.php:41
 msgid "No file was selected."
 msgstr ""
 
-#: includes/class-papyron-settings.php:46
+#: includes/class-papyron-settings.php:59
 msgid "The uploaded file is not a PDF."
 msgstr ""
 
-#: includes/class-papyron-settings.php:52
-msgid "Papyron PDF settings"
-msgstr ""
-
-#: includes/class-papyron-settings.php:64
-msgid "Source PDF"
-msgstr ""
-
-#: includes/class-papyron-settings.php:64
+#: includes/class-papyron-settings.php:84
 msgid "Choose the file readers will see in this book."
 msgstr ""
 
-#: includes/class-papyron-settings.php:67
+#: includes/class-papyron-settings.php:87
 msgid "PDF:"
 msgstr ""
 
-#: includes/class-papyron-settings.php:67
+#: includes/class-papyron-settings.php:87
 msgid "Replace PDF"
 msgstr ""
 
-#: includes/class-papyron-settings.php:67
+#: includes/class-papyron-settings.php:87
 msgid "Remove PDF"
 msgstr ""
 
-#: includes/class-papyron-settings.php:68
+#: includes/class-papyron-settings.php:88
 msgid "Drag and drop a PDF here, or"
 msgstr ""
 
-#: includes/class-papyron-settings.php:68
+#: includes/class-papyron-settings.php:88
 msgid "choose a file"
 msgstr ""
 
-#: includes/class-papyron-settings.php:69
+#: includes/class-papyron-settings.php:89
 msgid "Removing the PDF disconnects it from this book. The Media Library file remains available."
 msgstr ""
 
-#: includes/class-papyron-settings.php:70
+#: includes/class-papyron-settings.php:91
 msgid "BOOK PREFERENCES"
 msgstr ""
 
-#: includes/class-papyron-settings.php:70
+#: includes/class-papyron-settings.php:91
 msgid "Make this PDF your own"
 msgstr ""
 
-#: includes/class-papyron-settings.php:70
+#: includes/class-papyron-settings.php:91
 msgid "Turn on a switch to replace the global value for this PDF. Turn it off to inherit the global setting again."
 msgstr ""
 
-#: includes/class-papyron-settings.php:70
+#: includes/class-papyron-settings.php:91
 msgid "View global settings"
 msgstr ""
 
-#: includes/class-papyron-settings.php:71
+#: includes/class-papyron-settings.php:92
 msgid "Control how this PDF first appears."
 msgstr ""
 
 #. translators: %d: the globally configured starting page.
-#: includes/class-papyron-settings.php:73
+#: includes/class-papyron-settings.php:94
 #, php-format
 msgid "Page %d"
 msgstr ""
 
 #. translators: %d: the globally configured viewer height in pixels.
-#: includes/class-papyron-settings.php:75
+#: includes/class-papyron-settings.php:96
 msgid "Viewer height (px)"
 msgstr ""
 
 #. translators: %d: the globally configured viewer height in pixels.
-#: includes/class-papyron-settings.php:75
+#: includes/class-papyron-settings.php:96
 #, php-format
 msgid "%d px"
 msgstr ""
 
-#: includes/class-papyron-settings.php:77
+#: includes/class-papyron-settings.php:98
+msgid "Remember position"
+msgstr ""
+
+#: includes/class-papyron-settings.php:98
+msgid "Always use starting page"
+msgstr ""
+
+#: includes/class-papyron-settings.php:99
 msgid "Navigation and controls"
 msgstr ""
 
-#: includes/class-papyron-settings.php:77
+#: includes/class-papyron-settings.php:99
 msgid "Navigation & controls"
 msgstr ""
 
-#: includes/class-papyron-settings.php:77
+#: includes/class-papyron-settings.php:99
 msgid "Choose which actions appear in this book toolbar."
 msgstr ""
 
-#: includes/class-papyron-settings.php:78
+#: includes/class-papyron-settings.php:100
 msgid "Zoom buttons"
 msgstr ""
 
-#: includes/class-papyron-settings.php:78
+#: includes/class-papyron-settings.php:100
 msgid "Fullscreen button"
 msgstr ""
 
-#: includes/class-papyron-settings.php:78
+#: includes/class-papyron-settings.php:100
 msgid "Print button"
 msgstr ""
 
-#: includes/class-papyron-settings.php:78
+#: includes/class-papyron-settings.php:100
 msgid "Download PDF link"
 msgstr ""
 
-#: includes/class-papyron-settings.php:79
+#: includes/class-papyron-settings.php:101
 msgid "Hide"
 msgstr ""
 
-#: includes/class-papyron-settings.php:81
+#: includes/class-papyron-settings.php:103
 msgid "Embed this PDF"
 msgstr ""
 
-#: includes/class-papyron-settings.php:81
+#: includes/class-papyron-settings.php:103
 msgid "Use this shortcode in a post or page."
 msgstr ""
 
 #. translators: %s: the name of a book setting, such as Starting page.
 #. translators: %s: the name of a toolbar setting, such as Download PDF link.
-#: includes/class-papyron-settings.php:91
-#: includes/class-papyron-settings.php:114
+#. translators: %s: the name of a book setting, such as Continue from last page.
+#: includes/class-papyron-settings.php:113
+#: includes/class-papyron-settings.php:136
+#: includes/class-papyron-settings.php:158
 #, php-format
 msgid "Use a custom %s for this PDF"
 msgstr ""
 
 #. translators: %s: the current global default for this book setting.
 #. translators: %s: the current global default choice for this book setting.
-#: includes/class-papyron-settings.php:93
-#: includes/class-papyron-settings.php:116
+#: includes/class-papyron-settings.php:115
+#: includes/class-papyron-settings.php:138
+#: includes/class-papyron-settings.php:156
 #, php-format
 msgid "Global default: %s"
 msgstr ""
 
 #. translators: %s: a selectable value, such as Show or Hide.
-#: includes/class-papyron-settings.php:123
+#: includes/class-papyron-settings.php:145
 #, php-format
 msgid "%s for this PDF"
 msgstr ""
@@ -1632,10 +2120,6 @@ msgstr ""
 msgid "Papyron PDF Library"
 msgstr ""
 
-#: includes/elementor/class-papyron-elementor-library-widget.php:13
-msgid "Library"
-msgstr ""
-
 #: includes/elementor/class-papyron-elementor-library-widget.php:14
 msgid "PDF category"
 msgstr ""
@@ -1644,5 +2128,172 @@ msgstr ""
 msgid "Use 0 to inherit the library default."
 msgstr ""
 
-msgid "Tools"
+#. translators: %d: number of active Stoa tools.
+#: includes/stoa/class-registry.php:367
+#, php-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of inactive Stoa tools.
+#: includes/stoa/class-registry.php:369
+#, php-format
+msgid "%d inactive"
+msgid_plural "%d inactive"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/stoa/class-registry.php:444
+msgid "Overview"
+msgstr ""
+
+#: includes/stoa/class-registry.php:445
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: includes/stoa/class-registry.php:446
+msgid "WP Heroes suite"
+msgstr ""
+
+#: includes/stoa/class-registry.php:447
+msgid "A shared workspace inspired by the roofed colonnades of the Greek agora."
+msgstr ""
+
+#: includes/stoa/class-registry.php:448
+msgid "One coherent home"
+msgstr ""
+
+#: includes/stoa/class-registry.php:449
+msgid "Each tool remains independent. Stoa simply brings their settings and everyday actions into one calm, consistent place."
+msgstr ""
+
+#: includes/stoa/class-registry.php:450
+msgid "Active modules"
+msgstr ""
+
+#: includes/stoa/class-registry.php:451
+msgid "Installed modules"
+msgstr ""
+
+#: includes/stoa/class-registry.php:452
+msgid "Your Stoa tools"
+msgstr ""
+
+#: includes/stoa/class-registry.php:453
+msgid "All installed Stoa tools appear here. Inactive tools remain off until you choose to activate them."
+msgstr ""
+
+#: includes/stoa/class-registry.php:455
+msgid "Inactive"
+msgstr ""
+
+#: includes/stoa/class-registry.php:456
+msgid "Activate"
+msgstr ""
+
+#: includes/stoa/class-registry.php:457
+msgid "This installed Stoa tool is currently inactive. Activating it enables its workspace and settings."
+msgstr ""
+
+#: includes/stoa/class-registry.php:458
+msgid "This Stoa tool is not installed."
+msgstr ""
+
+#: includes/stoa/class-registry.php:459
+msgid "WooCommerce must be active before this tool can be activated."
+msgstr ""
+
+#. translators: 1: localized active count label, 2: localized inactive count label.
+#: includes/stoa/class-registry.php:461
+#, php-format
+msgid "%1$s · %2$s"
+msgstr ""
+
+#: includes/stoa/class-registry.php:462
+msgid "Stoa colonnade"
+msgstr ""
+
+#: includes/stoa/class-registry.php:467
+msgid "Dashboard"
+msgstr ""
+
+#: includes/stoa/class-registry.php:468
+msgid "Suggestions"
+msgstr ""
+
+#: includes/stoa/class-registry.php:469
+msgid "Scan History"
+msgstr ""
+
+#: includes/stoa/class-registry.php:470
+msgid "Logs"
+msgstr ""
+
+#: includes/stoa/class-registry.php:471
+msgid "Debug"
+msgstr ""
+
+#: includes/stoa/class-registry.php:474
+msgid "Argus navigation"
+msgstr ""
+
+#: includes/stoa/class-registry.php:475
+msgid "Papyron · Settings"
+msgstr ""
+
+#: includes/stoa/class-registry.php:476
+msgid "Papyron · Library"
+msgstr ""
+
+#: includes/stoa/class-registry.php:477
+msgid "Papyron · Add New"
+msgstr ""
+
+#: includes/stoa/class-registry.php:478
+msgid "Papyron · Categories"
+msgstr ""
+
+#: includes/stoa/class-registry.php:479
+msgid "Papyron · Migration"
+msgstr ""
+
+#: includes/stoa/class-registry.php:480
+msgid "Argus · Suggestions"
+msgstr ""
+
+#: includes/stoa/class-registry.php:481
+msgid "Argus · Scan History"
+msgstr ""
+
+#: includes/stoa/class-registry.php:482
+msgid "Argus · Settings"
+msgstr ""
+
+#: includes/stoa/class-registry.php:483
+msgid "Argus · Logs"
+msgstr ""
+
+#: includes/stoa/class-registry.php:484
+msgid "Argus · Debug"
+msgstr ""
+
+#: includes/stoa/class-registry.php:507
+msgid "PDF books, reader defaults, and library presentation."
+msgstr ""
+
+#: includes/stoa/class-registry.php:508
+msgid "SEO scans, analysis scope, automation, and optional AI connections."
+msgstr ""
+
+#: includes/stoa/class-registry.php:509
+msgid "Writing preferences, document overrides, provider settings, and usage context."
+msgstr ""
+
+#: includes/stoa/class-registry.php:510
+msgid "WooCommerce cancellation-notification controls and message context."
+msgstr ""
+
+#: includes/stoa/class-registry.php:511
+msgid "Local image conversion, delivery modes, and optimization controls."
 msgstr ""

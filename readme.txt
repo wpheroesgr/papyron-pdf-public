@@ -2,7 +2,7 @@
 Tags: pdf, flipbook, document viewer, pdf viewer, library
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -120,6 +120,12 @@ Yes. Imported books keep their PDF URLs, and books created from WordPress Media 
 4. The single-page viewer at a 390-pixel mobile viewport.
 
 == Changelog ==
+
+= 1.1.2 =
+
+* Review migration totals, restricted sources and redirect status by plugin. Download a local JSON report and check the rollback scope.
+* Refresh generated covers when replacing a PDF while keeping custom artwork and shared media.
+* Update Greek translations for book settings, migration and notices. WordPress manages translation downloads separately.
 
 = 1.1.1 =
 
