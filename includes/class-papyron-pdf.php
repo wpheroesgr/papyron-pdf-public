@@ -256,16 +256,12 @@ final class Papyron_PDF {
 			return '';
 		}
         $document = get_post_meta($id, '_papyron_document', true);
-        if (!is_array($document) || empty($document['pdf_url'])) {
+        if (!is_array($document) || empty($document['pdf_url']) || ! is_string( $document['pdf_url'] )) {
             return current_user_can('edit_posts') ? '<p>' . esc_html__('Papyron PDF: PDF URL missing.', 'papyron-pdf') . '</p>' : '';
         }
         $pdf_url = esc_url_raw($document['pdf_url'], array('http', 'https'));
         if (!$pdf_url) return '';
-		$attachment_id = absint( get_post_meta( $id, '_papyron_attachment_id', true ) );
-		if ( ! $attachment_id ) {
-			$attachment_id = attachment_url_to_postid( $pdf_url );
-		}
-		if ( $attachment_id && ! self::attachment_can_be_embedded( $attachment_id, $id ) ) {
+		if ( Papyron_Availability::reason( $id, true ) ) {
 			return '';
 		}
         self::register_assets();

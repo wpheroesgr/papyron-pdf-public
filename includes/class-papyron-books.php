@@ -103,8 +103,10 @@ final class Papyron_Books {
 	 * @param int $id Target book.
 	 */
 	private static function fields( $id ) {
-		$paths = array_keys( self::rules(), $id, true );
-		$types = array_filter( array( 'r3d', 'dflip', 'pdfposter' ), 'post_type_exists' );
+		$manual = get_option( self::OPTION, array() );
+		$auto   = get_option( Papyron_Migration_Redirects::OPTION, array() );
+		$paths  = array_keys( $manual + $auto, $id, true );
+		$types  = array_filter( array( 'r3d', 'dflip', 'pdfposter' ), 'post_type_exists' );
 		?>
 		<details class="papyron-admin-card papyron-routes" <?php echo $paths ? 'open' : ''; ?>>
 			<summary><?php esc_html_e( '301 redirects', 'papyron-pdf' ); ?> (<?php echo count( $paths ); ?>)</summary>
@@ -128,6 +130,7 @@ final class Papyron_Books {
 					?>
 				</select>
 			<?php endif; ?>
+			<?php wp_nonce_field( self::revision( $id, $manual, $auto ), 'papyron_paths_revision', false ); ?>
 			<textarea class="widefat" rows="3" name="papyron_paths" aria-label="<?php esc_attr_e( 'Old flipbook URLs', 'papyron-pdf' ); ?>" placeholder="/flipbook/catalog/"><?php echo esc_textarea( implode( "\n", $paths ) ); ?></textarea>
 			<p><?php esc_html_e( 'Destination after publication', 'papyron-pdf' ); ?> → <?php echo esc_html( get_permalink( $id ) ); ?></p>
 		</details>
@@ -162,6 +165,47 @@ final class Papyron_Books {
 	}
 
 	/**
+	 * Bind the editor to the paths and ownership of this book only.
+	 *
+	 * @param int   $id Book ID.
+	 * @param array $manual Manual rules.
+	 * @param array $auto Automatic rules.
+	 * @return string
+	 */
+	private static function revision( $id, $manual, $auto ) {
+		$owned    = array_keys( $manual, $id, true );
+		$imported = array_keys( $auto, $id, true );
+		sort( $owned );
+		sort( $imported );
+		return 'papyron_paths_' . $id . '_' . hash( 'sha256', wp_json_encode( array( $owned, $imported ) ) );
+	}
+
+	/**
+	 * Serialize read-modify-write operations on the two site-wide options.
+	 * Refresh the request cache after waiting for another writer.
+	 *
+	 * @param callable $write Callback to execute while holding the lock.
+	 * @return mixed False on lock failure, otherwise the callback result.
+	 */
+	public static function write_rules( $write ) {
+		global $wpdb;
+		$lock = 'papyron_' . md5( DB_NAME . ':' . $wpdb->options );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Connection-scoped advisory locks have no WordPress API.
+		if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 5)', $lock ) ) ) {
+			return false;
+		}
+		try {
+			wp_cache_delete( 'notoptions', 'options' );
+			wp_cache_delete( self::OPTION, 'options' );
+			wp_cache_delete( Papyron_Migration_Redirects::OPTION, 'options' );
+			return $write();
+		} finally {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Release the advisory lock on the same connection.
+			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
+		}
+	}
+
+	/**
 	 * Save a whole set or keep the previous mappings on conflict.
 	 *
 	 * @param int $id Target book.
@@ -170,29 +214,55 @@ final class Papyron_Books {
 		if ( ! current_user_can( 'manage_options' ) || ! isset( $_POST['papyron_paths'], $_POST['papyron_document_nonce'] ) || ! is_string( $_POST['papyron_paths'] ) || ! is_string( $_POST['papyron_document_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['papyron_document_nonce'] ) ), 'papyron_document_save' ) ) {
 			return;
 		}
-		$rules = array_diff( self::rules(), array( $id ) );
+		$revision = isset( $_POST['papyron_paths_revision'] ) && is_string( $_POST['papyron_paths_revision'] ) ? sanitize_text_field( wp_unslash( $_POST['papyron_paths_revision'] ) ) : '';
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validate each URL with path() before storage, preserving percent encoding.
-		foreach ( preg_split( '/\R/', wp_unslash( $_POST['papyron_paths'] ) ) as $line ) {
-			if ( '' === trim( $line ) ) {
-				continue;
+		$lines       = preg_split( '/\R/', wp_unslash( $_POST['papyron_paths'] ) );
+		$destination = untrailingslashit( wp_parse_url( get_permalink( $id ), PHP_URL_PATH ) );
+		$result      = self::write_rules(
+			static function () use ( $id, $revision, $lines, $destination ) {
+				$manual = get_option( self::OPTION, array() );
+				$auto   = get_option( Papyron_Migration_Redirects::OPTION, array() );
+				if ( ! wp_verify_nonce( $revision, self::revision( $id, $manual, $auto ) ) ) {
+					return false;
+				}
+				$other     = array_diff( $manual + $auto, array( $id ) );
+				$requested = array();
+				foreach ( $lines as $line ) {
+					if ( '' === trim( $line ) ) {
+						continue;
+					}
+					$path = self::path( trim( $line ) );
+					if ( ! $path || isset( $other[ $path ] ) || $destination === $path ) {
+						return 'invalid';
+					}
+					$requested[ $path ] = $id;
+				}
+				$new_manual = array_diff( $manual, array( $id ) ) + array_diff_key( $requested, $auto );
+				$new_auto   = array_diff( $auto, array( $id ) ) + array_intersect_key( $auto, $requested );
+				if ( array_diff_key( $manual, $new_manual ) || array_diff_key( $new_manual, $manual ) ) {
+					update_option( self::OPTION, $new_manual, false );
+				}
+				if ( array_diff_key( $auto, $new_auto ) ) {
+					update_option( Papyron_Migration_Redirects::OPTION, $new_auto, false );
+				}
+				return true;
 			}
-			$path = self::path( trim( $line ) );
-			if ( ! $path || ( isset( $rules[ $path ] ) && $id !== $rules[ $path ] ) || untrailingslashit( wp_parse_url( get_permalink( $id ), PHP_URL_PATH ) ) === $path ) {
-				set_transient( 'papyron_invalid_' . get_current_user_id(), 1, MINUTE_IN_SECONDS );
-				return;
-			}
-			$rules[ $path ] = $id;
+		);
+		if ( true !== $result ) {
+			set_transient( 'papyron_invalid_' . get_current_user_id(), 'invalid' === $result ? 'invalid' : 'stale', MINUTE_IN_SECONDS );
 		}
-		$auto = array_intersect_assoc( get_option( Papyron_Migration_Redirects::OPTION, array() ), $rules );
-		update_option( self::OPTION, array_diff_key( $rules, $auto ), false );
-		update_option( Papyron_Migration_Redirects::OPTION, $auto, false );
 	}
 
 	/** Explain a rejected edit. */
 	public static function notice() {
 		$key = 'papyron_invalid_' . get_current_user_id();
 		if ( 'papyron_pdf' === get_current_screen()->post_type && get_transient( $key ) ) {
+			$reason = get_transient( $key );
 			delete_transient( $key );
+			if ( 'stale' === $reason ) {
+				wp_admin_notice( __( 'Redirects unchanged. Reload this book and review the current paths before saving redirects again.', 'papyron-pdf' ), array( 'type' => 'warning' ) );
+				return;
+			}
 			wp_admin_notice( __( 'Redirects unchanged. Use unique local page paths without query strings, file extensions or reserved routes.', 'papyron-pdf' ), array( 'type' => 'error' ) );
 		}
 	}
@@ -204,9 +274,13 @@ final class Papyron_Books {
 	 */
 	public static function forget( $id ) {
 		if ( 'papyron_pdf' === get_post_type( $id ) ) {
-			foreach ( array( self::OPTION, Papyron_Migration_Redirects::OPTION ) as $option ) {
-				update_option( $option, array_diff( get_option( $option, array() ), array( $id ) ), false );
-			}
+			self::write_rules(
+				static function () use ( $id ) {
+					foreach ( array( self::OPTION, Papyron_Migration_Redirects::OPTION ) as $option ) {
+						update_option( $option, array_diff( get_option( $option, array() ), array( $id ) ), false );
+					}
+				}
+			);
 		}
 	}
 
@@ -222,11 +296,7 @@ final class Papyron_Books {
 	 * @return string
 	 */
 	public static function destination( $id ) {
-		$book = get_post( $id );
-		if ( ! $book || 'papyron_pdf' !== $book->post_type || 'publish' !== $book->post_status || '' !== $book->post_password || empty( get_post_meta( $book->ID, '_papyron_document', true )['pdf_url'] ) ) {
-			return '';
-		}
-		return (string) get_permalink( $book );
+		return Papyron_Availability::reason( $id ) ? '' : (string) get_permalink( $id );
 	}
 
 	/** Match pages before WordPress canonical redirects, including old 404s. */

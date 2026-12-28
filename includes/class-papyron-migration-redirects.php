@@ -37,41 +37,14 @@ final class Papyron_Migration_Redirects {
 		if ( ! post_type_exists( 'r3d' ) ) {
 			return array();
 		}
-		$posts = get_posts(
-			array(
-				'post_type'        => 'r3d',
-				'post_status'      => 'publish',
-				'numberposts'      => -1,
-				'suppress_filters' => false,
-			)
-		);
-		$index = array();
-		foreach ( $posts as $post ) {
-			$key = absint( get_post_meta( $post->ID, 'flipbook_id', true ) );
-			if ( $key ) {
-				$index[ $key ][] = $post->ID;
-			}
-		}
-		$global = (array) get_option( 'real3dflipbook_global', array() );
-		$rows   = array();
+		$rows = array();
 		foreach ( $ids as $key ) {
+			$pair = Papyron_Migration::decision( $key );
+			if ( $pair['conflict'] || empty( $pair['post_id'] ) ) {
+				continue;
+			}
 			$book = get_option( 'real3dflipbook_' . $key );
-			if ( ! is_array( $book ) || empty( $book['pdfUrl'] ) ) {
-				continue;
-			}
-			$settings = array_merge( $global, $book );
-			if ( ! empty( $settings['protect'] ) || ! in_array( $settings['access'] ?? '', array( '', 'free', 'all', 'public', 'everyone' ), true ) ) {
-				continue;
-			}
-			$linked     = absint( $book['post_id'] ?? 0 );
-			$candidates = $index[ $key ] ?? array();
-			if ( $linked && ! $candidates && ! get_post_meta( $linked, 'flipbook_id', true ) ) {
-				$candidates[] = $linked;
-			}
-			if ( 1 !== count( $candidates ) || ( $linked && $linked !== $candidates[0] ) ) {
-				continue;
-			}
-			$path = self::source_path( $candidates[0], 'r3d' );
+			$path = self::source_path( $pair['post_id'], 'r3d' );
 			if ( $path ) {
 				$rows[ $key ] = array(
 					'paths'  => array( $path ),
@@ -95,6 +68,9 @@ final class Papyron_Migration_Redirects {
 		$available = false;
 		$items     = array();
 		foreach ( $rows as $row ) {
+			if ( ! empty( $row['decision']['conflict'] ) ) {
+				continue;
+			}
 			foreach ( $row['paths'] ?? array() as $path ) {
 				$target = $row['target'];
 				$label  = $row['title'];
@@ -144,9 +120,24 @@ final class Papyron_Migration_Redirects {
 		if ( ! $paths || ! $target || 'papyron_pdf' !== get_post_type( $target ) ) {
 			return 0;
 		}
-		$auto = get_option( self::OPTION, array() );
-		$new  = array_diff_key( array_fill_keys( $paths, (int) $target ), Papyron_Books::rules() );
-		return $new && update_option( self::OPTION, $auto + $new, false ) ? count( $new ) : 0;
+		return (int) Papyron_Books::write_rules(
+			static function () use ( $paths, $target ) {
+				$auto = get_option( self::OPTION, array() );
+				$new  = array_diff_key( array_fill_keys( $paths, (int) $target ), Papyron_Books::rules() );
+				return $new && update_option( self::OPTION, $auto + $new, false ) ? count( $new ) : 0;
+			}
+		);
+	}
+
+	/**
+	 * Bind approval to the complete displayed batch, including destinations.
+	 *
+	 * @param array $auto Imported routes.
+	 * @return string
+	 */
+	private static function revision( $auto ) {
+		ksort( $auto );
+		return 'papyron_undo_' . count( $auto ) . '_' . hash( 'sha256', wp_json_encode( $auto ) );
 	}
 
 	/** Display saved paths even after the source plugin is gone. */
@@ -159,11 +150,12 @@ final class Papyron_Migration_Redirects {
 		<form class="papyron-route-plan" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="papyron_undo_redirects">
 			<?php wp_nonce_field( 'papyron_undo_redirects' ); ?>
+			<?php wp_nonce_field( self::revision( $auto ), 'papyron_batch_revision', false ); ?>
 			<details><summary><?php esc_html_e( 'Imported 301 redirects', 'papyron-pdf' ); ?> (<?php echo count( $auto ); ?>)</summary>
 			<?php foreach ( $auto as $path => $id ) : ?>
-				<?php $destination = Papyron_Books::destination( $id ); ?>
+				<?php $reason = Papyron_Availability::reason( $id ); ?>
 				<p><code><?php echo esc_html( $path ); ?></code> → <a href="<?php echo esc_url( get_edit_post_link( $id ) ); ?>"><?php echo esc_html( get_the_title( $id ) ); ?></a>
-				<?php echo esc_html( $destination ? $destination : __( 'Waiting for public book', 'papyron-pdf' ) ); ?></p>
+				<?php echo esc_html( $reason ? $reason : get_permalink( $id ) ); ?></p>
 			<?php endforeach; ?>
 			<p><?php esc_html_e( 'Remove all imported redirects across all plugins. Manual paths, books and shortcodes stay unchanged. Browsers may cache permanent redirects.', 'papyron-pdf' ); ?></p>
 			<label><input type="checkbox" name="confirm" value="1" required> <?php esc_html_e( 'Confirm removal', 'papyron-pdf' ); ?></label>
@@ -173,13 +165,34 @@ final class Papyron_Migration_Redirects {
 		<?php
 	}
 
+	/**
+	 * Remove only the reviewed batch, while holding the same lock as capture.
+	 *
+	 * @param string $revision Signed snapshot from the confirmation form.
+	 * @return bool
+	 */
+	private static function remove_batch( $revision ) {
+		return Papyron_Books::write_rules(
+			static function () use ( $revision ) {
+				$auto = get_option( self::OPTION, array() );
+				if ( ! $auto || ! wp_verify_nonce( $revision, self::revision( $auto ) ) ) {
+					return false;
+				}
+				return delete_option( self::OPTION );
+			}
+		);
+	}
+
 	/** Remove only migration-owned entries. */
 	public static function rollback() {
 		check_admin_referer( 'papyron_undo_redirects' );
 		if ( ! current_user_can( 'manage_options' ) || ! isset( $_POST['confirm'] ) || '1' !== $_POST['confirm'] ) {
 			wp_die( esc_html__( 'Not authorized.', 'papyron-pdf' ), '', array( 'response' => 403 ) );
 		}
-		delete_option( self::OPTION );
+		$removed = isset( $_POST['papyron_batch_revision'] ) && is_string( $_POST['papyron_batch_revision'] ) && self::remove_batch( sanitize_text_field( wp_unslash( $_POST['papyron_batch_revision'] ) ) );
+		if ( ! $removed ) {
+			wp_die( esc_html__( 'Reload the migration preview and review the imported redirects again.', 'papyron-pdf' ), '', array( 'response' => 409 ) );
+		}
 		wp_safe_redirect( admin_url( 'admin.php?page=papyron-migration' ) );
 		exit;
 	}

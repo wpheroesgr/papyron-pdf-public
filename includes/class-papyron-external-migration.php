@@ -35,7 +35,9 @@ final class Papyron_External_Migration {
             self::$target_map = array();
             foreach (self::post_ids('papyron_pdf') as $id) {
                 $hash = get_post_meta($id, '_papyron_external_key', true);
-                if (is_string($hash) && $hash !== '' && !isset(self::$target_map[$hash])) self::$target_map[$hash] = (int) $id;
+                if ( is_string( $hash ) && '' !== $hash ) {
+					self::$target_map[ $hash ] = isset( self::$target_map[ $hash ] ) ? -1 : (int) $id;
+				}
             }
         }
         return self::$target_map[hash('sha256', $source . '|' . $key)] ?? 0;
@@ -52,9 +54,11 @@ final class Papyron_External_Migration {
     }
 
 	private static function published_target( $source, $book ) {
-		$id   = $book ? self::target( $source, $book['key'] ) : 0;
-		$post = $id ? get_post( $id ) : null;
-		return $post && 'publish' === $post->post_status && '' === $post->post_password ? $id : 0;
+		$id = $book ? self::target( $source, $book['key'] ) : 0;
+		if ( ! $id || self::decision( $source, $book )['conflict'] ) {
+			return 0;
+		}
+		return Papyron_Availability::reason( $id ) ? 0 : $id;
 	}
 
     private static function resolve($source, $atts, $content = '', $tag = '') {
@@ -126,7 +130,27 @@ final class Papyron_External_Migration {
         return $count;
     }
 
+	/**
+	 * Recheck the record behind an ID when applying an earlier scan.
+	 *
+	 * @param string $source Provider slug.
+	 * @param array  $book Resolved reference.
+	 * @return array
+	 */
+	private static function decision( $source, $book ) {
+		if ( 'dearflip' !== $source || ! str_starts_with( $book['key'], 'id:' ) ) {
+			return array( 'conflict' => self::target( $source, $book['key'] ) < 0 );
+		}
+
+		$current = self::resolve( $source, array( 'id' => substr( $book['key'], 3 ) ) );
+		if ( ! $current || $current['url'] !== $book['url'] ) {
+			return array( 'conflict' => true );
+		}
+		return Papyron_Migration_Identity::inspect( $source . ':' . $book['key'], $book['url'], self::target( $source, $book['key'] ) );
+	}
+
     public static function scan($source) {
+		self::$target_map = null;
         if (!isset(self::sources()[$source])) return array('books' => array(), 'posts' => array(), 'shortcodes' => 0, 'unresolved' => 0);
         $config = self::sources()[$source]; $tags = $config['tags'];
         $posts = self::candidate_posts($source);
@@ -174,6 +198,9 @@ final class Papyron_External_Migration {
                 $result['books'][$resolved['key']] = $resolved;
             }
         }
+		foreach ( $result['books'] as $key => $book ) {
+			$result['books'][ $key ]['decision'] = self::decision( $source, $book );
+		}
         return $result;
     }
 
@@ -193,6 +220,11 @@ final class Papyron_External_Migration {
     public static function import_source($source, $auto = true) {
         $scan = self::scan($source); $created = 0;
         foreach ($scan['books'] as $book) {
+			$pair = self::decision( $source, $book );
+			if ( $pair['conflict'] ) {
+				continue;
+			}
+			Papyron_Migration_Identity::remember( $pair );
 			$paths = $auto ? ( $book['paths'] ?? array() ) : array();
 			if ( $book['target'] ) {
 				Papyron_Migration_Redirects::capture( $paths, $book['target'] );
@@ -207,7 +239,11 @@ final class Papyron_External_Migration {
             if ($book['attachment']) {
                 update_post_meta($id, '_papyron_attachment_id', $book['attachment']);
             }
-			Papyron_Migration_Redirects::capture( $paths, $id );
+			$pair = self::decision( $source, $book );
+			if ( ! $pair['conflict'] ) {
+				Papyron_Migration_Identity::remember( $pair );
+				Papyron_Migration_Redirects::capture( $paths, $id );
+			}
             $created++;
             if ($created >= 20) break;
         }
@@ -323,6 +359,11 @@ final class Papyron_External_Migration {
         Papyron_Migration_Metric::output($scan['shortcodes'], __('References', 'papyron-pdf'));
         Papyron_Migration_Metric::output($scan['unresolved'], __('Needs manual review', 'papyron-pdf'));
         echo '</div><section class="papyron-admin-card"><div class="papyron-card-body"><h3>' . esc_html__('Preview of source books', 'papyron-pdf') . '</h3>';
+		foreach ( $scan['books'] as $book ) {
+			if ( 'dearflip' === $selected && str_starts_with( $book['key'], 'id:' ) ) {
+				Papyron_Migration_Identity::review( $selected, (int) substr( $book['key'], 3 ), $book['decision'] );
+			}
+		}
         if (!$scan['books']) echo '<p>' . esc_html__('No compatible PDF references found.', 'papyron-pdf') . '</p>';
         else {
             echo '<div class="papyron-migration-table-wrap"><table class="widefat striped"><thead><tr><th>' . esc_html__('PDF', 'papyron-pdf') . '</th><th>' . esc_html__('Status', 'papyron-pdf') . '</th></tr></thead><tbody>';
@@ -331,7 +372,10 @@ final class Papyron_External_Migration {
 				if ( $book['target'] ) {
 					$book_status = self::published_target( $selected, $book ) ? __( 'Published', 'papyron-pdf' ) : __( 'Needs manual review', 'papyron-pdf' );
 				}
-				$edit_url = $book['target'] ? get_edit_post_link( $book['target'], 'raw' ) : '';
+				if ( ! empty( $book['decision']['conflict'] ) ) {
+					$book_status = __( 'Mapping conflict', 'papyron-pdf' );
+				}
+				$edit_url = $book['target'] > 0 ? get_edit_post_link( $book['target'], 'raw' ) : '';
 				echo '<tr><td>' . esc_html( $book['title'] ) . '<br><small>' . esc_html( $book['url'] ) . '</small></td><td>';
 				if ( $edit_url ) {
 					echo '<a href="' . esc_url( $edit_url ) . '">' . esc_html( $book_status ) . '</a>';

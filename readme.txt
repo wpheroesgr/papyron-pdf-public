@@ -2,7 +2,7 @@
 Tags: pdf, flipbook, document viewer, pdf viewer, library
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -120,6 +120,12 @@ Yes. Imported books keep their PDF URLs, and books created from WordPress Media 
 4. The single-page viewer at a 390-pixel mobile viewport.
 
 == Changelog ==
+
+= 1.1.1 =
+
+* Check PDF identity before migrating Real3D and DearFlip references. Review conflicting mappings before retrying.
+* Protect manual and imported 301 redirects from stale editor saves and outdated rollback forms.
+* Pause redirects and shortcode replacements for missing or restricted local PDFs. Saved paths resume after repair. Remote PDFs are not fetched during redirect checks.
 
 = 1.1.0 =
 

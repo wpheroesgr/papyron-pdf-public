@@ -3,7 +3,7 @@
  * Plugin Name: Papyron PDF
  * Plugin URI: https://wpheroes.gr/plugins/papyron-pdf/
  * Description: Display PDFs as page-turning books and organize them in searchable libraries.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: WP Heroes
  * Author URI: https://wpheroes.gr/
  * Requires at least: 6.5
@@ -15,9 +15,9 @@
 
 defined('ABSPATH') || exit;
 
-define('PAPYRON_PDF_VERSION', '1.1.0');
+define('PAPYRON_PDF_VERSION', '1.1.1');
 // The internal build identifies the bundled assets independently of the public version.
-define('PAPYRON_PDF_BUILD', '10025');
+define('PAPYRON_PDF_BUILD', '10026');
 define('PAPYRON_PDF_FILE', __FILE__);
 define('PAPYRON_PDF_URL', plugin_dir_url(__FILE__));
 define('PAPYRON_PDF_PATH', plugin_dir_path(__FILE__));
@@ -33,8 +33,11 @@ require_once PAPYRON_PDF_PATH . 'includes/class-papyron-pdf.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-theme-compat.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-lifecycle.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-admin-experience.php';
+require_once PAPYRON_PDF_PATH . 'includes/class-papyron-migration-identity.php';
+add_action( 'admin_post_papyron_confirm_mapping', array( 'Papyron_Migration_Identity', 'confirm' ) );
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-migration.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-settings.php';
+require_once PAPYRON_PDF_PATH . 'includes/class-papyron-availability.php';
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-books.php';
 Papyron_Books::register();
 require_once PAPYRON_PDF_PATH . 'includes/class-papyron-migration-redirects.php';

@@ -48,11 +48,78 @@ final class Papyron_Migration {
             update_meta_cache('post', $posts);
             foreach ($posts as $post_id) {
                 $mapped_source = absint(get_post_meta($post_id, '_papyron_real3d_id', true));
-                if ($mapped_source && !isset(self::$source_map[$mapped_source])) self::$source_map[$mapped_source] = (int) $post_id;
+                if ( $mapped_source ) {
+					self::$source_map[ $mapped_source ] = isset( self::$source_map[ $mapped_source ] ) ? -1 : (int) $post_id;
+				}
             }
         }
         return self::$source_map[absint($source_id)] ?? 0;
     }
+
+	/**
+	 * Source post IDs by Real3D key for this operation.
+	 *
+	 * @var array|null
+	 */
+	private static $records;
+
+	/** Refresh both sides before each preview, batch and rewrite. */
+	private static function refresh() {
+		self::$source_map = null;
+		self::$records    = null;
+	}
+
+	/**
+	 * Reject ambiguous or restricted source records before any automated change.
+	 *
+	 * @param int $key Real3D ID.
+	 * @return array
+	 */
+	public static function decision( $key ) {
+		$source  = get_option( 'real3dflipbook_' . $key );
+		$blocked = array(
+			'conflict' => true,
+			'target'   => self::map( $key ),
+		);
+		if ( ! is_array( $source ) || empty( $source['pdfUrl'] ) || ! is_string( $source['pdfUrl'] ) ) {
+			return $blocked;
+		}
+		$settings = array_merge( (array) get_option( 'real3dflipbook_global', array() ), $source );
+		if ( ! empty( $settings['protect'] ) || ! in_array( $settings['access'] ?? '', array( '', 'free', 'all', 'public', 'everyone' ), true ) || ( isset( $source['id'] ) && (int) $source['id'] !== $key ) ) {
+			return $blocked;
+		}
+		if ( null === self::$records ) {
+			self::$records = array();
+
+			$posts = get_posts(
+				array(
+					'post_type'   => 'r3d',
+					'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+					'numberposts' => -1,
+				)
+			);
+			foreach ( $posts as $post ) {
+				$id = absint( get_post_meta( $post->ID, 'flipbook_id', true ) );
+				if ( $id ) {
+					self::$records[ $id ][] = $post->ID;
+				}
+			}
+		}
+		$records = self::$records[ $key ] ?? array();
+		$linked  = absint( $source['post_id'] ?? 0 );
+		$post_id = $linked ? $linked : ( $records[0] ?? 0 );
+		if ( count( $records ) > 1 || ( $records && $post_id !== $records[0] ) ) {
+			return $blocked;
+		}
+		if ( $post_id ) {
+			$post   = get_post( $post_id );
+			$stored = absint( get_post_meta( $post_id, 'flipbook_id', true ) );
+			if ( ! $post || 'r3d' !== $post->post_type || 'publish' !== $post->post_status || '' !== $post->post_password || ( $stored && $stored !== $key ) ) {
+				return $blocked;
+			}
+		}
+		return Papyron_Migration_Identity::inspect( 'real3d:' . $key . ':' . $linked, $source['pdfUrl'], self::map( $key ) ) + array( 'post_id' => $post_id );
+	}
 
     private static function source_button_enabled($value) {
         if (is_array($value)) $value = $value['enabled'] ?? false;
@@ -127,15 +194,20 @@ final class Papyron_Migration {
 		if ( empty( $atts['id'] ) || ! ctype_digit( (string) $atts['id'] ) ) {
 			return 0;
 		}
-		$id   = self::map( (int) $atts['id'] );
+		$pair = self::decision( (int) $atts['id'] );
+		if ( $pair['conflict'] || isset( $atts['pdf'] ) || isset( $atts['pdfurl'] ) ) {
+			return 0;
+		}
+		$id = $pair['target'] ?? 0;
 		$book = $id ? get_post( $id ) : null;
-		return $book && 'publish' === $book->post_status && '' === $book->post_password ? $id : 0;
+		return $book && ! Papyron_Availability::reason( $id ) ? $id : 0;
 	}
 
     public static function render_page() {
         if (!current_user_can('manage_options')) return;
+		self::refresh();
         $ids = self::source_ids(); $imported = 0;
-        foreach ($ids as $id) if (self::map($id)) $imported++;
+        foreach ($ids as $id) if (self::map($id) > 0) $imported++;
         $scan = self::occurrences();
         wp_enqueue_script('papyron-migration', PAPYRON_PDF_URL . 'assets/migration.js', array(), PAPYRON_PDF_BUILD, true);
         $documents = get_posts(array('post_type' => 'papyron_pdf', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids'));
@@ -155,6 +227,8 @@ final class Papyron_Migration {
                 'importIdsFailed' => __('Could not import IDs: %s', 'papyron-pdf'),
                 /* translators: 1: processed books, 2: total books, 3: created books, 4: skipped books. */
                 'importProgress' => __('Processed %1$d / %2$d; created %3$d; skipped %4$d.', 'papyron-pdf'),
+                /* translators: %d: number of conflicting mappings. */
+                'mappingConflicts' => __( 'Mappings requiring review: %d. Refresh the preview to check them.', 'papyron-pdf' ),
                 /* translators: 1: created books, 2: skipped books. */
                 'importDone' => __('Import finished. Created %1$d drafts; skipped %2$d. Review access rules before publishing the drafts.', 'papyron-pdf'),
                 'confirmRewrite' => __('Replace eligible Real3D shortcodes with published Papyron books? Originals will be stored for rollback.', 'papyron-pdf'),
@@ -185,6 +259,9 @@ final class Papyron_Migration {
         self::metric($scan['unmapped'], __('Shortcodes needing review', 'papyron-pdf'), $scan['unmapped'] ? __('Review drafts and protected posts', 'papyron-pdf') : __('Ready for review', 'papyron-pdf'), $scan['unmapped'] > 0);
         echo '</div>';
         echo '<div class="papyron-migration-notice"><span aria-hidden="true">!</span><p>' . esc_html__('Run this on staging first and back up your site before changing post content. Review the affected posts below after importing.', 'papyron-pdf') . '</p></div>';
+		foreach ( $ids as $key ) {
+			Papyron_Migration_Identity::review( 'real3d', $key, self::decision( $key ) );
+		}
 		Papyron_Migration_Redirects::recovery();
 		Papyron_Migration_Redirects::preview( Papyron_Migration_Redirects::real3d( $ids ), 'primary' );
         echo '<div class="papyron-migration-steps">';
@@ -233,11 +310,19 @@ final class Papyron_Migration {
 	}
 
 	public static function import_batch( $offset, $auto = true ) {
+		self::refresh();
         $ids = self::source_ids(); $slice = array_slice($ids, $offset, 10); $result = array('created' => 0, 'skipped' => 0, 'errors' => array());
 		$rows = $auto ? Papyron_Migration_Redirects::real3d( $slice ) : array();
         foreach ($slice as $id) {
-            $source = get_option('real3dflipbook_' . $id);
-            $existing = self::map($id);
+			$pair = self::decision( $id );
+			if ( $pair['conflict'] ) {
+				++$result['skipped'];
+				$result['conflicts'][] = $id;
+				continue;
+			}
+			$source   = get_option( 'real3dflipbook_' . $id );
+			$existing = $pair['target'] ?? 0;
+			Papyron_Migration_Identity::remember( $pair );
             if ($existing) {
                 $document = get_post_meta($existing, '_papyron_document', true);
                 if (!is_array($document)) $document = array();
@@ -262,18 +347,22 @@ final class Papyron_Migration {
             update_post_meta($post_id, '_papyron_real3d_id', $id);
             self::$source_map[$id] = (int) $post_id;
             update_post_meta($post_id, '_papyron_document', array_merge(array(
-                'pdf_url' => esc_url_raw($source['pdfUrl']),
+                'pdf_url'    => esc_url_raw($source['pdfUrl']),
                 'start_page' => max(1, absint($source['startPage'] ?? 1)),
-                'view_mode' => sanitize_key($source['viewMode'] ?? 'flip'),
+                'view_mode'  => sanitize_key($source['viewMode'] ?? 'flip'),
             ), self::presentation_settings($source)));
             wp_update_post(array('ID' => $post_id, 'post_content' => '[papyron_pdf id="' . $post_id . '"]'));
             if ($attachment) update_post_meta($post_id, '_papyron_attachment_id', $attachment);
+			Papyron_Migration_Identity::remember( self::decision( $id ) );
             self::copy_article_cover($id, $post_id);
             $result['created']++;
         }
 		$result['redirects'] = 0;
 		foreach ( $rows as $key => $row ) {
-			$result['redirects'] += Papyron_Migration_Redirects::capture( $row['paths'], self::map( $key ) );
+			$pair = self::decision( $key );
+			if ( ! $pair['conflict'] && ! empty( $pair['target'] ) ) {
+				$result['redirects'] += Papyron_Migration_Redirects::capture( $row['paths'], $pair['target'] );
+			}
 		}
         $result['next'] = $offset + count($slice); $result['total'] = count($ids);
 		return $result;
@@ -307,6 +396,7 @@ final class Papyron_Migration {
 
 	/** Replace references to reviewed, public books in public posts. */
 	public static function rewrite_shortcodes() {
+		self::refresh();
         $scan = self::occurrences();
         $changed = 0; $pattern = '/' . get_shortcode_regex(array('real3dflipbook')) . '/s';
         foreach ($scan['posts'] as $item) {

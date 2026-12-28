@@ -42,7 +42,7 @@ async function call(action, data = {}) {
 importButton.addEventListener('click', async () => {
   if (busy) return;
   setBusy(true);
-  let offset = 0, created = 0, skipped = 0, redirects = 0;
+  let offset = 0, created = 0, skipped = 0, redirects = 0, conflicts = 0;
   const auto = document.querySelector('#papyron-auto-primary');
   const enabled = auto?.checked ? '1' : '0';
   if (auto) auto.disabled = true;
@@ -53,11 +53,13 @@ importButton.addEventListener('click', async () => {
       offset = result.next;
       created += result.created;
       redirects += result.redirects;
+      conflicts += result.conflicts?.length ?? 0;
       skipped += result.skipped;
       if (result.errors.length) throw new Error(format(t.importIdsFailed, result.errors.join(', ')));
       report(format(t.importProgress, offset, result.total, created, skipped), 'running', offset / result.total * 100);
     }
-    report(format(t.importDone, created, skipped) + ' ' + format(t.redirectsSaved, redirects), 'success', 100);
+    const summary = format(t.importDone, created, skipped) + ' ' + format(t.redirectsSaved, redirects);
+    report(conflicts ? summary + ' ' + format(t.mappingConflicts, conflicts) : summary, conflicts ? 'error' : 'success', 100);
   } catch (error) { report(error.message, 'error'); }
   finally { if (auto) auto.disabled = !auto.defaultChecked; setBusy(false); }
 });
